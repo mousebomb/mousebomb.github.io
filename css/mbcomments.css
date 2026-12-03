@@ -300,6 +300,18 @@
   resize: vertical;
 }
 
+/* 回复时表单被搬进目标评论：收紧上边距，和该条正文贴紧 */
+.mbc-form--inline {
+  margin-top: 12px;
+  padding-top: 12px;
+}
+
+/* 二级以下回复的 .mbc-main 是 display: contents，
+ * 表单会变成 .mbc-item 的 flex 子项，必须整行独占，否则和正文挤在一行 */
+.mbc-children .mbc-form {
+  flex: 0 0 100%;
+}
+
 /* 蜜罐：正常用户看不到、也不会聚焦 */
 .mbc-hp {
   position: absolute;

@@ -210,21 +210,36 @@
   root.appendChild(summary);
   root.appendChild(list);
   root.appendChild(empty);
+  // 表单原位锚点：回复时表单被搬进目标评论，取消后靠这个锚点搬回底部
+  const formHome = document.createComment('mbc-form-home');
+  root.appendChild(formHome);
   root.appendChild(form);
 
   // ---------- 交互 ----------
+  /** 把表单搬回底部原位（评论列表重建前也必须先搬走，否则会被一起清掉） */
+  function detachForm() {
+    if (form.parentNode === formHome.parentNode) return;
+    formHome.parentNode.insertBefore(form, formHome.nextSibling);
+    form.classList.remove('mbc-form--inline');
+  }
+
   function clearReply() {
     state.parentId = null;
     replyBar.hidden = true;
     replyText.textContent = '';
+    detachForm();
   }
 
-  function startReply(comment) {
+  /** 点「回复」：表单直接搬进目标评论正文下方，让原评论和表单同屏 */
+  function startReply(comment, mainEl) {
     state.parentId = comment.id;
     replyBar.hidden = false;
     replyText.textContent = T.replyingTo(comment.authorName);
-    form.scrollIntoView({ behavior: 'smooth', block: 'center' });
-    contentInput.focus();
+    mainEl.appendChild(form);
+    form.classList.add('mbc-form--inline');
+    // nearest 只滚最小距离，既保证表单可见，又不会把原评论顶出视口
+    form.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    contentInput.focus({ preventScroll: true });
   }
 
   replyCancel.addEventListener('click', clearReply);
@@ -338,7 +353,7 @@
 
     const reply = el('button', 'mbc-reply', T.reply);
     reply.type = 'button';
-    reply.addEventListener('click', () => startReply(comment));
+    reply.addEventListener('click', () => startReply(comment, main));
     head.appendChild(reply);
 
     const content = el('div', 'mbc-content');
@@ -377,6 +392,8 @@
     for (const node of map.values()) node.children.sort(oldest);
     roots.sort((a, b) => latestAt(b) - latestAt(a) || b.id - a.id);
 
+    // 列表整块重建：表单若还嵌在某条评论里会被一起清掉，先搬回底部
+    detachForm();
     list.textContent = '';
     const renderInto = (parentEl, nodes, depth) => {
       for (const node of nodes) {
@@ -485,6 +502,9 @@
       lsSet(LS_EMAIL, authorEmail);
       lsSet(LS_URL, authorUrl);
       contentInput.value = '';
+      // 内联提交后表单会搬回底部，提示信息也跟着到了底部，滚过去让用户看到结果。
+      // 站长免审核的情形例外：新回复就出现在原评论下方，列表重拉后原地可见。
+      const wasInline = form.classList.contains('mbc-form--inline');
       clearReply();
 
       // 站长凭证命中时后端直接落 approved（isAdmin 也已写入）；
@@ -494,6 +514,8 @@
       if (approved) {
         state.loaded = false;
         load(true);
+      } else if (wasInline) {
+        form.scrollIntoView({ behavior: 'smooth', block: 'center' });
       }
       succeeded = true;
     } catch (err) {
