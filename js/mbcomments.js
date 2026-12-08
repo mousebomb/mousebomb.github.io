@@ -50,6 +50,9 @@
         ownerHint: 'Posting as the site owner — no review needed.',
         admin: 'Author',
         websiteLabel: 'website',
+        prev: 'Prev',
+        next: 'Next',
+        pagerLabel: 'Comment pages',
       }
     : {
         loading: '评论加载中…',
@@ -77,6 +80,9 @@
         ownerHint: '以站长身份发表，评论直接通过审核。',
         admin: '站长',
         websiteLabel: '网站',
+        prev: '上一页',
+        next: '下一页',
+        pagerLabel: '评论分页',
       };
 
   const LS_NAME = 'mbc:name';
@@ -86,12 +92,17 @@
   // 后端只认请求头 X-Comment-Token，不认昵称/邮箱；未写入时一切按普通访客处理。
   const LS_OWNER_TOKEN = 'mb-owner-token';
 
+  // 每页楼数（顶层楼，不是条数）。回复永远跟随所在楼，不跨页。
+  const PAGE_SIZE = 20;
+
   const state = {
-    loaded: false,
     loading: false,
     submitting: false,
     parentId: null,
     total: 0,
+    page: 1, // 当前页
+    pageCount: 1, // 总页数（rootTotal / PAGE_SIZE 向上取整）
+    seq: 0, // 请求序号：快速连点页码时只认最后一次响应
   };
 
   /** 小工具：创建元素 */
@@ -128,6 +139,11 @@
   const list = el('ol', 'mbc-list');
   const empty = el('div', 'mbc-empty', T.none);
   empty.hidden = true;
+  // 页码条：默认不进 DOM。只有总页数 > 1 时才插到列表后面，
+  // 保证「一页装得下」时页面结构与分页改动前完全一致。
+  const pager = document.createElement('nav');
+  pager.className = 'mbc-pager';
+  pager.setAttribute('aria-label', T.pagerLabel);
 
   const form = document.createElement('form');
   form.className = 'mbc-form';
@@ -415,28 +431,129 @@
     empty.hidden = comments.length > 0;
   }
 
+  // ---------- 分页 ----------
+  /** 生成页码序列：页数少时全列，多时固定首尾、中间用省略号折叠 */
+  function pageSequence(current, count) {
+    if (count <= 7) return Array.from({ length: count }, (_, i) => i + 1);
+
+    const keep = new Set([1, count, current, current - 1, current + 1]);
+    // 靠近两端时多铺几格，避免出现「1 … 2 3 4」这种只剩一个省略号的怪样子
+    if (current <= 4) [2, 3, 4, 5].forEach((n) => keep.add(n));
+    if (current >= count - 3) [count - 4, count - 3, count - 2, count - 1].forEach((n) => keep.add(n));
+
+    const out = [];
+    let prev = 0;
+    for (const n of [...keep].sort((a, b) => a - b)) {
+      if (n < 1 || n > count) continue;
+      if (prev && n - prev > 1) out.push(null); // null = 省略号
+      out.push(n);
+      prev = n;
+    }
+    return out;
+  }
+
+  /** 切页后回到评论区顶部：否则点完页码人还停在列表底部，看不到新内容 */
+  function scrollToList() {
+    root.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }
+
+  /**
+   * 同步页码条。
+   * count <= 1 时把页码条移出 DOM——一页装得下的时候，页面结构与分页改动前保持一致。
+   */
+  function renderPager(count, current) {
+    if (count <= 1) {
+      pager.textContent = '';
+      if (pager.parentNode) pager.remove();
+      return;
+    }
+    if (!pager.parentNode) list.parentNode.insertBefore(pager, list.nextSibling);
+
+    pager.textContent = '';
+    const addButton = (label, page, opts) => {
+      const { arrow = false, disabled = false, isCurrent = false } = opts || {};
+      const btn = el('button', 'mbc-page', label);
+      btn.type = 'button';
+      if (arrow) btn.classList.add('mbc-page--arrow');
+      if (isCurrent) {
+        btn.classList.add('mbc-page--current');
+        btn.setAttribute('aria-current', 'page');
+      }
+      btn.disabled = disabled;
+      // 当前页与相邻页的可点性由 disabled/isCurrent 控制，点当前页不重复请求
+      if (!disabled && !isCurrent) btn.addEventListener('click', () => goPage(page));
+      pager.appendChild(btn);
+    };
+
+    addButton(T.prev, current - 1, { arrow: true, disabled: current <= 1 });
+    for (const n of pageSequence(current, count)) {
+      if (n === null) pager.appendChild(el('span', 'mbc-page-gap', '…'));
+      else addButton(String(n), n, { isCurrent: n === current });
+    }
+    addButton(T.next, current + 1, { arrow: true, disabled: current >= count });
+  }
+
+  /** 切页：先清掉上一页遗留的「正在回复」状态，再请求新页 */
+  function goPage(page) {
+    if (state.loading || page < 1 || page > state.pageCount) return;
+    clearReply();
+    load(page, { scrollToTop: true });
+  }
+
   // ---------- 请求 ----------
-  // quiet=true：站长评论提交后的静默重拉，保留当前列表、不闪「加载中」
-  async function load(quiet) {
-    if (state.loaded || state.loading) return;
+  /**
+   * 拉取指定页。
+   * - 分页模式下服务端只返回该页的楼及其全部子孙，组树逻辑与全量模式一致
+   * - 响应缺 rootTotal 说明后端还没支持分页：退化成一次全量渲染，且不显示页码条
+   * - quiet=true：站长提交后的静默重拉，保留当前列表、不闪「加载中」
+   */
+  async function load(page, opts) {
+    const { quiet = false, scrollToTop = false } = opts || {};
+    if (state.loading) return;
     state.loading = true;
+    const seq = ++state.seq;
     if (!quiet) summary.textContent = T.loading;
+    pager.classList.add('mbc-pager--busy');
 
     try {
-      const url = `${apiBase}/comments?postKey=${encodeURIComponent(postKey)}`;
+      const url =
+        `${apiBase}/comments?postKey=${encodeURIComponent(postKey)}` +
+        `&page=${page}&pageSize=${PAGE_SIZE}`;
       const res = await fetch(url, { headers: { Accept: 'application/json' } });
       const data = await res.json().catch(() => null);
       if (!res.ok || !data) throw new Error((data && data.message) || 'load failed');
+      // 请求序号兜底：只有最后一次发起的请求才有资格写界面
+      if (seq !== state.seq) return;
 
-      state.loaded = true;
       const comments = Array.isArray(data.comments) ? data.comments : [];
+      const rootTotal = Number(data.rootTotal);
+
+      if (!Number.isFinite(rootTotal)) {
+        // 旧后端：没有分页字段，按改动前的形态全量渲染
+        state.page = 1;
+        state.pageCount = 1;
+        renderTree(comments, data.total);
+        renderPager(0, 1);
+        return;
+      }
+
+      state.pageCount = Math.max(1, Math.ceil(rootTotal / PAGE_SIZE));
+      state.page = Math.min(Math.max(1, Number(data.page) || page), state.pageCount);
       renderTree(comments, data.total);
+      renderPager(state.pageCount, state.page);
+
+      if (scrollToTop) scrollToList();
     } catch (err) {
-      summary.textContent = T.loadFailed;
-      empty.hidden = true;
+      if (seq === state.seq) {
+        summary.textContent = T.loadFailed;
+        empty.hidden = true;
+      }
       console.error('[mbcomments]', err);
     } finally {
-      state.loading = false;
+      if (seq === state.seq) {
+        state.loading = false;
+        pager.classList.remove('mbc-pager--busy');
+      }
     }
   }
 
@@ -512,8 +629,8 @@
       const approved = !!data && data.status === 'approved';
       showMsg(approved ? T.posted : T.pending, false);
       if (approved) {
-        state.loaded = false;
-        load(true);
+        // 新评论按「最新活动」排序必然落在第 1 页，直接跳过去让站长看到自己那条
+        load(1, { quiet: true, scrollToTop: true });
       } else if (wasInline) {
         form.scrollIntoView({ behavior: 'smooth', block: 'center' });
       }
@@ -541,13 +658,13 @@
       (entries) => {
         if (entries.some((e) => e.isIntersecting)) {
           io.disconnect();
-          load();
+          load(1);
         }
       },
       { rootMargin: '300px 0px' },
     );
     io.observe(root);
   } else {
-    load();
+    load(1);
   }
 })();

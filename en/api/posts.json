@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-04T05:52:26.373Z",
+  "generated": "2026-12-08T01:41:19.964Z",
   "lang": "en",
   "count": 20,
   "total": 411,
@@ -164,10 +164,10 @@
       "excerpt": "After I fixed a small bug, TRAE went ahead and added Co-Authored-By: Claude Sonnet 4.6 to the commit message on its own. That's ridiculous as hell — even when I commit with Claude Code, it doesn't add a Claude signature. Add the credit syst…",
       "tags": [
         "AI",
+        "Tool",
         "Trae",
         "vibecoding",
         "ClaudeCode",
-        "Tool",
         "ByteDance",
         "OpenCode",
         "Claude"

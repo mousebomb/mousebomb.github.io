@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-04T05:51:50.897Z",
+  "generated": "2026-12-08T01:40:47.003Z",
   "lang": "zh-CN",
   "count": 20,
   "total": 600,
@@ -354,9 +354,9 @@
         "OpenCode",
         "配置",
         "token",
-        "Paseo",
         "CommandCode",
-        "goat"
+        "goat",
+        "Paseo"
       ],
       "categories": [
         "工具软件"

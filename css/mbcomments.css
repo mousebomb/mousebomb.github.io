@@ -14,6 +14,8 @@
   color: var(--mbc-text);
   font-size: 14px;
   line-height: 1.7;
+  /* 切页后 scrollIntoView 回到评论区顶部时，别被吸顶的站点 header 盖住 */
+  scroll-margin-top: 88px;
 }
 
 .mbc *,
@@ -222,6 +224,66 @@
   border-left: 0;
 }
 
+/* ---------- 分页 ---------- */
+/* 只有总页数 > 1 时才会被 JS 插进 DOM，一页装得下时不占任何空间 */
+.mbc-pager {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  margin: 18px 0 2px;
+}
+
+/* 请求中：整条变灰且不可点，避免连点发出多个请求 */
+.mbc-pager--busy {
+  opacity: 0.55;
+  pointer-events: none;
+}
+
+.mbc-page {
+  min-width: 30px;
+  padding: 4px 9px;
+  border: 0;
+  border-radius: 6px;
+  background: transparent;
+  color: var(--mbc-text-3);
+  font-family: inherit;
+  font-size: 12px;
+  line-height: 1.6;
+  cursor: pointer;
+  transition: background 0.2s, color 0.2s;
+}
+
+.mbc-page--arrow {
+  padding: 4px 10px;
+}
+
+.mbc-page:hover:not(:disabled):not(.mbc-page--current) {
+  background: var(--mbc-soft);
+  color: var(--mbc-accent);
+}
+
+.mbc-page:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+/* 当前页：浅底 + 主题色，同时保留「不可点」的视觉暗示 */
+.mbc-page--current {
+  background: var(--mbc-soft);
+  color: var(--mbc-accent);
+  font-weight: 600;
+  cursor: default;
+}
+
+.mbc-page-gap {
+  padding: 0 2px;
+  color: var(--mbc-text-4);
+  font-size: 12px;
+  user-select: none;
+}
+
 /* ---------- 表单 ---------- */
 .mbc-form {
   margin-top: 20px;
@@ -407,6 +469,21 @@
 
   .mbc-children {
     padding-left: 6px;
+  }
+
+  /* 窄屏收紧页码条，4~5 页也能一行放下 */
+  .mbc-pager {
+    gap: 2px;
+    margin-top: 14px;
+  }
+
+  .mbc-page {
+    min-width: 26px;
+    padding: 4px 6px;
+  }
+
+  .mbc-page--arrow {
+    padding: 4px 8px;
   }
 
   .mbc-reply {
