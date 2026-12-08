@@ -7,7 +7,7 @@
   <link href="https://flashj.cn/atom.xml" rel="self"/>
   
   <link href="https://flashj.cn/"/>
-  <updated>2026-11-27T09:36:30.887Z</updated>
+  <updated>2026-12-08T12:49:16.368Z</updated>
   <id>https://flashj.cn/</id>
   
   <author>
@@ -16,6 +16,74 @@
   </author>
   
   <generator uri="https://hexo.io/">Hexo</generator>
+  
+  
+  
+  <entry>
+    <title>MBAI：生图、视频、语音本地部署一站式平台</title>
+    <link href="https://flashj.cn/mbai-platform.html"/>
+    <id>https://flashj.cn/mbai-platform.html</id>
+    <published>2026-12-08T12:30:00.000Z</published>
+    <updated>2026-12-08T12:49:16.368Z</updated>
+    
+    
+    <content type="html"><![CDATA[<h1 id="MBAI：生图、视频、语音本地部署一站式平台"><a href="#MBAI：生图、视频、语音本地部署一站式平台" class="headerlink" title="MBAI：生图、视频、语音本地部署一站式平台"></a>MBAI：生图、视频、语音本地部署一站式平台</h1><p><img src="https://cdn.mousebomb.org/blog/auto/20261208-mbai-cover.webp" alt="MBAI：生图、视频、语音本地部署一站式平台"></p><p>MBAI是个一站式本地 AI 能力平台，集成了： 生图 &#x2F; 改图 &#x2F; 参考图生图 &#x2F; 结构控制 &#x2F; 蒙版重绘 &#x2F; 抠图 &#x2F; 图片超分 &#x2F; 立绘拆层 &#x2F; 文生视频 &#x2F; 图生视频 &#x2F; 视频超分 &#x2F; 语音合成 &#x2F; 音色克隆 &#x2F; 音色设计 &#x2F; 语音转写 等功能，统一队列，以Skill&#x2F;MCP方式交给本地智能体调用。</p><p>单卡 RTX 3060 12GB &#x2F; Windows 上实测跑通。</p><p>我现在把它开源在 <a href="https://github.com/mousebomb/mbai-platform">https://github.com/mousebomb/mbai-platform</a> 了。 </p><h2 id="一、缘起：为了玩《影之刃零》，我决定给硬盘做一次大扫除"><a href="#一、缘起：为了玩《影之刃零》，我决定给硬盘做一次大扫除" class="headerlink" title="一、缘起：为了玩《影之刃零》，我决定给硬盘做一次大扫除"></a>一、缘起：为了玩《影之刃零》，我决定给硬盘做一次大扫除</h2><p>做MBAI的契机，是因为我积累了很多年的乱七八糟的工具链，导致我PC机硬盘不够了。</p><p>作为一个臭打游戏的，为了玩影之刃零，要腾挪一些硬盘空间。于是我就让agent查了一下，我的各种需求都分散着弄了哪些，一查发现从2022年到今年，累计的杂项和重复项还挺多，光StableDiffusion就有3个版本，最早的在2023年5月之后就没再使用过。此外Flux_Forge（带FLUX和SDXL）、cosyvoice音色克隆带模型、mockingbird语音克隆带模型、sd-controlnet的项目、各种LoRA模型、framepack、comfyui、voxCPM语音项目，乱七八糟的太多了，占了很多重复的存储空间。</p><p>我就想，为什么会有这么多，而且模型管理、目录管理很费时间，每次出来新技术想试玩，以前都是查资料手动部署，跑通一个功能有可能就要费一下午的时间，而且依赖包环境，以前用conda自己手动配，麻烦死了，后来升级到uv，磁盘空间缓解了一点，但还是各自为政，每次跑新模型、项目可能又得搭一套。</p><p>现在都agent时代了，要简化、合并。我就决定开发一个统一的本地平台，把所有能力封装进同一个后端：对内通过 <code>uv</code> 统一管理依赖，对外既可以让智能体直接发起请求、编排流程，也提供一个局域网可用的网页前端（像框选局部重绘、图片编辑这类强交互场景，还是离不开人类动手）。</p><p>在这个思路下，MBAI整合我日常需要所有的多模态能力：</p><ul><li><strong>图像能力</strong>：文生图、带参考图生图、图片编辑、图层分离、擦除背景、局部重绘、ControlNet 控制生图、人物换脸、图片超分、面部修复。</li><li><strong>视频能力</strong>：文&#x2F;图生视频、动作迁移、换脸、视频超分、FramePack 视频延展、首尾帧控制视频等。</li><li><strong>语音能力</strong>：语音合成、音色克隆、音色设计、语音转写。</li><li><strong>扩展与调度</strong>：支持持续接入新的开源模型（如 Flux-dev、Qwen-Image、ZImage、Stable Diffusion、MOSS-Image、Qwen-Animate 以及未来的新模型）；所有任务进入统一队列排队执行，不阻塞前端交互。</li></ul><p>开发好这个统一平台后，就可以把重复的模型都合并归整到一处去了。硬盘清爽一些，也不用人为在各个工具间启动、退出切换了。</p><h2 id="二、理念：Agent-时代，GUI-应该退居二线"><a href="#二、理念：Agent-时代，GUI-应该退居二线" class="headerlink" title="二、理念：Agent 时代，GUI 应该退居二线"></a>二、理念：Agent 时代，GUI 应该退居二线</h2><p>做完 MBAI，我也顺带把这两年一直在琢磨的一个开发理念彻底理顺了：<strong>在 Agent 时代，服务端软件应该原生支持 Agent 调用，其次再考虑图形化用户界面（GUI）。</strong></p><p>传统软件默认操作者是人，所以花大量精力做表单、弹窗和复杂的交互页面；但如果操作者变成了智能体，这些界面反而成了冗余。基于这个想法，我在公司的医疗播客科普平台，以及我自己的个人财务平台上，都采用了「服务端 + 智能体跑全功能」的架构。</p><p>后端在设计之初就把权限和审计模块做扎实，而图形化界面则变成了一个可选项——用户通常只需要登录进去拿到密钥，选好自己使用的 Agent Harness，一键导出配置命令，粘贴到命令行里，之后就可以在智能体里直接用自然语言完成所有操作。界面变轻了，人的操作路径反而更短了，MBAI 也同样延续了这套思路。</p><p>把 MBAI 开源出来，希望能帮到同样被本地 AI 工具链和硬盘空间折磨的朋友。</p><h2 id="三、界面展示"><a href="#三、界面展示" class="headerlink" title="三、界面展示"></a>三、界面展示</h2><p><img src="https://cdn.mousebomb.org/blog/auto/20261208-mbai-gallery16.webp" alt="作品墙第16页"></p><p><img src="https://cdn.mousebomb.org/blog/auto/20261208-mbai-gallery20.webp" alt="作品墙第20页"></p><p><img src="https://cdn.mousebomb.org/blog/auto/20261208-mbai-gallery23.webp" alt="作品墙第23页"></p><p><img src="https://cdn.mousebomb.org/blog/auto/20261208-mbai-matrix.webp" alt="能力矩阵"></p><h2 id="四、案例展示"><a href="#四、案例展示" class="headerlink" title="四、案例展示"></a>四、案例展示</h2><p>平台是拿来干活的。下面几个上线项目的美术素材由它产出，截图取自作品墙和线上站点。</p><h3 id="知识小镇-·-study-town-pub"><a href="#知识小镇-·-study-town-pub" class="headerlink" title="知识小镇 · study-town-pub"></a>知识小镇 · study-town-pub</h3><p>给四年级小学生玩的数学养成游戏《<a href="https://github.com/mousebomb/study-town-pub">知识小镇 · study-town-pub(github)</a>》（<a href="https://mousebomb.github.io/study-town-pub/">在线试玩</a>）。<br>角色立绘和 43 套换出底图 + 改衣，<br>地图 &#x2F; 宠物 &#x2F; UI &#x2F; 商品缩略图生成，透明底抠图，<br>另有一批素材在生成后做二次处理（抠图、超分、边缘换色）。<br>等角家具走的是另一条 Blender 白膜 + 图生图管线，如果有需要以后再单独开教程或者出skill。</p><p><img src="https://cdn.mousebomb.org/blog/auto/20261208-mbai-study-town.webp" alt="知识小镇（游戏内画面）"></p><h3 id="鼠标炸弹官网"><a href="#鼠标炸弹官网" class="headerlink" title="鼠标炸弹官网"></a>鼠标炸弹官网</h3><p>Mousebomb的个人官网。站内那批手绘线稿插画由本平台出图。</p><p><img src="https://cdn.mousebomb.org/blog/auto/20261208-mbai-mousebomb.webp" alt="鼠标炸弹官网"></p><h3 id="银河茉莉官网"><a href="#银河茉莉官网" class="headerlink" title="银河茉莉官网"></a>银河茉莉官网</h3><p>生图、抠图、图片超分、视频超分都用到了：插图和封面先出图，人物 &#x2F; 静物抠成透明底，发布前的图片和视频再做超分。</p><p><img src="https://cdn.mousebomb.org/blog/auto/20261208-mbai-jessamine.webp" alt="银河茉莉官网（整页）"></p><p><a href="https://jessamine.net/">查看银河茉莉官网</a></p><h3 id="画风辞典"><a href="#画风辞典" class="headerlink" title="画风辞典"></a>画风辞典</h3><p>200 种画风的示意图与提示词词典，每个风格那张静物图由本平台批量出图<br>（站点「产出信息」里标注的来源就是本地 MBAI 平台），提示词可以直接复制给 Agent 复用。</p><p><img src="https://cdn.mousebomb.org/blog/auto/20261208-mbai-artstyles.webp" alt="画风辞典 · 精选集"></p><p><a href="https://artstyles.jessamine.net/">查看画风辞典</a></p>]]></content>
+    
+    
+    <summary type="html">硬盘被十几年攒下的工具链吃空了——三个版本的 StableDiffusion、Flux_Forge、cosyvoice、mockingbird、framepack、comfyui……为了玩《影之刃零》腾空间，我把它们收进同一个本地平台：一个 uv 管依赖的后端，生图、视频、语音全覆盖，统一队列，以 Skill/MCP 交给智能体调用。已开源。</summary>
+    
+    
+    
+    <category term="AI" scheme="https://flashj.cn/categories/AI/"/>
+    
+    
+    <category term="AI" scheme="https://flashj.cn/tags/AI/"/>
+    
+    <category term="开源" scheme="https://flashj.cn/tags/%E5%BC%80%E6%BA%90/"/>
+    
+    <category term="MCP" scheme="https://flashj.cn/tags/MCP/"/>
+    
+    <category term="工具软件" scheme="https://flashj.cn/tags/%E5%B7%A5%E5%85%B7%E8%BD%AF%E4%BB%B6/"/>
+    
+    <category term="ComfyUI" scheme="https://flashj.cn/tags/ComfyUI/"/>
+    
+    <category term="文生图" scheme="https://flashj.cn/tags/%E6%96%87%E7%94%9F%E5%9B%BE/"/>
+    
+  </entry>
+  
+  
+  
+  <entry>
+    <title>SMTP 时代：代码可以公开，但我的提示词必须私有</title>
+    <link href="https://flashj.cn/smtp-show-me-the-prompt.html"/>
+    <id>https://flashj.cn/smtp-show-me-the-prompt.html</id>
+    <published>2026-12-08T09:45:02.000Z</published>
+    <updated>2026-12-08T12:44:43.186Z</updated>
+    
+    
+    <content type="html"><![CDATA[<h1 id="SMTP-时代：代码可以公开，但我的提示词必须私有"><a href="#SMTP-时代：代码可以公开，但我的提示词必须私有" class="headerlink" title="SMTP 时代：代码可以公开，但我的提示词必须私有"></a>SMTP 时代：代码可以公开，但我的提示词必须私有</h1><p>在 AI 时代，软件工程的底层逻辑正在发生一次彻底的翻转。</p><p>我现在每天要在十几个项目之间穿梭，靠着 Agent 协作，日均产出能轻松破百个 commit，日均变更7400行代码(排除统计非代码文件变更、排除统计<code>openapi-gen</code>生成的代码)。坦白讲，到了这个体量，代码产出物已经不再适合由人类逐行 Review 了。</p><p>但这也带来了一个最现实的问题：<strong>如果我不逐行看代码，怎么保护项目不出现无法回滚、难以弥补的致命差错？</strong></p><p>我的答案是：把安全网从「人工审代码」转移到 <strong>Git 版本控制</strong> 和 <strong>日志审计</strong> 上，并彻底重构我对「项目资产」的认知——欢迎来到 <strong>SMTP（Show me the prompt）</strong> 时代。</p><h2 id="一、价值转移：项目拆成「代码」和「思考」"><a href="#一、价值转移：项目拆成「代码」和「思考」" class="headerlink" title="一、价值转移：项目拆成「代码」和「思考」"></a>一、价值转移：项目拆成「代码」和「思考」</h2><p>既然代码可以轻易被生成，产能和核心价值就不再落在源代码上。正因为代码越来越不值钱，现代项目的价值其实可以清晰地拆成两部分：<strong>代码部分</strong>，和<strong>思考部分</strong>。</p><p>代码只是过程产物，而人的思考沉淀，最终体现为提示词与决策过程。顺着这个逻辑往下推，我认为<strong>未来是一个「代码公开、提示词私有化」的时代</strong>。</p><p>代码本身可以开源、可以托管、可以任由 Agent 重写；但驱动这些代码诞生的初衷、需求、权衡、品味和判断，才是开发者真正不可替代的私产。</p><h2 id="二、工程落地：私有全局-devlog-仓库-各项目软链接"><a href="#二、工程落地：私有全局-devlog-仓库-各项目软链接" class="headerlink" title="二、工程落地：私有全局 devlog 仓库 + 各项目软链接"></a>二、工程落地：私有全局 <code>devlog</code> 仓库 + 各项目软链接</h2><p>基于这个理念，我把自己的每一个项目都硬生生拆成了两半：<strong>代码仓库</strong>和 <strong><code>devlog</code> 仓库</strong>(全局唯一)。</p><ul><li><strong>代码仓库：交给机器，全自动托管。</strong> Git 的分支开发、合并、回滚这些基础操作，Agent 本身就玩得很溜，不用人类操心。我现在直接把代码仓库配置成了全自动同步远程，只要测试和约束没问题，具体代码怎么改、怎么推，我基本不再过问。</li><li><strong><code>devlog</code> 仓库：私有集中管理，跨项目软链接。</strong> 我单独建了一个私有的 <code>devlog</code> 仓库，所有项目都通过软链接（symlink）挂载访问它。同时，我在提示词里写死了强制规范：<strong>人 ↔ 智能体的每一轮代码改动，都必须落盘归档</strong>——包括原始需求是什么、为什么做这个变更、当时如何决策、以及附带了哪些代码修改。</li></ul><p>这样一来，哪怕每天产出上百个 commit，每一次变更也都是有据可依的。</p><h2 id="三、复利效应：跨项目记忆，与彻底告别手写工作日志"><a href="#三、复利效应：跨项目记忆，与彻底告别手写工作日志" class="headerlink" title="三、复利效应：跨项目记忆，与彻底告别手写工作日志"></a>三、复利效应：跨项目记忆，与彻底告别手写工作日志</h2><p>把「思考」从「代码」里剥离出来单独沉淀后，整个工作流产生了意想不到的复利：</p><ul><li><strong>随时可追溯，不再怕返工</strong>：哪怕过了几个月，记不清当初为什么要做某个奇怪的兼容，或者需求需要推倒重来，直接翻 <code>devlog</code> 就能瞬间还原当时的上下文和决策现场。</li><li><strong>打破跨项目黑盒</strong>：因为 <code>devlog</code> 是跨项目共享的，前后端、多端之间的历史变迁不再割裂。我在任何一个项目里直接问 Agent，它都能顺着 <code>devlog</code> 自己查清前因后果，完全不需要我一遍遍重复背景。</li><li><strong>复盘只面向「人」</strong>：现在我做个人复盘，只看 <code>devlog</code> 仓库，不再看代码仓库。因为这里面记录的全是我的初衷、需求、决策、品味与判断，只是顺带附上了 Agent 的实施方案。我只关心属于人的这部分。</li></ul><p>最后还有一个极度舒适的副产品：我的 Agent 每天晚上会自动汇总当天的 <code>devlog</code>，提炼成一份摘要直接写进我的日记里。从那以后，我连工作日志都不用自己写了。</p><p>过去我们常说 <em>Talk is cheap, show me the code</em>；而在 Agent 接管编码的今天，代码成了最便宜的耗材，真正昂贵的，是屏幕前那个人究竟想清楚了什么。</p>]]></content>
+    
+    
+    <summary type="html">日均上百个 commit、7400 行代码，人已经不可能逐行 Review。我把安全网从「人工审代码」挪到 Git 版本控制和 devlog 审计，并把项目资产拆成「代码」与「思考」两半：代码全自动托管，思考私有不外流。SMTP——Show me the prompt。</summary>
+    
+    
+    
+    <category term="AI" scheme="https://flashj.cn/categories/AI/"/>
+    
+    
+    <category term="AI" scheme="https://flashj.cn/tags/AI/"/>
+    
+    <category term="vibecoding" scheme="https://flashj.cn/tags/vibecoding/"/>
+    
+    <category term="agent" scheme="https://flashj.cn/tags/agent/"/>
+    
+    <category term="Prompt Engineering" scheme="https://flashj.cn/tags/Prompt-Engineering/"/>
+    
+    <category term="Git" scheme="https://flashj.cn/tags/Git/"/>
+    
+    <category term="软件工程" scheme="https://flashj.cn/tags/%E8%BD%AF%E4%BB%B6%E5%B7%A5%E7%A8%8B/"/>
+    
+  </entry>
   
   
   
@@ -623,11 +691,11 @@
     
     <category term="token" scheme="https://flashj.cn/tags/token/"/>
     
+    <category term="Paseo" scheme="https://flashj.cn/tags/Paseo/"/>
+    
     <category term="CommandCode" scheme="https://flashj.cn/tags/CommandCode/"/>
     
     <category term="goat" scheme="https://flashj.cn/tags/goat/"/>
-    
-    <category term="Paseo" scheme="https://flashj.cn/tags/Paseo/"/>
     
   </entry>
   
@@ -662,76 +730,6 @@
     <category term="OpenCode" scheme="https://flashj.cn/tags/OpenCode/"/>
     
     <category term="token" scheme="https://flashj.cn/tags/token/"/>
-    
-  </entry>
-  
-  
-  
-  <entry>
-    <title>DeepSeek Harness 和 Qwen3.8 都不是我的刚需</title>
-    <link href="https://flashj.cn/no-more-fomo-dsh-qwen38.html"/>
-    <id>https://flashj.cn/no-more-fomo-dsh-qwen38.html</id>
-    <published>2026-08-23T14:10:00.000Z</published>
-    <updated>2026-10-18T11:00:49.792Z</updated>
-    
-    
-    <content type="html"><![CDATA[<p>最近DeepSeek Harness 让AI圈子里的很多人沸腾了，但我用了一次就没有继续。</p><p>究其原因，<br>DSH现在还是preview，官方明确标注了，随时会做影响兼容性的大改动，现在是社区激烈碰撞、共创的时期。</p><p>对于我这样求新又求稳定的人来说，我求新，却没那么新。</p><p>我求稳，需要每天能稳定让Agent辅助我，作为我的第二大脑，我不能轻易接受破坏性的改造。</p><p>我发现现在有很多人转到用DSH居然是从OpenClaw&#x2F;Hermes转的，这当然对他们来说是很大的进化。<br>但我OpenCode + Paseo + OpenViking用得实在太顺了，顺到我想不出来有任何刚需是需要用到DSH。</p><p>我也希望DSH能接入Paseo，但目前比较方便的是ACP方式接入，这个达不到我的要求。<br>如果我要急着用的话，基于 <code>opencode-agent.ts</code> 改造一份<code>dsh-agent.ts</code>也未尝不可，<br>但是代价是，短期内可能要跟着dsh频繁改动，这我受不了。</p><p>紧接着Qwen3.8 27B能力起飞了，但我没有本地部署。</p><p>究其原因，<br>我这点本地算力虽然能运行，但是去年和前年一路用下来，已经疲劳了。<br>还是opencode go简单粗暴，量大管饱，有这点折腾本地部署的功夫还不如直接用MaaS的。<br>我本地Ollama跑着Qwen-embedding 0.6B给OpenViking做embedding就很适合我。</p><p>拒绝FOMO，一切对我没有实质、可控、稳定帮助的新玩意儿，都是噪音。</p>]]></content>
-    
-    
-    <summary type="html">DeepSeek Harness 让很多人沸腾了，我用了一次就没继续；Qwen3.8 27B 能力起飞了，我也没有本地部署。求新又求稳的取舍之下，OpenCode + Paseo + OpenViking 已经足够顺，一切没有实质、可控、稳定帮助的新玩意儿，都是噪音。</summary>
-    
-    
-    
-    <category term="AI" scheme="https://flashj.cn/categories/AI/"/>
-    
-    
-    <category term="AI" scheme="https://flashj.cn/tags/AI/"/>
-    
-    <category term="agent" scheme="https://flashj.cn/tags/agent/"/>
-    
-    <category term="DeepSeek" scheme="https://flashj.cn/tags/DeepSeek/"/>
-    
-    <category term="qwen" scheme="https://flashj.cn/tags/qwen/"/>
-    
-    <category term="OpenCode" scheme="https://flashj.cn/tags/OpenCode/"/>
-    
-  </entry>
-  
-  
-  
-  <entry>
-    <title>接入 OpenViking，统一 OpenCode 和 Hermes 的记忆</title>
-    <link href="https://flashj.cn/openviking-setup.html"/>
-    <id>https://flashj.cn/openviking-setup.html</id>
-    <published>2026-08-02T04:25:00.000Z</published>
-    <updated>2026-10-19T04:16:26.661Z</updated>
-    
-    
-    <content type="html"><![CDATA[<h2 id="openviking接入"><a href="#openviking接入" class="headerlink" title="openviking接入"></a>openviking接入</h2><p><a href="https://www.openviking.ai/">https://www.openviking.ai/</a></p><p>uv tool安装</p><pre><code>uv tool install openviking --python 3.12</code></pre><p>按照道理来讲，安装完了这个就可以使用Ov和OpenViking Server了。 也可以接入OpenCode，OpenCode要装个插件。但是我现在需要解决embedding模型的问题和VLM模型的问题。<br>VLM可以用小米的模型。<br>Embedding模型用Agent Plan带的吧。</p><p>Embedding:</p><ul><li>embedding 模型id： <code>doubao-embedding-vision</code></li><li>baseURL : <code>https://ark.cn-beijing.volces.com/api/plan/v3</code><br>VLM:</li><li>Opencode Go的 mimo2.5</li></ul><p>在整理这个资料的过程当中，学习到了几个新的知识：</p><ul><li>uv管理的python是只占用同一份存储空间的</li><li>uv tool install 是安装全局，且工具使用自己的python解释器，互相独立</li><li>之前的markitdown其实也可以用uv tool install安装，而并不要找一个路径uv sync装</li></ul><p>好那就开始安装openviking吧。<br>具体步骤记录：</p><h3 id="安装ov"><a href="#安装ov" class="headerlink" title="安装ov"></a>安装ov</h3><pre><code class="language-sh">uv tool install openviking --upgrade</code></pre><p>Installed 4 executables: openviking, openviking-server, ov, vikingbot</p><p>安装完成，可以使用客户端命令 <code>ov</code>（<code>openviking</code> 是其别名）和服务端命令 <code>openviking-server</code>。</p><h3 id="配置"><a href="#配置" class="headerlink" title="配置"></a>配置</h3><pre><code>openviking-server init</code></pre><p>通过它自带的配置了一下。然后呢我发现它火山引擎配的那个URL不对，因为我是Agent的plan。所以我就手动去配置文件里面改了一下。</p><p>然后再运行<code>openviking-server doctor</code>报一个socks错（因为我命令行有时候开了代理）：</p><pre><code> openviking-server doctorOpenViking Doctor  Config:        PASS  /Users/rhett/.openviking/ov.conf  Python:        PASS  3.14.2 (&gt;= 3.10 required)  Native Engine: PASS  variant=native  AGFS:          PASS  AGFS SDK 0.1.713:05:11 - LiteLLM:WARNING: get_model_cost_map.py:264 - LiteLLM: Failed to fetch remote model cost map from https://raw.githubusercontent.com/BerriAI/litellm/main/model_prices_and_context_window.json: Using SOCKS proxy, but the &#39;socksio&#39; package is not installed. Make sure to install httpx using `pip install httpx[socks]`.. Falling back to local backup.  Embedding:     FAIL  volcengine/doubao-embedding-vision api_base=https://ark.cn-beijing.volces.com/api/plan/v3 dimension=1024 (invalid embedding config: Using SOCKS proxy, but the &#39;socksio&#39; package is not installed. Make sure to install httpx using `pip install httpx[socks]`.)                 Fix: Fix embedding.dense provider/model/api_base/dimension in ov.conf  VLM:           PASS  openai/mimo-v2.5  Ollama:        PASS  not configured  VikingBot:     PASS  VikingBot aligned with dev OpenViking auth  Disk:          PASS  2164.6 GB free in /Users/rhett/.openviking/data  1 check(s) failed. See above for fix suggestions.</code></pre><p>但我现在不知道怎么，因为我是用UV tool install 安装的ov，那怎么给这个ov的依赖安装<code>httpx[socks]</code>呢？</p><p>查询发现可以用<code>--with</code>来安装。</p><p>追加重装了一次：</p><pre><code>uv tool install openviking --reinstall --with &quot;httpx[socks]&quot;</code></pre><p>这次校验通过了。</p><pre><code class="language-sh">at 13:09 ❯ openviking-server doctorOpenViking Doctor  Config:        PASS  /Users/rhett/.openviking/ov.conf  Python:        PASS  3.14.2 (&gt;= 3.10 required)  Native Engine: PASS  variant=native  AGFS:          PASS  AGFS SDK 0.1.7  Embedding:     PASS  volcengine/doubao-embedding-vision api_base=https://ark.cn-beijing.volces.com/api/plan/v3 dimension=1024 probe ok (dimension=1024)  VLM:           PASS  openai/mimo-v2.5  Ollama:        PASS  not configured  VikingBot:     PASS  VikingBot aligned with dev OpenViking auth  Disk:          PASS  2164.5 GB free in /Users/rhett/.openviking/data  All checks passed.</code></pre><h3 id="运行服务端"><a href="#运行服务端" class="headerlink" title="运行服务端"></a>运行服务端</h3><p>居然报错：</p><pre><code class="language-sh">openviking-serverTraceback (most recent call last):  File &quot;/Users/rhett/.local/bin/openviking-server&quot;, line 10, in &lt;module&gt;    sys.exit(main())             ~~~~^^  File &quot;/Users/rhett/.local/share/uv/tools/openviking/lib/python3.14/site-packages/openviking_cli/server_bootstrap.py&quot;, line 104, in main    _real_main()    ~~~~~~~~~~^^  File &quot;/Users/rhett/.local/share/uv/tools/openviking/lib/python3.14/site-packages/openviking/server/bootstrap.py&quot;, line 282, in main    app = create_app(config)  File &quot;/Users/rhett/.local/share/uv/tools/openviking/lib/python3.14/site-packages/openviking/server/app.py&quot;, line 716, in create_app    from openviking.server.mcp_endpoint import create_mcp_app  File &quot;/Users/rhett/.local/share/uv/tools/openviking/lib/python3.14/site-packages/openviking/server/mcp_endpoint.py&quot;, line 27, in &lt;module&gt;    from mcp.server.fastmcp import FastMCPModuleNotFoundError: No module named &#39;mcp.server.fastmcp&#39;</code></pre><pre><code class="language-sh">$ uv tool uninstall openviking &amp;&amp; uv tool install openviking --python 3.12 --with &quot;httpx[socks]&quot; 2&gt;&amp;1 | tail -15</code></pre><p>降级3.12 依然不行，</p><pre><code>$ uv tool install openviking --python 3.12 --with &quot;httpx[socks]&quot; --with &quot;mcp&lt;2&quot; --reinstall 2&gt;&amp;1 | tail -6</code></pre><p>mcp 报错的原因（和 httpx[socks] 无关）：</p><ul><li>openviking 依赖声明 mcp&gt;&#x3D;1.27.0 无上限，uv 解析时拿了刚发布的 mcp 2.0.0</li><li>mcp 2.0 是破坏性重构，删掉了 mcp.server.fastmcp 模块，openviking 0.4.11 还在用旧 API<br>修复：重装并 pin mcp&lt;2：</li></ul><pre><code>uv tool install openviking --python 3.12 --with &quot;httpx[socks]&quot; --with &quot;mcp&lt;2&quot; --reinstall</code></pre><p>两个关键选择：</p><ol><li>Python 3.12（不是 3.14）：mcp 1.x 不支持 3.14，3.14 会强迫 uv 用 mcp 2.0</li><li><code>--with &quot;mcp&lt;2&quot;</code>：显式锁住 mcp 1.x，这是核心修复</li></ol><p>启动成功，可在浏览器打开<code>http://localhost:1933/</code>。</p><h3 id="配置OpenCode接入"><a href="#配置OpenCode接入" class="headerlink" title="配置OpenCode接入"></a>配置OpenCode接入</h3><pre><code class="language-sh">bash &lt;(curl -fsSL https://ovrelease.tos-cn-beijing.volces.com/memory-plugin-shared/install.sh) --harness opencode# 输入 http://127.0.0.1:1933；如果启用了认证，再输入 API Key</code></pre><pre><code class="language-sh">at 13:31 ❯ bash &lt;(curl -fsSL https://ovrelease.tos-cn-beijing.volces.com/memory-plugin-shared/install.sh) --harness opencodeLanguage / 语言   ( ) English &gt; (•) 中文   ↑/↓ move · 1-9 jump · enter confirm1. 环境检查==&gt; OS: Darwin==&gt; 已选择： opencode安装源模式   ( ) GitHub  （默认；支持远程更新） &gt; (•) 火山引擎 TOS 镜像（无法访问 GitHub 时使用）   ↑/↓ 移动 · 数字直选 · 回车确认2. OpenViking 凭据配置 (/Users/rhett/.openviking/ovcli.conf)==&gt; 未找到已有配置。连接到哪个 OpenViking 服务？   ( ) 自建 / 本地  [http://127.0.0.1:1933]   ( ) 火山引擎 OpenViking 云服务  [api.vikingdb.cn-beijing.volces.com] &gt; (•) 自定义 URL / 保持当前  [http://127.0.0.1:1933]   ↑/↓ 移动 · 数字直选 · 回车确认??  服务地址 [http://127.0.0.1:1933]:??  API key（本地免鉴权模式请直接回车）:==&gt; 已更新： url: — -&gt; http://127.0.0.1:1933==&gt; 凭据已就绪： /Users/rhett/.openviking/ovcli.conf==&gt; 之后可重跑本安装脚本重新配置。==&gt; 安装源模式： archive (渠道: tos)3. Marketplace 归档==&gt; 下载归档==&gt;   https://ovrelease.tos-cn-beijing.volces.com/releases/latest/memory-plugin-marketplace.zip4. OpenCode 插件==&gt; OpenCode 文件插件已安装： /Users/rhett/.config/opencode/plugins/openviking5. 安装校验==&gt; opencode: openviking-memory 看起来已安装==&gt; opencode: MCP server 已注册完成==&gt; 凭据： /Users/rhett/.openviking/ovcli.conf==&gt; OpenCode: @openviking/opencode-plugin~/Downloads took 42sat 13:32 ❯</code></pre><p>重启Opencode生效，可以在<code>/status</code>里看到。<br>后续聊天会自动被hook写入记忆到openviking中。</p><h3 id="设置开机自启动server"><a href="#设置开机自启动server" class="headerlink" title="设置开机自启动server"></a>设置开机自启动server</h3><p>手动创建<code>~/Library/LaunchAgents/com.openviking.server.plist</code>：</p><pre><code class="language-xml">&lt;?xml version=&quot;1.0&quot; encoding=&quot;UTF-8&quot;?&gt;&lt;!DOCTYPE plist PUBLIC &quot;-//Apple//DTD PLIST 1.0//EN&quot; &quot;http://www.apple.com/DTDs/PropertyList-1.0.dtd&quot;&gt;&lt;plist version=&quot;1.0&quot;&gt;&lt;dict&gt;    &lt;key&gt;Label&lt;/key&gt;    &lt;string&gt;com.openviking.server&lt;/string&gt;    &lt;key&gt;ProgramArguments&lt;/key&gt;    &lt;array&gt;        &lt;string&gt;/Users/rhett/.local/bin/openviking-server&lt;/string&gt;    &lt;/array&gt;    &lt;key&gt;RunAtLoad&lt;/key&gt;    &lt;true/&gt;    &lt;key&gt;KeepAlive&lt;/key&gt;    &lt;true/&gt;    &lt;key&gt;WorkingDirectory&lt;/key&gt;    &lt;string&gt;/Users/rhett/.openviking&lt;/string&gt;    &lt;key&gt;StandardOutPath&lt;/key&gt;    &lt;string&gt;/Users/rhett/.openviking/openviking.log&lt;/string&gt;    &lt;key&gt;StandardErrorPath&lt;/key&gt;    &lt;string&gt;/Users/rhett/.openviking/openviking.err.log&lt;/string&gt;&lt;/dict&gt;&lt;/plist&gt;</code></pre><h3 id="配置hermes接入"><a href="#配置hermes接入" class="headerlink" title="配置hermes接入"></a>配置hermes接入</h3><p>原始状态：</p><pre><code>at 13:55 ❯ hermes memory statusMemory status────────────────────────────────────────  Built-in:  always active  Provider:  (none — built-in only)  Installed plugins:    • byterover  (API key / local)    • hindsight  (API key / local)    • holographic  (local)    • honcho  (API key / local)    • mem0  (API key / local)    • openviking  (API key / local)    • retaindb  (API key / local)    • supermemory  (requires API key)</code></pre><p>改成接入openviking：</p><pre><code>hermes memory setup# 选择 openviking，然后输入 endpoint / API Keyhermes memory status</code></pre><h3 id="使用体验"><a href="#使用体验" class="headerlink" title="使用体验"></a>使用体验</h3><p>随着在Paseo中使用OpenCode对话，或者在terminal中直接跟Hermes发起对话。在对话结束时，它就会把一些记忆自动地归档进去，提取并归档。然后同时session也会完整地保存到库当中，这倒是挺方便。</p><p>但是像Identity啊、 Soul啊，这几个文档，它并不是完整的从Hermes当中同步过来，而是自动根据所需提取一些关键信息。</p><p>目前对我来说好像能够体会到的就是Hermes跟Open Code的记忆可以互相打通了，那之前是各存各的。那当然了，其实之前我如果一定要互相调取的话，也能调得到，这其实都是存在本地磁盘上嘛，只是路径不一样。但是现在有一个统一管理呢，也还好。而且这个统一管理之后，它会把每一次的对话都做embedding，相当于一个全自动的复盘。比之前只存原始对话记录要更科学一些。</p><p>目前我感受到最大的好处就是我每天零散的布置给Open Code的各种任务，可以晚上一句话让它复盘总结。</p>]]></content>
-    
-    
-    <summary type="html">每天零散布置给 OpenCode 各种任务，晚上想一句话就让它复盘总结。但之前 OpenCode 的记忆和 Hermes 的记忆各存各的，没法统一。用 uv 装好 OpenViking，踩了两个坑（httpx[socks]、mcp 2.0 破坏性升级），最后把 OpenCode 和 Hermes 的记忆打通，实现全自动归档与复盘。</summary>
-    
-    
-    
-    <category term="工具软件" scheme="https://flashj.cn/categories/%E5%B7%A5%E5%85%B7%E8%BD%AF%E4%BB%B6/"/>
-    
-    
-    <category term="火山引擎" scheme="https://flashj.cn/tags/%E7%81%AB%E5%B1%B1%E5%BC%95%E6%93%8E/"/>
-    
-    <category term="MCP" scheme="https://flashj.cn/tags/MCP/"/>
-    
-    <category term="Hermes" scheme="https://flashj.cn/tags/Hermes/"/>
-    
-    <category term="记忆系统" scheme="https://flashj.cn/tags/%E8%AE%B0%E5%BF%86%E7%B3%BB%E7%BB%9F/"/>
-    
-    <category term="OpenCode" scheme="https://flashj.cn/tags/OpenCode/"/>
-    
-    <category term="Paseo" scheme="https://flashj.cn/tags/Paseo/"/>
-    
-    <category term="OpenViking" scheme="https://flashj.cn/tags/OpenViking/"/>
-    
-    <category term="uv" scheme="https://flashj.cn/tags/uv/"/>
     
   </entry>
   

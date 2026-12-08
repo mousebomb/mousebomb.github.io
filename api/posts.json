@@ -1,9 +1,49 @@
 {
-  "generated": "2026-12-08T01:40:47.003Z",
+  "generated": "2026-12-08T13:35:53.111Z",
   "lang": "zh-CN",
   "count": 20,
-  "total": 600,
+  "total": 602,
   "posts": [
+    {
+      "slug": "mbai-platform",
+      "title": "MBAI：生图、视频、语音本地部署一站式平台",
+      "url": "https://flashj.cn/mbai-platform.html",
+      "date": "2026-12-08T12:30:00.000Z",
+      "updated": "2026-12-08T12:49:16.368Z",
+      "cover": "https://cdn.mousebomb.org/blog/auto/20261208-mbai-cover.webp",
+      "excerpt": "硬盘被十几年攒下的工具链吃空了——三个版本的 StableDiffusion、Flux_Forge、cosyvoice、mockingbird、framepack、comfyui……为了玩《影之刃零》腾空间，我把它们收进同一个本地平台：一个…",
+      "tags": [
+        "AI",
+        "开源",
+        "MCP",
+        "工具软件",
+        "ComfyUI",
+        "文生图"
+      ],
+      "categories": [
+        "AI"
+      ]
+    },
+    {
+      "slug": "smtp-show-me-the-prompt",
+      "title": "SMTP 时代：代码可以公开，但我的提示词必须私有",
+      "url": "https://flashj.cn/smtp-show-me-the-prompt.html",
+      "date": "2026-12-08T09:45:02.000Z",
+      "updated": "2026-12-08T12:44:43.186Z",
+      "cover": "https://cdn.mousebomb.org/blog/auto/20261208-smtp-cover.webp",
+      "excerpt": "日均上百个 commit、7400 行代码，人已经不可能逐行 Review。我把安全网从「人工审代码」挪到 Git 版本控制和 devlog 审计，并把项目资产拆成「代码」与「思考」两半：代码全自动托管，思考私有不外流。SMTP——Show…",
+      "tags": [
+        "AI",
+        "vibecoding",
+        "agent",
+        "Prompt Engineering",
+        "Git",
+        "软件工程"
+      ],
+      "categories": [
+        "AI"
+      ]
+    },
     {
       "slug": "shuangjian-education-rlhf-to-rlvr",
       "title": "从AI发展视角对教育减负的一点思考",
@@ -354,9 +394,9 @@
         "OpenCode",
         "配置",
         "token",
+        "Paseo",
         "CommandCode",
-        "goat",
-        "Paseo"
+        "goat"
       ],
       "categories": [
         "工具软件"
@@ -377,47 +417,6 @@
         "工具软件",
         "OpenCode",
         "token"
-      ],
-      "categories": [
-        "工具软件"
-      ]
-    },
-    {
-      "slug": "no-more-fomo-dsh-qwen38",
-      "title": "DeepSeek Harness 和 Qwen3.8 都不是我的刚需",
-      "url": "https://flashj.cn/no-more-fomo-dsh-qwen38.html",
-      "date": "2026-08-23T14:10:00.000Z",
-      "updated": "2026-10-18T11:00:49.792Z",
-      "cover": "https://cdn.mousebomb.org/blog/auto/cover-B-deep-ink.webp",
-      "excerpt": "DeepSeek Harness 让很多人沸腾了，我用了一次就没继续；Qwen3.8 27B 能力起飞了，我也没有本地部署。求新又求稳的取舍之下，OpenCode + Paseo + OpenViking 已经足够顺，一切没有实质、可控、稳…",
-      "tags": [
-        "AI",
-        "agent",
-        "DeepSeek",
-        "qwen",
-        "OpenCode"
-      ],
-      "categories": [
-        "AI"
-      ]
-    },
-    {
-      "slug": "openviking-setup",
-      "title": "接入 OpenViking，统一 OpenCode 和 Hermes 的记忆",
-      "url": "https://flashj.cn/openviking-setup.html",
-      "date": "2026-08-02T04:25:00.000Z",
-      "updated": "2026-10-19T04:16:26.661Z",
-      "cover": "https://cdn.mousebomb.org/blog/auto/openviking.jpg",
-      "excerpt": "每天零散布置给 OpenCode 各种任务，晚上想一句话就让它复盘总结。但之前 OpenCode 的记忆和 Hermes 的记忆各存各的，没法统一。用 uv 装好 OpenViking，踩了两个坑（httpx[socks]、mcp 2.0 …",
-      "tags": [
-        "火山引擎",
-        "MCP",
-        "Hermes",
-        "记忆系统",
-        "OpenCode",
-        "Paseo",
-        "OpenViking",
-        "uv"
       ],
       "categories": [
         "工具软件"

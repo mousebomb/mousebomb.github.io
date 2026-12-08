@@ -1,9 +1,49 @@
 {
-  "generated": "2026-12-08T01:41:19.964Z",
+  "generated": "2026-12-08T13:36:25.103Z",
   "lang": "en",
   "count": 20,
-  "total": 411,
+  "total": 413,
   "posts": [
+    {
+      "slug": "mbai-platform",
+      "title": "MBAI: a one-stop platform for local deployment of image generation, video, and voice",
+      "url": "https://flashj.cn/en/mbai-platform.html",
+      "date": "2026-12-08T12:30:00.000Z",
+      "updated": "2026-12-08T12:57:50.031Z",
+      "cover": "https://cdn.mousebomb.org/blog/auto/20261208-mbai-cover.webp",
+      "excerpt": "My hard drive had been eaten hollow by a toolchain I'd piled up over more than a decade — three versions of StableDiffusion, Flux_Forge, cosyvoice, mockingbird, framepack, comfyui... To free up space for Phantom Blade Zero, I pulled them al…",
+      "tags": [
+        "AI",
+        "Open Source",
+        "MCP",
+        "Tools",
+        "ComfyUI",
+        "Text-to-Image"
+      ],
+      "categories": [
+        "AI"
+      ]
+    },
+    {
+      "slug": "smtp-show-me-the-prompt",
+      "title": "The SMTP Era: Code Can Be Public, but My Prompts Must Stay Private",
+      "url": "https://flashj.cn/en/smtp-show-me-the-prompt.html",
+      "date": "2026-12-08T09:45:02.000Z",
+      "updated": "2026-12-08T12:57:46.141Z",
+      "cover": "https://cdn.mousebomb.org/blog/auto/20261208-smtp-cover.webp",
+      "excerpt": "With hundreds of commits a day and 7,400 lines of code, reviewing every line by hand is no longer possible. So I moved the safety net from \"humans reviewing code\" to Git version control and devlog auditing, and split the project's assets in…",
+      "tags": [
+        "AI",
+        "vibecoding",
+        "agent",
+        "Prompt Engineering",
+        "Git",
+        "Software Engineering"
+      ],
+      "categories": [
+        "AI"
+      ]
+    },
     {
       "slug": "shuangjian-education-rlhf-to-rlvr",
       "title": "Easing the Academic Burden: A View from AI's Evolution",
@@ -164,10 +204,10 @@
       "excerpt": "After I fixed a small bug, TRAE went ahead and added Co-Authored-By: Claude Sonnet 4.6 to the commit message on its own. That's ridiculous as hell — even when I commit with Claude Code, it doesn't add a Claude signature. Add the credit syst…",
       "tags": [
         "AI",
-        "Tool",
         "Trae",
         "vibecoding",
         "ClaudeCode",
+        "Tool",
         "ByteDance",
         "OpenCode",
         "Claude"
@@ -332,8 +372,8 @@
       "tags": [
         "Tools",
         "Paseo",
-        "Theme",
-        "Solarized"
+        "Solarized",
+        "Theme"
       ],
       "categories": [
         "Tools"
@@ -377,47 +417,6 @@
         "Tools",
         "OpenCode",
         "token"
-      ],
-      "categories": [
-        "Tools"
-      ]
-    },
-    {
-      "slug": "no-more-fomo-dsh-qwen38",
-      "title": "Neither DeepSeek Harness nor Qwen3.8 is a must-have for me",
-      "url": "https://flashj.cn/en/no-more-fomo-dsh-qwen38.html",
-      "date": "2026-08-23T14:10:00.000Z",
-      "updated": "2026-10-18T11:00:54.403Z",
-      "cover": "https://cdn.mousebomb.org/blog/auto/cover-B-deep-ink.webp",
-      "excerpt": "DeepSeek Harness got a lot of people excited, but I used it once and didn't keep going; Qwen3.8 27B's capabilities have taken off, but I haven't deployed it locally either. Weighing the urge for new things against the need for stability, Op…",
-      "tags": [
-        "AI",
-        "agent",
-        "DeepSeek",
-        "qwen",
-        "OpenCode"
-      ],
-      "categories": [
-        "AI"
-      ]
-    },
-    {
-      "slug": "openviking-setup",
-      "title": "Integrating OpenViking to unify OpenCode and Hermes memory",
-      "url": "https://flashj.cn/en/openviking-setup.html",
-      "date": "2026-08-02T04:25:00.000Z",
-      "updated": "2026-10-19T04:16:38.209Z",
-      "cover": "https://cdn.mousebomb.org/blog/auto/openviking.jpg",
-      "excerpt": "I hand OpenCode all kinds of tasks piecemeal throughout the day, and at night I want to say one sentence and have it wrap up with a review and summary. But before, OpenCode's memory and Hermes's memory were each stored separately, with no w…",
-      "tags": [
-        "Volcengine",
-        "MCP",
-        "Hermes",
-        "Memory System",
-        "OpenCode",
-        "Paseo",
-        "OpenViking",
-        "uv"
       ],
       "categories": [
         "Tools"

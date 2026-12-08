@@ -4073,6 +4073,22 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://flashj.cn/mang-zhai.html"/>
   </url>
   <url>
+    <loc>https://flashj.cn/mbai-platform.html</loc>
+    <lastmod>2026-12-08</lastmod>
+    <priority>0.9</priority>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://flashj.cn/mbai-platform.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://flashj.cn/en/mbai-platform.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://flashj.cn/mbai-platform.html"/>
+  </url>
+  <url>
+    <loc>https://flashj.cn/en/mbai-platform.html</loc>
+    <lastmod>2026-12-08</lastmod>
+    <priority>0.9</priority>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://flashj.cn/mbai-platform.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://flashj.cn/en/mbai-platform.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://flashj.cn/mbai-platform.html"/>
+  </url>
+  <url>
     <loc>https://flashj.cn/mediacreator.html</loc>
     <lastmod>2009-01-13</lastmod>
     <priority>0.9</priority>
@@ -5817,6 +5833,22 @@
     <xhtml:link rel="alternate" hreflang="zh-CN" href="https://flashj.cn/simresturant-app.html"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://flashj.cn/en/simresturant-app.html"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://flashj.cn/simresturant-app.html"/>
+  </url>
+  <url>
+    <loc>https://flashj.cn/smtp-show-me-the-prompt.html</loc>
+    <lastmod>2026-12-08</lastmod>
+    <priority>0.9</priority>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://flashj.cn/smtp-show-me-the-prompt.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://flashj.cn/en/smtp-show-me-the-prompt.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://flashj.cn/smtp-show-me-the-prompt.html"/>
+  </url>
+  <url>
+    <loc>https://flashj.cn/en/smtp-show-me-the-prompt.html</loc>
+    <lastmod>2026-12-08</lastmod>
+    <priority>0.9</priority>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://flashj.cn/smtp-show-me-the-prompt.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://flashj.cn/en/smtp-show-me-the-prompt.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://flashj.cn/smtp-show-me-the-prompt.html"/>
   </url>
   <url>
     <loc>https://flashj.cn/sns-kaixincom.html</loc>

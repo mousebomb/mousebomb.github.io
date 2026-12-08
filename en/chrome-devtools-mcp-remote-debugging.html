@@ -31,16 +31,16 @@
 <meta property="article:modified_time" content="2026-04-07T13:17:00.000Z">
 <meta property="article:author" content="Mousebomb">
 <meta property="article:tag" content="DevTools">
+<meta property="article:tag" content="macOS">
 <meta property="article:tag" content="Chrome">
 <meta property="article:tag" content="MCP">
-<meta property="article:tag" content="macOS">
 <meta property="article:tag" content="Debugging">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="https://cdn.mousebomb.org/blog/auto/cover-B-deep-ink.webp">
 <meta name="twitter:creator" content="@mousebomb"><meta name="twitter:title" content="macOS Chrome Remote Debugging configuration">
   
   
-  <meta name="keywords" content="DevTools,Chrome,MCP,macOS,Debugging">
+  <meta name="keywords" content="DevTools,macOS,Chrome,MCP,Debugging">
 
   <!-- feed -->
   
@@ -63,7 +63,7 @@
 
   
 
-  <script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","author":{"@type":"Person","name":"Mousebomb","sameAs":[],"image":"https://cdn.mousebomb.org/blog/avatar.png"},"dateCreated":"2026-04-07T21:17:00+08:00","dateModified":"2026-04-07T21:17:00+08:00","datePublished":"2026-04-07T21:17:00+08:00","description":"On macOS, Chrome remote debugging must be enabled manually by ticking the checkbox at chrome://inspect/#remote-debugging, rather than relying on command-line flags","headline":"macOS Chrome Remote Debugging configuration","mainEntityOfPage":{"@type":"WebPage","@id":"https://flashj.cn/en/chrome-devtools-mcp-remote-debugging.html"},"publisher":{"@type":"Organization","name":"Mousebomb","sameAs":[],"image":"https://cdn.mousebomb.org/blog/avatar.png","logo":{"@type":"ImageObject","url":"https://cdn.mousebomb.org/blog/avatar.png"}},"url":"https://flashj.cn/en/chrome-devtools-mcp-remote-debugging.html","keywords":"DevTools, Chrome, MCP, macOS, Debugging","thumbnailUrl":"https://cdn.mousebomb.org/blog/auto/cover-B-deep-ink.webp","image":["https://cdn.mousebomb.org/blog/auto/cover-B-deep-ink.webp"]}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","author":{"@type":"Person","name":"Mousebomb","sameAs":[],"image":"https://cdn.mousebomb.org/blog/avatar.png"},"dateCreated":"2026-04-07T21:17:00+08:00","dateModified":"2026-04-07T21:17:00+08:00","datePublished":"2026-04-07T21:17:00+08:00","description":"On macOS, Chrome remote debugging must be enabled manually by ticking the checkbox at chrome://inspect/#remote-debugging, rather than relying on command-line flags","headline":"macOS Chrome Remote Debugging configuration","mainEntityOfPage":{"@type":"WebPage","@id":"https://flashj.cn/en/chrome-devtools-mcp-remote-debugging.html"},"publisher":{"@type":"Organization","name":"Mousebomb","sameAs":[],"image":"https://cdn.mousebomb.org/blog/avatar.png","logo":{"@type":"ImageObject","url":"https://cdn.mousebomb.org/blog/avatar.png"}},"url":"https://flashj.cn/en/chrome-devtools-mcp-remote-debugging.html","keywords":"DevTools, macOS, Chrome, MCP, Debugging","thumbnailUrl":"https://cdn.mousebomb.org/blog/auto/cover-B-deep-ink.webp","image":["https://cdn.mousebomb.org/blog/auto/cover-B-deep-ink.webp"]}</script>
   <script>
 (function () {
   try {
@@ -344,6 +344,42 @@ background:var(--block);color:var(--text-p1)}
     </div>
   
   <div class="widget-body"><div class="ui-collection" data-layout="list" data-variant="nav" data-density="compact">
+  
+    
+<a class="ui-collection__item card-hover card-hover--spotlight" href="/en/mbai-platform.html" title="MBAI: a one-stop platform for local deployment of image generation, video, and voice">
+  
+  
+  
+    <span class="ui-collection__content">
+      
+      <span class="ui-collection__title">MBAI: a one-stop platform for local deployment of image generation, video, and voice</span>
+      
+      
+    </span>
+  
+  
+  
+  
+</a>
+
+  
+    
+<a class="ui-collection__item card-hover card-hover--spotlight" href="/en/smtp-show-me-the-prompt.html" title="The SMTP Era: Code Can Be Public, but My Prompts Must Stay Private">
+  
+  
+  
+    <span class="ui-collection__content">
+      
+      <span class="ui-collection__title">The SMTP Era: Code Can Be Public, but My Prompts Must Stay Private</span>
+      
+      
+    </span>
+  
+  
+  
+  
+</a>
+
   
     
 <a class="ui-collection__item card-hover card-hover--spotlight" href="/en/shuangjian-education-rlhf-to-rlvr.html" title="Easing the Academic Burden: A View from AI&#39;s Evolution">
@@ -633,42 +669,6 @@ background:var(--block);color:var(--text-p1)}
 </a>
 
   
-    
-<a class="ui-collection__item card-hover card-hover--spotlight" href="/en/opencode-goat-commandcode-config.html" title="Wiring the CommandCode goat plan into opencode: two-step setup + a zdr custom request header">
-  
-  
-  
-    <span class="ui-collection__content">
-      
-      <span class="ui-collection__title">Wiring the CommandCode goat plan into opencode: two-step setup + a zdr custom request header</span>
-      
-      
-    </span>
-  
-  
-  
-  
-</a>
-
-  
-    
-<a class="ui-collection__item card-hover card-hover--spotlight" href="/en/opencode-go-limits.html" title="OpenCode Go plan usage estimates: see every model on one page">
-  
-  
-  
-    <span class="ui-collection__content">
-      
-      <span class="ui-collection__title">OpenCode Go plan usage estimates: see every model on one page</span>
-      
-      
-    </span>
-  
-  
-  
-  
-</a>
-
-  
 </div></div>
   
 </widget>
@@ -714,7 +714,7 @@ background:var(--block);color:var(--text-p1)}
 <h2 id="Key-Takeaway"><a href="#Key-Takeaway" class="headerlink" title="Key Takeaway"></a>Key Takeaway</h2><p>Chrome’s security model on macOS means remote debugging has to be explicitly authorized by the user from inside the app — command-line flags can’t get around this restriction.</p>
 </article>
 
-<div class="article-tags slide-up"><a class="tag" href="/en/tags/DevTools/"><svg class="icon" data-icon="default:hashtag" aria-hidden="true"></svg>DevTools</a><a class="tag" href="/en/tags/Chrome/"><svg class="icon" data-icon="default:hashtag" aria-hidden="true"></svg>Chrome</a><a class="tag" href="/en/tags/MCP/"><svg class="icon" data-icon="default:hashtag" aria-hidden="true"></svg>MCP</a><a class="tag" href="/en/tags/macOS/"><svg class="icon" data-icon="default:hashtag" aria-hidden="true"></svg>macOS</a><a class="tag" href="/en/tags/Debugging/"><svg class="icon" data-icon="default:hashtag" aria-hidden="true"></svg>Debugging</a></div>
+<div class="article-tags slide-up"><a class="tag" href="/en/tags/DevTools/"><svg class="icon" data-icon="default:hashtag" aria-hidden="true"></svg>DevTools</a><a class="tag" href="/en/tags/macOS/"><svg class="icon" data-icon="default:hashtag" aria-hidden="true"></svg>macOS</a><a class="tag" href="/en/tags/Chrome/"><svg class="icon" data-icon="default:hashtag" aria-hidden="true"></svg>Chrome</a><a class="tag" href="/en/tags/MCP/"><svg class="icon" data-icon="default:hashtag" aria-hidden="true"></svg>MCP</a><a class="tag" href="/en/tags/Debugging/"><svg class="icon" data-icon="default:hashtag" aria-hidden="true"></svg>Debugging</a></div>
 
 <div class="article-footer slide-up">
     <section id="license">
@@ -726,15 +726,14 @@ background:var(--block);color:var(--text-p1)}
 
 </div>
 
-<div class="related-wrap slide-up" id="read-next"><section class="body"><div class="item" id="prev"><div class="note">Newer</div><a href="/en/Playwright-vs-CDP.html">Playwright vs CDP: Comparing Browser Control Approaches</a></div><div class="item" id="next"><div class="note">Older</div><a href="/en/chrome-remote-debugging-port-9222-macos-solution.html">macOS Chrome Remote Debugging Port 9222 Startup Problem and the Final Solution</a></div></section></div>
+<div class="related-wrap slide-up" id="read-next"><section class="body"><div class="item" id="prev"><div class="note">Newer</div><a href="/en/chrome-remote-debugging-port-9222-macos-solution.html">macOS Chrome Remote Debugging Port 9222 Startup Problem and the Final Solution</a></div><div class="item" id="next"><div class="note">Older</div><a href="/en/harness-engineering.html">Thoughts on Harness Engineering: The Third Paradigm Shift in AI Engineering</a></div></section></div>
 
 <div class="related-wrap slide-up" id="related-posts">
     <section class='header'>
       <div class='title cap theme'>Related Posts</div>
     </section>
     <section class='body'>
-    <div class="related-posts"><a class="item" href="&#x2F;en&#x2F;chrome-remote-debugging-port-9222-macos-solution.html" title="macOS Chrome Remote Debugging Port 9222 Startup Problem and the Final Solution"><span class="title">macOS Chrome Remote Debugging Port 9222 Startup Problem and the Final Solution</span><span class="excerpt">Solving the macOS Chrome Remote Debugging Port 9222 Problem: SingletonLock Deadlock, Chrome Security Restrictions, rs...</span></a><a class="item" href="&#x2F;en&#x2F;Playwright-vs-CDP.html" title="Playwright vs CDP: Comparing Browser Control Approaches"><span class="title">Playwright vs CDP: Comparing Browser Control Approaches</span><span class="excerpt">Playwright is a well-packaged high-level tool, while CDP is the browser&#39;s low-level &quot;machine language&quot;. For scenarios...</span></a><a class="item" href="&#x2F;en&#x2F;chrome6-fp-debug-plugin-install.html" title="Problem: manually installing the Flash Player plugin in newer versions of Chrome doesn&#39;t work"><span class="title">Problem: manually installing the Flash Player plugin in newer versions of Chrome doesn&#39;t work</span><span class="excerpt">Problem description:
-After switching systems, I found that I’d moved to the new Chrome 6. I wanted to use the debug v...</span></a><a class="item" href="&#x2F;en&#x2F;hermes-agent-vs-openclaw.html" title="Hermes Agent official documentation breakdown vs OpenClaw"><span class="title">Hermes Agent official documentation breakdown vs OpenClaw</span><span class="excerpt">Hermes Agent is a white-box meta AI Agent developed by Nous Research, MIT licensed. Core positioning difference: Open...</span></a><a class="item" href="&#x2F;en&#x2F;Qbserve.html" title="Qbserve: A RescueTime Alternative"><span class="title">Qbserve: A RescueTime Alternative</span><span class="excerpt">RescueTime gradually stopped meeting my needs: cluttered UI, delayed data, frequent false alarms. After trying Qbserv...</span></a></div></section></div>
+    <div class="related-posts"><a class="item" href="&#x2F;en&#x2F;chrome-remote-debugging-port-9222-macos-solution.html" title="macOS Chrome Remote Debugging Port 9222 Startup Problem and the Final Solution"><span class="title">macOS Chrome Remote Debugging Port 9222 Startup Problem and the Final Solution</span><span class="excerpt">Solving the macOS Chrome Remote Debugging Port 9222 Problem: SingletonLock Deadlock, Chrome Security Restrictions, rs...</span></a><a class="item" href="&#x2F;en&#x2F;Playwright-vs-CDP.html" title="Playwright vs CDP: Comparing Browser Control Approaches"><span class="title">Playwright vs CDP: Comparing Browser Control Approaches</span><span class="excerpt">Playwright is a well-packaged high-level tool, while CDP is the browser&#39;s low-level &quot;machine language&quot;. For scenarios...</span></a><a class="item" href="&#x2F;en&#x2F;coreaudiod-memory-leak-from-claude-code-hook.html" title="Fixing coreaudiod eating up to 45G of memory"><span class="title">Fixing coreaudiod eating up to 45G of memory</span><span class="excerpt">The coreaudiod process was using 45G of memory. Digging into it, the leak came from a Claude Code hook playing sound ...</span></a><a class="item" href="&#x2F;en&#x2F;macos-trash-instead-of-rm.html" title="It&#39;s Time to Make AI Put Files in the Trash Before Deleting Them"><span class="title">It&#39;s Time to Make AI Put Files in the Trash Before Deleting Them</span><span class="excerpt">While working with WorkBuddy, I noticed that deleted temp files end up in the Trash, whereas my opencode reaches for ...</span></a><a class="item" href="&#x2F;en&#x2F;Qbserve.html" title="Qbserve: A RescueTime Alternative"><span class="title">Qbserve: A RescueTime Alternative</span><span class="excerpt">RescueTime gradually stopped meeting my needs: cluttered UI, delayed data, frequent false alarms. After trying Qbserv...</span></a></div></section></div>
 
 
   <div class="related-wrap md-text slide-up" id="comments">

@@ -7,7 +7,7 @@
   <link href="https://flashj.cn/en/atom.xml" rel="self"/>
   
   <link href="https://flashj.cn/en/"/>
-  <updated>2026-11-27T09:52:39.946Z</updated>
+  <updated>2026-12-08T12:57:50.031Z</updated>
   <id>https://flashj.cn/en/</id>
   
   <author>
@@ -16,6 +16,74 @@
   </author>
   
   <generator uri="https://hexo.io/">Hexo</generator>
+  
+  
+  
+  <entry>
+    <title>MBAI: a one-stop platform for local deployment of image generation, video, and voice</title>
+    <link href="https://flashj.cn/en/mbai-platform.html"/>
+    <id>https://flashj.cn/en/mbai-platform.html</id>
+    <published>2026-12-08T12:30:00.000Z</published>
+    <updated>2026-12-08T12:57:50.031Z</updated>
+    
+    
+    <content type="html"><![CDATA[<h1 id="MBAI-A-One-Stop-Local-Platform-for-Image-Generation-Video-and-Speech"><a href="#MBAI-A-One-Stop-Local-Platform-for-Image-Generation-Video-and-Speech" class="headerlink" title="MBAI: A One-Stop Local Platform for Image Generation, Video, and Speech"></a>MBAI: A One-Stop Local Platform for Image Generation, Video, and Speech</h1><p><img src="https://cdn.mousebomb.org/blog/auto/20261208-mbai-cover.webp" alt="MBAI: A One-Stop Local Platform for Image Generation, Video, and Speech"></p><p>MBAI is a one-stop local AI capability platform that bundles: text-to-image &#x2F; image editing &#x2F; reference-image generation &#x2F; structural control &#x2F; mask inpainting &#x2F; background removal &#x2F; image upscaling &#x2F; sprite layer separation &#x2F; text-to-video &#x2F; image-to-video &#x2F; video upscaling &#x2F; speech synthesis &#x2F; voice cloning &#x2F; voice design &#x2F; speech transcription, all behind a unified queue and exposed to local agents via Skill&#x2F;MCP.</p><p>Verified to run on a single RTX 3060 12GB under Windows.</p><p>I’ve now open-sourced it at <a href="https://github.com/mousebomb/mbai-platform">https://github.com/mousebomb/mbai-platform</a>.</p><h2 id="1-Origin-I-decided-to-do-a-major-hard-drive-cleanup-so-I-could-play-Phantom-Blade-Zero"><a href="#1-Origin-I-decided-to-do-a-major-hard-drive-cleanup-so-I-could-play-Phantom-Blade-Zero" class="headerlink" title="1. Origin: I decided to do a major hard drive cleanup so I could play Phantom Blade Zero"></a>1. Origin: I decided to do a major hard drive cleanup so I could play Phantom Blade Zero</h2><p>The reason I built MBAI is that I’d accumulated years of messy tooling, and my PC ran out of disk space.</p><p>As a devoted gamer, I needed to free up some disk space to play Phantom Blade Zero. So I had an agent check how my various needs had been scattered across different setups, and it turned out that from 2022 through this year I’d piled up a lot of miscellaneous and duplicate items. StableDiffusion alone had 3 versions, and the oldest one hadn’t been touched since May 2023. On top of that: Flux_Forge (with FLUX and SDXL), cosyvoice voice cloning with models, mockingbird voice cloning with models, an sd-controlnet project, all kinds of LoRA models, framepack, comfyui, a voxCPM speech project — a total mess, eating up tons of duplicated storage.</p><p>I started wondering why there was so much of it. Model management and directory management were huge time sinks. Every time a new technique came out and I wanted to try it, I used to dig through docs and deploy it by hand — getting a single feature running could cost me an afternoon. And then there were the dependency environments: I used to configure conda by hand, which was a nightmare. Later I upgraded to uv, which eased the disk space situation a bit, but everything was still its own island — every new model or project meant setting up another stack.</p><p>It’s the agent era now. Time to simplify and consolidate. So I decided to build a unified local platform and wrap every capability into one backend: internally, dependencies are managed uniformly through <code>uv</code>; externally, agents can fire off requests and orchestrate workflows directly, and there’s also a web front end usable over the LAN (for highly interactive scenarios like box-select inpainting or image editing, you still can’t do without a human at the controls).</p><p>With that approach, MBAI consolidates all the multimodal capabilities I need day to day:</p><ul><li><strong>Image capabilities</strong>: text-to-image, reference-image generation, image editing, layer separation, background erasing, local inpainting, ControlNet-guided generation, face swap, image upscaling, face restoration.</li><li><strong>Video capabilities</strong>: text&#x2F;image-to-video, motion transfer, face swap, video upscaling, FramePack video extension, first&#x2F;last-frame controlled video, and more.</li><li><strong>Speech capabilities</strong>: speech synthesis, voice cloning, voice design, speech transcription.</li><li><strong>Extensibility and scheduling</strong>: continuous integration of new open-source models (such as Flux-dev, Qwen-Image, ZImage, Stable Diffusion, MOSS-Image, Qwen-Animate, and whatever comes next); all tasks go into a unified queue and run in order without blocking front-end interaction.</li></ul><p>Once this unified platform was built, I could merge and consolidate all the duplicate models into one place. The hard drive is cleaner, and I no longer have to manually start and quit different tools to switch between them.</p><h2 id="2-Philosophy-In-the-Agent-Era-the-GUI-Should-Take-a-Back-Seat"><a href="#2-Philosophy-In-the-Agent-Era-the-GUI-Should-Take-a-Back-Seat" class="headerlink" title="2. Philosophy: In the Agent Era, the GUI Should Take a Back Seat"></a>2. Philosophy: In the Agent Era, the GUI Should Take a Back Seat</h2><p>After finishing MBAI, I also finally nailed down a development philosophy I’d been mulling over for the past two years: <strong>in the agent era, server-side software should natively support agent invocation, and only then consider a graphical user interface (GUI).</strong></p><p>Traditional software assumes the operator is human, so it pours effort into forms, pop-ups, and complex interactive pages; but if the operator becomes an agent, those interfaces turn into overhead. Based on this idea, I adopted a “server + agent runs everything” architecture for both my company’s medical podcast popular-science platform and my own personal finance platform.</p><p>From the very start of design, the backend builds permissions and auditing modules solidly, while the graphical interface becomes optional — users usually just log in to grab a key, pick the agent harness they use, export the config command in one click, paste it into the command line, and from then on they can do everything in natural language inside the agent. The interface gets lighter, and the human’s path to action actually gets shorter. MBAI follows the same approach.</p><p>I’m open-sourcing MBAI in the hope that it helps others who’ve also been tormented by local AI toolchains and disk space.</p><h2 id="3-Interface-Gallery"><a href="#3-Interface-Gallery" class="headerlink" title="3. Interface Gallery"></a>3. Interface Gallery</h2><p><img src="https://cdn.mousebomb.org/blog/auto/20261208-mbai-gallery16.webp" alt="Showcase wall, page 16"></p><p><img src="https://cdn.mousebomb.org/blog/auto/20261208-mbai-gallery20.webp" alt="Showcase wall, page 20"></p><p><img src="https://cdn.mousebomb.org/blog/auto/20261208-mbai-gallery23.webp" alt="Showcase wall, page 23"></p><p><img src="https://cdn.mousebomb.org/blog/auto/20261208-mbai-matrix.webp" alt="Capability matrix"></p><h2 id="4-Case-Studies"><a href="#4-Case-Studies" class="headerlink" title="4. Case Studies"></a>4. Case Studies</h2><p>The platform is built to do real work. The art assets for the following shipped projects were produced with it; the screenshots come from the showcase wall and the live sites.</p><h3 id="Study-Town-·-study-town-pub"><a href="#Study-Town-·-study-town-pub" class="headerlink" title="Study Town · study-town-pub"></a>Study Town · study-town-pub</h3><p>A math raising game for fourth graders, 《<a href="https://github.com/mousebomb/study-town-pub">Study Town · study-town-pub (github)</a>》 (<a href="https://mousebomb.github.io/study-town-pub/">play online</a>).<br>Character sprites plus 43 sets of swap-out base images + outfit changes,<br>map &#x2F; pet &#x2F; UI &#x2F; product thumbnail generation, transparent-background cutouts,<br>plus a batch of assets that got post-processing after generation (cutout, upscaling, edge recoloring).<br>The isometric furniture went through a different pipeline — Blender white model + image-to-image; if there’s demand, I’ll write a separate tutorial or ship a skill for it later.</p><p><img src="https://cdn.mousebomb.org/blog/auto/20261208-mbai-study-town.webp" alt="Study Town (in-game footage)"></p><h3 id="Mousebomb-Official-Site"><a href="#Mousebomb-Official-Site" class="headerlink" title="Mousebomb Official Site"></a>Mousebomb Official Site</h3><p>Mousebomb’s personal site. That batch of hand-drawn line-art illustrations on the site was generated by this platform.</p><p><img src="https://cdn.mousebomb.org/blog/auto/20261208-mbai-mousebomb.webp" alt="Mousebomb Official Site"></p><h3 id="Galaxy-Jasmine-Official-Site"><a href="#Galaxy-Jasmine-Official-Site" class="headerlink" title="Galaxy Jasmine Official Site"></a>Galaxy Jasmine Official Site</h3><p>Image generation, cutout, image upscaling, and video upscaling were all used: illustrations and covers were generated first, people &#x2F; still lifes were cut out onto transparent backgrounds, and images and videos got upscaled before publishing.</p><p><img src="https://cdn.mousebomb.org/blog/auto/20261208-mbai-jessamine.webp" alt="Galaxy Jasmine Official Site (full page)"></p><p><a href="https://jessamine.net/">Visit the Galaxy Jasmine Official Site</a></p><h3 id="Art-Style-Dictionary"><a href="#Art-Style-Dictionary" class="headerlink" title="Art Style Dictionary"></a>Art Style Dictionary</h3><p>Sample images and prompt dictionary for 200 art styles; the still-life image for each style was batch-generated by this platform<br>(the source noted under “Production Info” on the site is the local MBAI platform), and the prompts can be copied straight to an agent for reuse.</p><p><img src="https://cdn.mousebomb.org/blog/auto/20261208-mbai-artstyles.webp" alt="Art Style Dictionary · Featured Collection"></p><p><a href="https://artstyles.jessamine.net/">Visit the Art Style Dictionary</a></p>]]></content>
+    
+    
+    <summary type="html">My hard drive had been eaten hollow by a toolchain I&#39;d piled up over more than a decade — three versions of StableDiffusion, Flux_Forge, cosyvoice, mockingbird, framepack, comfyui... To free up space for Phantom Blade Zero, I pulled them all into one local platform: a backend with dependencies managed by uv, full coverage of image generation, video, and voice, a unified queue, and exposure to agents as Skill/MCP calls. Now open source.</summary>
+    
+    
+    
+    <category term="AI" scheme="https://flashj.cn/en/categories/AI/"/>
+    
+    
+    <category term="AI" scheme="https://flashj.cn/en/tags/AI/"/>
+    
+    <category term="Open Source" scheme="https://flashj.cn/en/tags/Open-Source/"/>
+    
+    <category term="MCP" scheme="https://flashj.cn/en/tags/MCP/"/>
+    
+    <category term="Tools" scheme="https://flashj.cn/en/tags/Tools/"/>
+    
+    <category term="ComfyUI" scheme="https://flashj.cn/en/tags/ComfyUI/"/>
+    
+    <category term="Text-to-Image" scheme="https://flashj.cn/en/tags/Text-to-Image/"/>
+    
+  </entry>
+  
+  
+  
+  <entry>
+    <title>The SMTP Era: Code Can Be Public, but My Prompts Must Stay Private</title>
+    <link href="https://flashj.cn/en/smtp-show-me-the-prompt.html"/>
+    <id>https://flashj.cn/en/smtp-show-me-the-prompt.html</id>
+    <published>2026-12-08T09:45:02.000Z</published>
+    <updated>2026-12-08T12:57:46.141Z</updated>
+    
+    
+    <content type="html"><![CDATA[<h1 id="The-SMTP-Era-Code-Can-Be-Public-But-My-Prompts-Must-Stay-Private"><a href="#The-SMTP-Era-Code-Can-Be-Public-But-My-Prompts-Must-Stay-Private" class="headerlink" title="The SMTP Era: Code Can Be Public, But My Prompts Must Stay Private"></a>The SMTP Era: Code Can Be Public, But My Prompts Must Stay Private</h1><p>In the AI era, the underlying logic of software engineering is undergoing a complete reversal.</p><p>These days I move between a dozen or so projects every day. With Agent collaboration, I can easily produce over a hundred commits a day, with an average of 7,400 lines of code changed per day (excluding non-code file changes from the stats, and excluding code generated by <code>openapi-gen</code>). Frankly, at that volume, the code output is no longer suitable for a human to review line by line.</p><p>But that raises the most practical question: <strong>if I’m not reading the code line by line, how do I protect the project from fatal, hard-to-recover-from mistakes that can’t be rolled back?</strong></p><p>My answer: shift the safety net from “manual code review” to <strong>Git version control</strong> and <strong>log auditing</strong>, and completely rebuild my understanding of “project assets.” Welcome to the <strong>SMTP (Show me the prompt)</strong> era.</p><h2 id="1-Value-Shift-Splitting-a-Project-into-“Code”-and-“Thinking”"><a href="#1-Value-Shift-Splitting-a-Project-into-“Code”-and-“Thinking”" class="headerlink" title="1. Value Shift: Splitting a Project into “Code” and “Thinking”"></a>1. Value Shift: Splitting a Project into “Code” and “Thinking”</h2><p>Since code can be generated so easily, throughput and core value no longer reside in the source code. Precisely because code is worth less and less, the value of a modern project can actually be split cleanly into two parts: <strong>the code part</strong>, and <strong>the thinking part</strong>.</p><p>Code is just an intermediate product, while a person’s accumulated thinking ultimately manifests as prompts and decision-making. Following that logic, I believe <strong>the future is an era of “public code, private prompts.”</strong></p><p>The code itself can be open-sourced, can be hosted, can be freely rewritten by Agents; but the original intent, requirements, trade-offs, taste, and judgment that drove that code into existence — those are the developer’s truly irreplaceable private property.</p><h2 id="2-Engineering-in-Practice-A-Private-Global-devlog-Repo-Symlinks-from-Each-Project"><a href="#2-Engineering-in-Practice-A-Private-Global-devlog-Repo-Symlinks-from-Each-Project" class="headerlink" title="2. Engineering in Practice: A Private Global devlog Repo + Symlinks from Each Project"></a>2. Engineering in Practice: A Private Global <code>devlog</code> Repo + Symlinks from Each Project</h2><p>Based on this philosophy, I’ve literally split each of my projects into two halves: <strong>the code repo</strong> and <strong>the <code>devlog</code> repo</strong> (a single global one).</p><ul><li><strong>Code repo: hand it to the machines, fully automated.</strong> Basic Git operations like branch development, merging, and rolling back are things Agents are already very good at — no need for human worry. I now configure code repos to sync to remote automatically. As long as tests and constraints pass, I basically no longer intervene in how the code is changed or pushed.</li><li><strong><code>devlog</code> repo: privately and centrally managed, symlinked across projects.</strong> I set up a separate private <code>devlog</code> repo, and all projects mount and access it via symlinks. At the same time, I hard-code a mandatory rule into the prompts: <strong>every round of code changes between the human and the agent must be persisted and archived</strong> — including what the original requirement was, why the change was made, how decisions were made at the time, and which code modifications were attached.</li></ul><p>That way, even if I produce hundreds of commits a day, every change has a traceable basis.</p><h2 id="3-The-Compound-Effect-Cross-Project-Memory-and-Saying-Goodbye-to-Handwritten-Work-Logs"><a href="#3-The-Compound-Effect-Cross-Project-Memory-and-Saying-Goodbye-to-Handwritten-Work-Logs" class="headerlink" title="3. The Compound Effect: Cross-Project Memory, and Saying Goodbye to Handwritten Work Logs"></a>3. The Compound Effect: Cross-Project Memory, and Saying Goodbye to Handwritten Work Logs</h2><p>Once “thinking” is separated from “code” and accumulated on its own, the whole workflow produces an unexpected compound effect:</p><ul><li><strong>Traceable at any time, no more fear of rework</strong>: even months later, if I can’t remember why some weird compatibility hack was done, or a requirement needs to be torn down and rebuilt, I just dig through <code>devlog</code> and instantly restore the context and the decision scene from back then.</li><li><strong>Breaking down cross-project black boxes</strong>: because <code>devlog</code> is shared across projects, historical changes across front end, back end, and multiple clients are no longer fragmented. In any project, I can just ask the Agent and it will trace the causes and consequences through <code>devlog</code> on its own — no need for me to repeat the background over and over.</li><li><strong>Retrospectives are for “humans” only</strong>: nowadays when I do a personal retrospective, I only look at the <code>devlog</code> repo, not the code repo. Because what’s recorded there is all my original intent, requirements, decisions, taste, and judgment — with the Agent’s implementation plan merely attached along the way. I only care about the human part.</li></ul><p>There’s one final, extremely satisfying byproduct: every night my Agent automatically summarizes the day’s <code>devlog</code>, distills it into a digest, and writes it straight into my diary. Since then, I don’t even have to write my own work logs.</p><p>In the past we used to say <em>Talk is cheap, show me the code</em>; but today, with Agents taking over coding, code has become the cheapest consumable. What’s truly expensive is what the person in front of the screen has actually figured out.</p>]]></content>
+    
+    
+    <summary type="html">With hundreds of commits a day and 7,400 lines of code, reviewing every line by hand is no longer possible. So I moved the safety net from &quot;humans reviewing code&quot; to Git version control and devlog auditing, and split the project&#39;s assets into two halves: &quot;code&quot; and &quot;thinking.&quot; Code is fully automated and hosted; thinking stays private and never leaks out. SMTP — Show me the prompt.</summary>
+    
+    
+    
+    <category term="AI" scheme="https://flashj.cn/en/categories/AI/"/>
+    
+    
+    <category term="AI" scheme="https://flashj.cn/en/tags/AI/"/>
+    
+    <category term="vibecoding" scheme="https://flashj.cn/en/tags/vibecoding/"/>
+    
+    <category term="agent" scheme="https://flashj.cn/en/tags/agent/"/>
+    
+    <category term="Prompt Engineering" scheme="https://flashj.cn/en/tags/Prompt-Engineering/"/>
+    
+    <category term="Git" scheme="https://flashj.cn/en/tags/Git/"/>
+    
+    <category term="Software Engineering" scheme="https://flashj.cn/en/tags/Software-Engineering/"/>
+    
+  </entry>
   
   
   
@@ -297,13 +365,13 @@
     
     <category term="AI" scheme="https://flashj.cn/en/tags/AI/"/>
     
-    <category term="Tool" scheme="https://flashj.cn/en/tags/Tool/"/>
-    
     <category term="Trae" scheme="https://flashj.cn/en/tags/Trae/"/>
     
     <category term="vibecoding" scheme="https://flashj.cn/en/tags/vibecoding/"/>
     
     <category term="ClaudeCode" scheme="https://flashj.cn/en/tags/ClaudeCode/"/>
+    
+    <category term="Tool" scheme="https://flashj.cn/en/tags/Tool/"/>
     
     <category term="ByteDance" scheme="https://flashj.cn/en/tags/ByteDance/"/>
     
@@ -585,9 +653,9 @@
     
     <category term="Paseo" scheme="https://flashj.cn/en/tags/Paseo/"/>
     
-    <category term="Theme" scheme="https://flashj.cn/en/tags/Theme/"/>
-    
     <category term="Solarized" scheme="https://flashj.cn/en/tags/Solarized/"/>
+    
+    <category term="Theme" scheme="https://flashj.cn/en/tags/Theme/"/>
     
   </entry>
   
@@ -662,76 +730,6 @@
     <category term="OpenCode" scheme="https://flashj.cn/en/tags/OpenCode/"/>
     
     <category term="token" scheme="https://flashj.cn/en/tags/token/"/>
-    
-  </entry>
-  
-  
-  
-  <entry>
-    <title>Neither DeepSeek Harness nor Qwen3.8 is a must-have for me</title>
-    <link href="https://flashj.cn/en/no-more-fomo-dsh-qwen38.html"/>
-    <id>https://flashj.cn/en/no-more-fomo-dsh-qwen38.html</id>
-    <published>2026-08-23T14:10:00.000Z</published>
-    <updated>2026-10-18T11:00:54.403Z</updated>
-    
-    
-    <content type="html"><![CDATA[<p>Recently DeepSeek Harness got a lot of people in the AI circle excited, but I tried it once and didn’t keep going.</p><p>The reason:<br>DSH is still a preview, and the team says so explicitly — it can ship breaking changes at any time. Right now it’s a period of intense community churn and co-creation.</p><p>For someone like me who wants both novelty and stability: I want novelty, but I’m not that adventurous.<br>I want stability — I need an agent to reliably assist me every day as my second brain, so I can’t casually accept destructive changes.</p><p>I’ve noticed that a lot of people moving to DSH are actually coming from OpenClaw&#x2F;Hermes, and for them that’s a big step up, of course.<br>But my OpenCode + Paseo + OpenViking setup runs so smoothly that I genuinely can’t think of a single hard requirement that would call for DSH.</p><p>I’d also like DSH to plug into Paseo, but the convenient option right now is ACP, and that doesn’t meet my bar.<br>If I were in a hurry, I could always rework <code>opencode-agent.ts</code> into a <code>dsh-agent.ts</code>, but the price is that in the short term I’d have to chase DSH’s frequent changes — and I can’t stand that.</p><p>Then Qwen3.8 27B took off in capability, but I didn’t deploy it locally.</p><p>The reason:<br>My local compute could run it, but after using local setups straight through last year and the year before, I’m burned out on it.<br>opencode go is still simple and blunt, generous with quota — the time I’d spend fiddling with a local deployment is better spent just using MaaS.<br>Running Qwen-embedding 0.6B locally in Ollama to do embeddings for OpenViking suits me just fine.</p><p>Reject FOMO. Any shiny new thing that doesn’t give me real, controllable, stable help is just noise.</p>]]></content>
-    
-    
-    <summary type="html">DeepSeek Harness got a lot of people excited, but I used it once and didn&#39;t keep going; Qwen3.8 27B&#39;s capabilities have taken off, but I haven&#39;t deployed it locally either. Weighing the urge for new things against the need for stability, OpenCode + Paseo + OpenViking is already smooth enough. Anything new that doesn&#39;t offer real, controllable, reliable help is just noise.</summary>
-    
-    
-    
-    <category term="AI" scheme="https://flashj.cn/en/categories/AI/"/>
-    
-    
-    <category term="AI" scheme="https://flashj.cn/en/tags/AI/"/>
-    
-    <category term="agent" scheme="https://flashj.cn/en/tags/agent/"/>
-    
-    <category term="DeepSeek" scheme="https://flashj.cn/en/tags/DeepSeek/"/>
-    
-    <category term="qwen" scheme="https://flashj.cn/en/tags/qwen/"/>
-    
-    <category term="OpenCode" scheme="https://flashj.cn/en/tags/OpenCode/"/>
-    
-  </entry>
-  
-  
-  
-  <entry>
-    <title>Integrating OpenViking to unify OpenCode and Hermes memory</title>
-    <link href="https://flashj.cn/en/openviking-setup.html"/>
-    <id>https://flashj.cn/en/openviking-setup.html</id>
-    <published>2026-08-02T04:25:00.000Z</published>
-    <updated>2026-10-19T04:16:38.209Z</updated>
-    
-    
-    <content type="html"><![CDATA[<h2 id="openviking-integration"><a href="#openviking-integration" class="headerlink" title="openviking integration"></a>openviking integration</h2><p><a href="https://www.openviking.ai/">https://www.openviking.ai/</a></p><p>Installing with uv tool</p><pre><code>uv tool install openviking --python 3.12</code></pre><p>In theory, once this is installed you can already use Ov and OpenViking Server. You can also hook it into OpenCode — OpenCode needs a plugin installed. But right now I need to sort out the embedding model and the VLM model.<br>For VLM I can use Xiaomi’s model.<br>For the embedding model, let’s go with the one bundled with Agent Plan.</p><p>Embedding:</p><ul><li>embedding model id: <code>doubao-embedding-vision</code></li><li>baseURL: <code>https://ark.cn-beijing.volces.com/api/plan/v3</code><br>VLM:</li><li>Opencode Go’s mimo2.5</li></ul><p>While putting this documentation together, I picked up a few new things:</p><ul><li>Pythons managed by uv only take up a single shared storage footprint</li><li><code>uv tool install</code> installs globally, and each tool uses its own Python interpreter, independent of the others</li><li>markitdown could actually have been installed with <code>uv tool install</code> too, instead of hunting down a path and installing it with <code>uv sync</code></li></ul><p>Alright, let’s start installing openviking.<br>Recording the specific steps:</p><h3 id="Installing-ov"><a href="#Installing-ov" class="headerlink" title="Installing ov"></a>Installing ov</h3><pre><code class="language-sh">uv tool install openviking --upgrade</code></pre><p>Installed 4 executables: openviking, openviking-server, ov, vikingbot</p><p>Installation done. You can now use the client command <code>ov</code> (<code>openviking</code> is its alias) and the server command <code>openviking-server</code>.</p><h3 id="Configuration"><a href="#Configuration" class="headerlink" title="Configuration"></a>Configuration</h3><pre><code>openviking-server init</code></pre><p>I ran its built-in configuration. Then I noticed the URL it configured for Volcano Engine was wrong, because I’m on an Agent plan. So I went into the config file and changed it by hand.</p><p>Then running <code>openviking-server doctor</code> threw a socks error (because I sometimes have a proxy enabled in my shell):</p><pre><code> openviking-server doctorOpenViking Doctor  Config:        PASS  /Users/rhett/.openviking/ov.conf  Python:        PASS  3.14.2 (&gt;= 3.10 required)  Native Engine: PASS  variant=native  AGFS:          PASS  AGFS SDK 0.1.713:05:11 - LiteLLM:WARNING: get_model_cost_map.py:264 - LiteLLM: Failed to fetch remote model cost map from https://raw.githubusercontent.com/BerriAI/litellm/main/model_prices_and_context_window.json: Using SOCKS proxy, but the &#39;socksio&#39; package is not installed. Make sure to install httpx using `pip install httpx[socks]`.. Falling back to local backup.  Embedding:     FAIL  volcengine/doubao-embedding-vision api_base=https://ark.cn-beijing.volces.com/api/plan/v3 dimension=1024 (invalid embedding config: Using SOCKS proxy, but the &#39;socksio&#39; package is not installed. Make sure to install httpx using `pip install httpx[socks]`.)                 Fix: Fix embedding.dense provider/model/api_base/dimension in ov.conf  VLM:           PASS  openai/mimo-v2.5  Ollama:        PASS  not configured  VikingBot:     PASS  VikingBot aligned with dev OpenViking auth  Disk:          PASS  2164.6 GB free in /Users/rhett/.openviking/data  1 check(s) failed. See above for fix suggestions.</code></pre><p>But I’m not sure how to fix this — since I installed ov with UV tool install, how do I install <code>httpx[socks]</code> for ov’s dependencies?</p><p>After looking it up, I found you can use <code>--with</code>.</p><p>Reinstalled with the extra dependency:</p><pre><code>uv tool install openviking --reinstall --with &quot;httpx[socks]&quot;</code></pre><p>This time the check passed.</p><pre><code class="language-sh">at 13:09 ❯ openviking-server doctorOpenViking Doctor  Config:        PASS  /Users/rhett/.openviking/ov.conf  Python:        PASS  3.14.2 (&gt;= 3.10 required)  Native Engine: PASS  variant=native  AGFS:          PASS  AGFS SDK 0.1.7  Embedding:     PASS  volcengine/doubao-embedding-vision api_base=https://ark.cn-beijing.volces.com/api/plan/v3 dimension=1024 probe ok (dimension=1024)  VLM:           PASS  openai/mimo-v2.5  Ollama:        PASS  not configured  VikingBot:     PASS  VikingBot aligned with dev OpenViking auth  Disk:          PASS  2164.5 GB free in /Users/rhett/.openviking/data  All checks passed.</code></pre><h3 id="Running-the-server"><a href="#Running-the-server" class="headerlink" title="Running the server"></a>Running the server</h3><p>And of course it errored out:</p><pre><code class="language-sh">openviking-serverTraceback (most recent call last):  File &quot;/Users/rhett/.local/bin/openviking-server&quot;, line 10, in &lt;module&gt;    sys.exit(main())             ~~~~^^  File &quot;/Users/rhett/.local/share/uv/tools/openviking/lib/python3.14/site-packages/openviking_cli/server_bootstrap.py&quot;, line 104, in main    _real_main()    ~~~~~~~~~~^^  File &quot;/Users/rhett/.local/share/uv/tools/openviking/lib/python3.14/site-packages/openviking/server/bootstrap.py&quot;, line 282, in main    app = create_app(config)  File &quot;/Users/rhett/.local/share/uv/tools/openviking/lib/python3.14/site-packages/openviking/server/app.py&quot;, line 716, in create_app    from openviking.server.mcp_endpoint import create_mcp_app  File &quot;/Users/rhett/.local/share/uv/tools/openviking/lib/python3.14/site-packages/openviking/server/mcp_endpoint.py&quot;, line 27, in &lt;module&gt;    from mcp.server.fastmcp import FastMCPModuleNotFoundError: No module named &#39;mcp.server.fastmcp&#39;</code></pre><pre><code class="language-sh">$ uv tool uninstall openviking &amp;&amp; uv tool install openviking --python 3.12 --with &quot;httpx[socks]&quot; 2&gt;&amp;1 | tail -15</code></pre><p>Downgrading to 3.12 still didn’t work,</p><pre><code>$ uv tool install openviking --python 3.12 --with &quot;httpx[socks]&quot; --with &quot;mcp&lt;2&quot; --reinstall 2&gt;&amp;1 | tail -6</code></pre><p>The cause of the mcp error (unrelated to httpx[socks]):</p><ul><li>openviking declares a dependency on mcp&gt;&#x3D;1.27.0 with no upper bound, so when uv resolved it, it grabbed the freshly released mcp 2.0.0</li><li>mcp 2.0 is a breaking rewrite that removed the mcp.server.fastmcp module, while openviking 0.4.11 still uses the old API<br>Fix: reinstall and pin mcp&lt;2:</li></ul><pre><code>uv tool install openviking --python 3.12 --with &quot;httpx[socks]&quot; --with &quot;mcp&lt;2&quot; --reinstall</code></pre><p>Two key choices:</p><ol><li>Python 3.12 (not 3.14): mcp 1.x doesn’t support 3.14, and 3.14 would force uv to use mcp 2.0</li><li><code>--with &quot;mcp&lt;2&quot;</code>: explicitly locking mcp to 1.x — this is the core fix</li></ol><p>It starts successfully now, and you can open <code>http://localhost:1933/</code> in the browser.</p><h3 id="Configuring-the-OpenCode-integration"><a href="#Configuring-the-OpenCode-integration" class="headerlink" title="Configuring the OpenCode integration"></a>Configuring the OpenCode integration</h3><pre><code class="language-sh">bash &lt;(curl -fsSL https://ovrelease.tos-cn-beijing.volces.com/memory-plugin-shared/install.sh) --harness opencode# 输入 http://127.0.0.1:1933；如果启用了认证，再输入 API Key</code></pre><pre><code class="language-sh">at 13:31 ❯ bash &lt;(curl -fsSL https://ovrelease.tos-cn-beijing.volces.com/memory-plugin-shared/install.sh) --harness opencodeLanguage / 语言   ( ) English &gt; (•) 中文   ↑/↓ move · 1-9 jump · enter confirm1. 环境检查==&gt; OS: Darwin==&gt; 已选择： opencode安装源模式   ( ) GitHub  （默认；支持远程更新） &gt; (•) 火山引擎 TOS 镜像（无法访问 GitHub 时使用）   ↑/↓ 移动 · 数字直选 · 回车确认2. OpenViking 凭据配置 (/Users/rhett/.openviking/ovcli.conf)==&gt; 未找到已有配置。连接到哪个 OpenViking 服务？   ( ) 自建 / 本地  [http://127.0.0.1:1933]   ( ) 火山引擎 OpenViking 云服务  [api.vikingdb.cn-beijing.volces.com] &gt; (•) 自定义 URL / 保持当前  [http://127.0.0.1:1933]   ↑/↓ 移动 · 数字直选 · 回车确认??  服务地址 [http://127.0.0.1:1933]:??  API key（本地免鉴权模式请直接回车）:==&gt; 已更新： url: — -&gt; http://127.0.0.1:1933==&gt; 凭据已就绪： /Users/rhett/.openviking/ovcli.conf==&gt; 之后可重跑本安装脚本重新配置。==&gt; 安装源模式： archive (渠道: tos)3. Marketplace 归档==&gt; 下载归档==&gt;   https://ovrelease.tos-cn-beijing.volces.com/releases/latest/memory-plugin-marketplace.zip4. OpenCode 插件==&gt; OpenCode 文件插件已安装： /Users/rhett/.config/opencode/plugins/openviking5. 安装校验==&gt; opencode: openviking-memory 看起来已安装==&gt; opencode: MCP server 已注册完成==&gt; 凭据： /Users/rhett/.openviking/ovcli.conf==&gt; OpenCode: @openviking/opencode-plugin~/Downloads took 42sat 13:32 ❯</code></pre><p>Restart Opencode for it to take effect; you can see it in <code>/status</code>.<br>Subsequent chats will automatically be hooked and written into openviking as memories.</p><h3 id="Setting-up-the-server-to-auto-start-on-boot"><a href="#Setting-up-the-server-to-auto-start-on-boot" class="headerlink" title="Setting up the server to auto-start on boot"></a>Setting up the server to auto-start on boot</h3><p>Manually create <code>~/Library/LaunchAgents/com.openviking.server.plist</code>:</p><pre><code class="language-xml">&lt;?xml version=&quot;1.0&quot; encoding=&quot;UTF-8&quot;?&gt;&lt;!DOCTYPE plist PUBLIC &quot;-//Apple//DTD PLIST 1.0//EN&quot; &quot;http://www.apple.com/DTDs/PropertyList-1.0.dtd&quot;&gt;&lt;plist version=&quot;1.0&quot;&gt;&lt;dict&gt;    &lt;key&gt;Label&lt;/key&gt;    &lt;string&gt;com.openviking.server&lt;/string&gt;    &lt;key&gt;ProgramArguments&lt;/key&gt;    &lt;array&gt;        &lt;string&gt;/Users/rhett/.local/bin/openviking-server&lt;/string&gt;    &lt;/array&gt;    &lt;key&gt;RunAtLoad&lt;/key&gt;    &lt;true/&gt;    &lt;key&gt;KeepAlive&lt;/key&gt;    &lt;true/&gt;    &lt;key&gt;WorkingDirectory&lt;/key&gt;    &lt;string&gt;/Users/rhett/.openviking&lt;/string&gt;    &lt;key&gt;StandardOutPath&lt;/key&gt;    &lt;string&gt;/Users/rhett/.openviking/openviking.log&lt;/string&gt;    &lt;key&gt;StandardErrorPath&lt;/key&gt;    &lt;string&gt;/Users/rhett/.openviking/openviking.err.log&lt;/string&gt;&lt;/dict&gt;&lt;/plist&gt;</code></pre><h3 id="Configuring-the-hermes-integration"><a href="#Configuring-the-hermes-integration" class="headerlink" title="Configuring the hermes integration"></a>Configuring the hermes integration</h3><p>Original state:</p><pre><code>at 13:55 ❯ hermes memory statusMemory status────────────────────────────────────────  Built-in:  always active  Provider:  (none — built-in only)  Installed plugins:    • byterover  (API key / local)    • hindsight  (API key / local)    • holographic  (local)    • honcho  (API key / local)    • mem0  (API key / local)    • openviking  (API key / local)    • retaindb  (API key / local)    • supermemory  (requires API key)</code></pre><p>Changed to hook into openviking:</p><pre><code>hermes memory setup# 选择 openviking，然后输入 endpoint / API Keyhermes memory status</code></pre><h3 id="Hands-on-impressions"><a href="#Hands-on-impressions" class="headerlink" title="Hands-on impressions"></a>Hands-on impressions</h3><p>Whether I’m chatting with OpenCode in Paseo or talking to Hermes directly in the terminal, at the end of the conversation it automatically files away some memories — extracting and archiving them. At the same time the session is saved in full into the database, which is pretty convenient.</p><p>But docs like Identity and Soul aren’t synced over from Hermes in full — instead it automatically extracts some key information as needed.</p><p>Right now the thing I can really feel is that Hermes and Open Code can share memories with each other, whereas before they each kept their own. Of course, if I really wanted to pull from one into the other before, I could do it too — it’s all stored on local disk anyway, just at different paths. But now there’s unified management, which is also fine. And with unified management, it embeds every conversation, which is essentially a fully automated retrospective. That’s a bit more scientific than just storing raw conversation records.</p><p>The biggest benefit I feel so far is that the various tasks I scatter across Open Code during the day can be reviewed and summarized in one sentence at night.</p>]]></content>
-    
-    
-    <summary type="html">I hand OpenCode all kinds of tasks piecemeal throughout the day, and at night I want to say one sentence and have it wrap up with a review and summary. But before, OpenCode&#39;s memory and Hermes&#39;s memory were each stored separately, with no way to unify them. I installed OpenViking with uv, hit two pitfalls (httpx[socks], the mcp 2.0 breaking upgrade), and finally linked up OpenCode&#39;s and Hermes&#39;s memory to get fully automatic archiving and review.</summary>
-    
-    
-    
-    <category term="Tools" scheme="https://flashj.cn/en/categories/Tools/"/>
-    
-    
-    <category term="Volcengine" scheme="https://flashj.cn/en/tags/Volcengine/"/>
-    
-    <category term="MCP" scheme="https://flashj.cn/en/tags/MCP/"/>
-    
-    <category term="Hermes" scheme="https://flashj.cn/en/tags/Hermes/"/>
-    
-    <category term="Memory System" scheme="https://flashj.cn/en/tags/Memory-System/"/>
-    
-    <category term="OpenCode" scheme="https://flashj.cn/en/tags/OpenCode/"/>
-    
-    <category term="Paseo" scheme="https://flashj.cn/en/tags/Paseo/"/>
-    
-    <category term="OpenViking" scheme="https://flashj.cn/en/tags/OpenViking/"/>
-    
-    <category term="uv" scheme="https://flashj.cn/en/tags/uv/"/>
     
   </entry>
   

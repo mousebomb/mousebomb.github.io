@@ -345,6 +345,42 @@ background:var(--block);color:var(--text-p1)}
   <div class="widget-body"><div class="ui-collection" data-layout="list" data-variant="nav" data-density="compact">
   
     
+<a class="ui-collection__item card-hover card-hover--spotlight" href="/mbai-platform.html" title="MBAI：生图、视频、语音本地部署一站式平台">
+  
+  
+  
+    <span class="ui-collection__content">
+      
+      <span class="ui-collection__title">MBAI：生图、视频、语音本地部署一站式平台</span>
+      
+      
+    </span>
+  
+  
+  
+  
+</a>
+
+  
+    
+<a class="ui-collection__item card-hover card-hover--spotlight" href="/smtp-show-me-the-prompt.html" title="SMTP 时代：代码可以公开，但我的提示词必须私有">
+  
+  
+  
+    <span class="ui-collection__content">
+      
+      <span class="ui-collection__title">SMTP 时代：代码可以公开，但我的提示词必须私有</span>
+      
+      
+    </span>
+  
+  
+  
+  
+</a>
+
+  
+    
 <a class="ui-collection__item card-hover card-hover--spotlight" href="/shuangjian-education-rlhf-to-rlvr.html" title="从AI发展视角对教育减负的一点思考">
   
   
@@ -632,42 +668,6 @@ background:var(--block);color:var(--text-p1)}
 </a>
 
   
-    
-<a class="ui-collection__item card-hover card-hover--spotlight" href="/opencode-goat-commandcode-config.html" title="把 CommandCode goat 套餐接进 opencode：两步配置 + zdr 自定义请求头">
-  
-  
-  
-    <span class="ui-collection__content">
-      
-      <span class="ui-collection__title">把 CommandCode goat 套餐接进 opencode：两步配置 + zdr 自定义请求头</span>
-      
-      
-    </span>
-  
-  
-  
-  
-</a>
-
-  
-    
-<a class="ui-collection__item card-hover card-hover--spotlight" href="/opencode-go-limits.html" title="OpenCode Go 套餐用量估算，一个页面看全所有模型">
-  
-  
-  
-    <span class="ui-collection__content">
-      
-      <span class="ui-collection__title">OpenCode Go 套餐用量估算，一个页面看全所有模型</span>
-      
-      
-    </span>
-  
-  
-  
-  
-</a>
-
-  
 </div></div>
   
 </widget>
@@ -710,7 +710,7 @@ background:var(--block);color:var(--text-p1)}
 <p><strong>Document Class :</strong></p>
 <p>package org.mousebomb.dragLiToCanvas<br>{<br>import fl.events.ListEvent;<br>import fl.controls.List;<br>import fl.data.DataProvider;</p>
 <p>import flash.display.Sprite;<br>import flash.events.MouseEvent;<br>import flash.geom.Point;<br>import flash.utils.getDefinitionByName;</p>
-<p>&#x2F;**<br> * @author Mousebomb (<a href="mailto:&#109;&#x6f;&#x75;&#115;&#x65;&#98;&#x6f;&#109;&#x62;&#64;&#x67;&#109;&#x61;&#x69;&#108;&#46;&#x63;&#111;&#x6d;">mousebomb@gmail.com</a>)<br> * @date 2010-4-27<br> *&#x2F;<br>public class DragListItemToCanvas extends Sprite<br>{<br>public var list : List;<br>public var canvas : Sprite;<br>private var isHoverLi : Boolean &#x3D; false;<br>private var curHoverLi : Object ;</p>
+<p>&#x2F;**<br> * @author Mousebomb (<a href="mailto:&#109;&#x6f;&#x75;&#x73;&#x65;&#98;&#x6f;&#x6d;&#98;&#x40;&#x67;&#109;&#97;&#x69;&#x6c;&#x2e;&#x63;&#x6f;&#x6d;">mousebomb@gmail.com</a>)<br> * @date 2010-4-27<br> *&#x2F;<br>public class DragListItemToCanvas extends Sprite<br>{<br>public var list : List;<br>public var canvas : Sprite;<br>private var isHoverLi : Boolean &#x3D; false;<br>private var curHoverLi : Object ;</p>
 <p>public function DragListItemToCanvas()<br>{<br>&#x2F;&#x2F;如果不写下面这一行，flash不会将此类编译进去，运行时会报错<br>Class1;<br>Class2;<br>&#x2F;&#x2F;创建list的内容<br>list.dataProvider &#x3D; new DataProvider();<br>list.addItem({label:”有胆你就拖拽我”, data:”org.mousebomb.dragLiToCanvas.Class1”});<br>list.addItem({label:”我和楼上一样”, data:”org.mousebomb.dragLiToCanvas.Class2”});<br>list.addEventListener(MouseEvent.MOUSE_DOWN, onMouseDownH);<br>list.addEventListener(ListEvent.ITEM_ROLL_OVER, onHoverLi);<br>list.addEventListener(ListEvent.ITEM_ROLL_OUT, onOutLi);<br>stage.addEventListener(MouseEvent.MOUSE_UP, onMouseUpH);<br>}</p>
 <p>private function onOutLi(event : ListEvent) : void<br>{<br>isHoverLi &#x3D; false;<br>curHoverLi &#x3D; null;<br>}</p>
 <p>private function onHoverLi(event : ListEvent) : void<br>{<br>isHoverLi &#x3D; true;<br>curHoverLi &#x3D; event.item;<br>}</p>
