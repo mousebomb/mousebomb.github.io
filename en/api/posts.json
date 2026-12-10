@@ -1,9 +1,34 @@
 {
-  "generated": "2026-12-08T13:45:28.568Z",
+  "generated": "2026-12-10T12:24:32.063Z",
   "lang": "en",
   "count": 20,
-  "total": 413,
+  "total": 414,
   "posts": [
+    {
+      "slug": "ai-tcm-pulse-atlas",
+      "title": "Using AI to Turn the 27 Pulse Types into Waveform Charts",
+      "url": "https://flashj.cn/en/ai-tcm-pulse-atlas.html",
+      "date": "2026-12-10T12:19:00.000Z",
+      "updated": "2026-12-10T12:22:56.065Z",
+      "cover": "https://cdn.mousebomb.org/blog/auto/pulse-atlas-cover-v2.webp",
+      "excerpt": "Continuing from the year before last, while learning about health and wellness, I thought of an interesting question. A friend who studied traditional Chinese medicine said that \"pulse reading\" requires years of experience and many patients…",
+      "tags": [
+        "TCM",
+        "AI",
+        "LLM",
+        "Pulse Diagnosis",
+        "Open Source",
+        "TCM Classics",
+        "Data Visualization",
+        "Static Site",
+        "Agent",
+        "Codex",
+        "Paseo"
+      ],
+      "categories": [
+        "AI"
+      ]
+    },
     {
       "slug": "mbai-platform",
       "title": "MBAI: a one-stop platform for local deployment of image generation, video, and voice",
@@ -56,8 +81,8 @@
         "AI",
         "LLM",
         "Education",
-        "Children's",
         "Learning",
+        "Children's",
         "Shenzhen",
         "Life Insights",
         "Parenting",
@@ -164,11 +189,11 @@
       "cover": "https://cdn.mousebomb.org/blog/auto/opencode.webp",
       "excerpt": "I use Paseo as a shell, connecting to a local opencode serve, and don't run the TUI in a terminal. After migrating OpenCode from v1 to v2 on October 1, opencode-notifier stopped making any sound: the plugin logs showed it loaded successfull…",
       "tags": [
+        "Paseo",
         "Tools",
         "OpenCode",
         "Plugin",
-        "Configuration",
-        "Paseo"
+        "Configuration"
       ],
       "categories": [
         "Tools"
@@ -183,10 +208,10 @@
       "cover": "https://cdn.mousebomb.org/blog/auto/paseo-blueprint.webp",
       "excerpt": "My daily driver stack is Paseo + OpenCode + OpenViking. Paseo recently shipped an official plugin directory too, so now there's both the community one at paseo.cafe and the official one at paseo.sh/plugins. I'd ported the solarized theme ea…",
       "tags": [
+        "Paseo",
         "Tools",
         "OpenCode",
         "Plugin",
-        "Paseo",
         "OpenViking",
         "Theme"
       ],
@@ -370,8 +395,8 @@
       "cover": "https://cdn.mousebomb.org/blog/auto/paseo-solarized.webp",
       "excerpt": "I built a Solarized Light eye-friendly theme plugin for Paseo using the official addTheme plugin API. No need to touch any Paseo files, and nothing is lost on upgrade. Since Paseo 0.7.0 you can install plugins straight from GitHub, one comm…",
       "tags": [
-        "Tools",
         "Paseo",
+        "Tools",
         "Theme",
         "Solarized"
       ],
@@ -391,32 +416,12 @@
         "AI",
         "LLM",
         "agent",
+        "Paseo",
         "OpenCode",
         "Configuration",
         "token",
         "CommandCode",
-        "goat",
-        "Paseo"
-      ],
-      "categories": [
-        "Tools"
-      ]
-    },
-    {
-      "slug": "opencode-go-limits",
-      "title": "OpenCode Go plan usage estimates: see every model on one page",
-      "url": "https://flashj.cn/en/opencode-go-limits.html",
-      "date": "2026-08-29T14:10:00.000Z",
-      "updated": "2026-10-19T04:05:56.082Z",
-      "cover": "https://cdn.mousebomb.org/blog/auto/202609021732881.png",
-      "excerpt": "OpenCode Go's monthly allowance is spread across several tables, and the official \"5-hour quota\" chart doesn't list all the models. So I built a chart page that automatically scrapes the official price table and, using the same methodology …",
-      "tags": [
-        "AI",
-        "LLM",
-        "agent",
-        "Tools",
-        "OpenCode",
-        "token"
+        "goat"
       ],
       "categories": [
         "Tools"

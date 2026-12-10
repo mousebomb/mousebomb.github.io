@@ -7,7 +7,7 @@
   <link href="https://flashj.cn/atom.xml" rel="self"/>
   
   <link href="https://flashj.cn/"/>
-  <updated>2026-12-08T12:49:16.368Z</updated>
+  <updated>2026-12-10T12:21:31.096Z</updated>
   <id>https://flashj.cn/</id>
   
   <author>
@@ -16,6 +16,50 @@
   </author>
   
   <generator uri="https://hexo.io/">Hexo</generator>
+  
+  
+  
+  <entry>
+    <title>用AI把27种脉象画成波形图</title>
+    <link href="https://flashj.cn/ai-tcm-pulse-atlas.html"/>
+    <id>https://flashj.cn/ai-tcm-pulse-atlas.html</id>
+    <published>2026-12-10T12:19:00.000Z</published>
+    <updated>2026-12-10T12:21:31.096Z</updated>
+    
+    
+    <content type="html"><![CDATA[<h1 id="用AI把27种脉象画成波形图"><a href="#用AI把27种脉象画成波形图" class="headerlink" title="用AI把27种脉象画成波形图"></a>用AI把27种脉象画成波形图</h1><p><img src="https://cdn.mousebomb.org/blog/auto/pulse-atlas-cover-v2.webp"></p><h2 id="一、中医脉象可视化？"><a href="#一、中医脉象可视化？" class="headerlink" title="一、中医脉象可视化？"></a>一、中医脉象可视化？</h2><p>前年的时候呢，我对于亚健康比较困扰，所以经常在学习休养身体的知识。在中医入门里我想起一个有趣的问题，“把脉”这个学中医专业的朋友也是说要经历过很多年很多的病人才能有体会有经验，所以我就在想，一个现代跨界学习中医的人，利用互联网和AI可以如何快速从理性角度建模呢？</p><p>当时直接在网页上问了一下豆包和ChatGPT，<a href="AI-zhong-yi-mai-xiang.html">得到的结果</a>非常不满意。毕竟当时还是聊天AI嘛。今年的harness进化了好几代了，同一个话题又可以再来一遍了。</p><h2 id="二、制作准备"><a href="#二、制作准备" class="headerlink" title="二、制作准备"></a>二、制作准备</h2><p>我专门找了很多中医资料、书籍，用Markdown转换成了可读格式，建了一个库，喂给了大模型。</p><p>现在中医理论其实是定了28种脉，也就是：</p><blockquote><p>通行 28 脉：浮沉迟数、虚实滑涩、长短洪微、紧缓弦芤、革牢濡弱、散细伏动、促结代疾。</p></blockquote><p>但是因为我这里的资料只有一些古籍，因为感觉古籍原文里最权威的两本，还是一本《脉经》和一本李时珍的《濒湖脉学》。</p><p>根据《脉经·脉形状指下秘诀第一》，有24脉，也就是：</p><blockquote><p>浮、芤、洪、滑、数、促、弦、紧、沉、伏、革、实、微、涩、细、软、虚、弱、散、缓、迟、结、代、动</p></blockquote><p>而李时珍《濒湖脉学》在 24 的基础上调整，把“软”改名为“濡”，并补入长、短、牢。</p><p>后来 李中梓《诊家正眼》又加了“疾”脉。现代的中医教材沿用的28脉体系。</p><p>但我看了一下“疾脉” 的描述，也没有给出指下形态细节，只说了：</p><blockquote><p>七疾八极：脉跳一息七至为”疾脉”；而一息八至则为”极脉”</p></blockquote><blockquote><p>疾为急疾，数之至极；七至八至，脉流薄疾。</p></blockquote><p>没有任何形态细节，只知道频率略有不同。</p><p>所以，先只做了27脉，大概看一下。</p><h2 id="三、制作过程"><a href="#三、制作过程" class="headerlink" title="三、制作过程"></a>三、制作过程</h2><p>用Paseo开智能体编排，让codex做两个方案，然后融合。</p><div class="tag-plugin image"><div class="image-bg" style="aspect-ratio:1225/961;"><img class="lazy" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAABGdBTUEAALGPC/xhBQAAADhlWElmTU0AKgAAAAgAAYdpAAQAAAABAAAAGgAAAAAAAqACAAQAAAABAAAAAaADAAQAAAABAAAAAQAAAADa6r/EAAAAC0lEQVQIHWNgAAIAAAUAAY27m/MAAAAASUVORK5CYII=" data-src="https://cdn.mousebomb.org/blog/auto/20261210-maixiang-01.webp" alt="Paseo 里的任务规划：素材层、量化层、波形引擎、三坐标系" data-fancybox="true"onerror="this.src=&quot;data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='2rem' height='2rem' viewBox='0 0 24 24'%3E%3C!-- Icon from Solar by 480 Design - https://creativecommons.org/licenses/by/4.0/ --%3E%3Cpath fill='%23F44336' d='M22 12.698c-.002 1.47-.013 2.718-.096 3.743c-.097 1.19-.296 2.184-.74 3.009a4.2 4.2 0 0 1-.73.983c-.833.833-1.893 1.21-3.237 1.39C15.884 22 14.2 22 12.053 22h-.106c-2.148 0-3.83 0-5.144-.177c-1.343-.18-2.404-.557-3.236-1.39c-.738-.738-1.12-1.656-1.322-2.795c-.2-1.12-.236-2.512-.243-4.241Q1.999 12.737 2 12v-.054c0-2.148 0-3.83.177-5.144c.18-1.343.557-2.404 1.39-3.236s1.893-1.21 3.236-1.39c1.168-.157 2.67-.175 4.499-.177a.697.697 0 1 1 0 1.396c-1.855.002-3.234.018-4.313.163c-1.189.16-1.906.464-2.436.994S3.72 5.8 3.56 6.99C3.397 8.2 3.395 9.788 3.395 12v.784l.932-.814a2.14 2.14 0 0 1 2.922.097l3.99 3.99a1.86 1.86 0 0 0 2.385.207l.278-.195a2.79 2.79 0 0 1 3.471.209l2.633 2.37c.265-.557.423-1.288.507-2.32c.079-.972.09-2.152.091-3.63a.698.698 0 0 1 1.396 0' opacity='.5'/%3E%3Cpath fill='%23F44336' fill-rule='evenodd' d='M17.5 11c-2.121 0-3.182 0-3.841-.659S13 8.621 13 6.5s0-3.182.659-3.841S15.379 2 17.5 2s3.182 0 3.841.659S22 4.379 22 6.5s0 3.182-.659 3.841S19.621 11 17.5 11m-1.47-7.03a.75.75 0 1 0-1.06 1.06l1.47 1.47l-1.47 1.47a.75.75 0 0 0 1.06 1.06l1.47-1.47l1.47 1.47a.75.75 0 1 0 1.06-1.06L18.56 6.5l1.47-1.47a.75.75 0 0 0-1.06-1.06L17.5 5.44z' clip-rule='evenodd'/%3E%3C/svg%3E&quot;"/><div class="lazy-icon"></div></div><div class="image-meta"><span class="image-caption center">Paseo 里的任务规划：素材层、量化层、波形引擎、三坐标系</span></div></div><div class="tag-plugin image"><div class="image-bg" style="aspect-ratio:1512/1186;"><img class="lazy" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAABGdBTUEAALGPC/xhBQAAADhlWElmTU0AKgAAAAgAAYdpAAQAAAABAAAAGgAAAAAAAqACAAQAAAABAAAAAaADAAQAAAABAAAAAQAAAADa6r/EAAAAC0lEQVQIHWNgAAIAAAUAAY27m/MAAAAASUVORK5CYII=" data-src="https://cdn.mousebomb.org/blog/auto/20261210-maixiang-02.webp" alt="Paseo 任务看板：图鉴版 A、交互版 B 与索引维护三路并行" data-fancybox="true"onerror="this.src=&quot;data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='2rem' height='2rem' viewBox='0 0 24 24'%3E%3C!-- Icon from Solar by 480 Design - https://creativecommons.org/licenses/by/4.0/ --%3E%3Cpath fill='%23F44336' d='M22 12.698c-.002 1.47-.013 2.718-.096 3.743c-.097 1.19-.296 2.184-.74 3.009a4.2 4.2 0 0 1-.73.983c-.833.833-1.893 1.21-3.237 1.39C15.884 22 14.2 22 12.053 22h-.106c-2.148 0-3.83 0-5.144-.177c-1.343-.18-2.404-.557-3.236-1.39c-.738-.738-1.12-1.656-1.322-2.795c-.2-1.12-.236-2.512-.243-4.241Q1.999 12.737 2 12v-.054c0-2.148 0-3.83.177-5.144c.18-1.343.557-2.404 1.39-3.236s1.893-1.21 3.236-1.39c1.168-.157 2.67-.175 4.499-.177a.697.697 0 1 1 0 1.396c-1.855.002-3.234.018-4.313.163c-1.189.16-1.906.464-2.436.994S3.72 5.8 3.56 6.99C3.397 8.2 3.395 9.788 3.395 12v.784l.932-.814a2.14 2.14 0 0 1 2.922.097l3.99 3.99a1.86 1.86 0 0 0 2.385.207l.278-.195a2.79 2.79 0 0 1 3.471.209l2.633 2.37c.265-.557.423-1.288.507-2.32c.079-.972.09-2.152.091-3.63a.698.698 0 0 1 1.396 0' opacity='.5'/%3E%3Cpath fill='%23F44336' fill-rule='evenodd' d='M17.5 11c-2.121 0-3.182 0-3.841-.659S13 8.621 13 6.5s0-3.182.659-3.841S15.379 2 17.5 2s3.182 0 3.841.659S22 4.379 22 6.5s0 3.182-.659 3.841S19.621 11 17.5 11m-1.47-7.03a.75.75 0 1 0-1.06 1.06l1.47 1.47l-1.47 1.47a.75.75 0 0 0 1.06 1.06l1.47-1.47l1.47 1.47a.75.75 0 1 0 1.06-1.06L18.56 6.5l1.47-1.47a.75.75 0 0 0-1.06-1.06L17.5 5.44z' clip-rule='evenodd'/%3E%3C/svg%3E&quot;"/><div class="lazy-icon"></div></div><div class="image-meta"><span class="image-caption center">Paseo 任务看板：图鉴版 A、交互版 B 与索引维护三路并行</span></div></div><div class="tag-plugin image"><div class="image-bg" style="aspect-ratio:2560/2008;"><img class="lazy" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAABGdBTUEAALGPC/xhBQAAADhlWElmTU0AKgAAAAgAAYdpAAQAAAABAAAAGgAAAAAAAqACAAQAAAABAAAAAaADAAQAAAABAAAAAQAAAADa6r/EAAAAC0lEQVQIHWNgAAIAAAUAAY27m/MAAAAASUVORK5CYII=" data-src="https://cdn.mousebomb.org/blog/auto/20261210-maixiang-03.webp" alt="交互版 B 的自测记录：指压读数、断网打开、触屏拖动逐项核对" data-fancybox="true"onerror="this.src=&quot;data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='2rem' height='2rem' viewBox='0 0 24 24'%3E%3C!-- Icon from Solar by 480 Design - https://creativecommons.org/licenses/by/4.0/ --%3E%3Cpath fill='%23F44336' d='M22 12.698c-.002 1.47-.013 2.718-.096 3.743c-.097 1.19-.296 2.184-.74 3.009a4.2 4.2 0 0 1-.73.983c-.833.833-1.893 1.21-3.237 1.39C15.884 22 14.2 22 12.053 22h-.106c-2.148 0-3.83 0-5.144-.177c-1.343-.18-2.404-.557-3.236-1.39c-.738-.738-1.12-1.656-1.322-2.795c-.2-1.12-.236-2.512-.243-4.241Q1.999 12.737 2 12v-.054c0-2.148 0-3.83.177-5.144c.18-1.343.557-2.404 1.39-3.236s1.893-1.21 3.236-1.39c1.168-.157 2.67-.175 4.499-.177a.697.697 0 1 1 0 1.396c-1.855.002-3.234.018-4.313.163c-1.189.16-1.906.464-2.436.994S3.72 5.8 3.56 6.99C3.397 8.2 3.395 9.788 3.395 12v.784l.932-.814a2.14 2.14 0 0 1 2.922.097l3.99 3.99a1.86 1.86 0 0 0 2.385.207l.278-.195a2.79 2.79 0 0 1 3.471.209l2.633 2.37c.265-.557.423-1.288.507-2.32c.079-.972.09-2.152.091-3.63a.698.698 0 0 1 1.396 0' opacity='.5'/%3E%3Cpath fill='%23F44336' fill-rule='evenodd' d='M17.5 11c-2.121 0-3.182 0-3.841-.659S13 8.621 13 6.5s0-3.182.659-3.841S15.379 2 17.5 2s3.182 0 3.841.659S22 4.379 22 6.5s0 3.182-.659 3.841S19.621 11 17.5 11m-1.47-7.03a.75.75 0 1 0-1.06 1.06l1.47 1.47l-1.47 1.47a.75.75 0 0 0 1.06 1.06l1.47-1.47l1.47 1.47a.75.75 0 1 0 1.06-1.06L18.56 6.5l1.47-1.47a.75.75 0 0 0-1.06-1.06L17.5 5.44z' clip-rule='evenodd'/%3E%3C/svg%3E&quot;"/><div class="lazy-icon"></div></div><div class="image-meta"><span class="image-caption center">交互版 B 的自测记录：指压读数、断网打开、触屏拖动逐项核对</span></div></div><div class="tag-plugin image"><div class="image-bg" style="aspect-ratio:1361/1068;"><img class="lazy" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAABGdBTUEAALGPC/xhBQAAADhlWElmTU0AKgAAAAgAAYdpAAQAAAABAAAAGgAAAAAAAqACAAQAAAABAAAAAaADAAQAAAABAAAAAQAAAADa6r/EAAAAC0lEQVQIHWNgAAIAAAUAAY27m/MAAAAASUVORK5CYII=" data-src="https://cdn.mousebomb.org/blog/auto/20261210-maixiang-04.webp" alt="索引智能体补齐全书目录与锚点，核对 22 个书目录无缺漏" data-fancybox="true"onerror="this.src=&quot;data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='2rem' height='2rem' viewBox='0 0 24 24'%3E%3C!-- Icon from Solar by 480 Design - https://creativecommons.org/licenses/by/4.0/ --%3E%3Cpath fill='%23F44336' d='M22 12.698c-.002 1.47-.013 2.718-.096 3.743c-.097 1.19-.296 2.184-.74 3.009a4.2 4.2 0 0 1-.73.983c-.833.833-1.893 1.21-3.237 1.39C15.884 22 14.2 22 12.053 22h-.106c-2.148 0-3.83 0-5.144-.177c-1.343-.18-2.404-.557-3.236-1.39c-.738-.738-1.12-1.656-1.322-2.795c-.2-1.12-.236-2.512-.243-4.241Q1.999 12.737 2 12v-.054c0-2.148 0-3.83.177-5.144c.18-1.343.557-2.404 1.39-3.236s1.893-1.21 3.236-1.39c1.168-.157 2.67-.175 4.499-.177a.697.697 0 1 1 0 1.396c-1.855.002-3.234.018-4.313.163c-1.189.16-1.906.464-2.436.994S3.72 5.8 3.56 6.99C3.397 8.2 3.395 9.788 3.395 12v.784l.932-.814a2.14 2.14 0 0 1 2.922.097l3.99 3.99a1.86 1.86 0 0 0 2.385.207l.278-.195a2.79 2.79 0 0 1 3.471.209l2.633 2.37c.265-.557.423-1.288.507-2.32c.079-.972.09-2.152.091-3.63a.698.698 0 0 1 1.396 0' opacity='.5'/%3E%3Cpath fill='%23F44336' fill-rule='evenodd' d='M17.5 11c-2.121 0-3.182 0-3.841-.659S13 8.621 13 6.5s0-3.182.659-3.841S15.379 2 17.5 2s3.182 0 3.841.659S22 4.379 22 6.5s0 3.182-.659 3.841S19.621 11 17.5 11m-1.47-7.03a.75.75 0 1 0-1.06 1.06l1.47 1.47l-1.47 1.47a.75.75 0 0 0 1.06 1.06l1.47-1.47l1.47 1.47a.75.75 0 1 0 1.06-1.06L18.56 6.5l1.47-1.47a.75.75 0 0 0-1.06-1.06L17.5 5.44z' clip-rule='evenodd'/%3E%3C/svg%3E&quot;"/><div class="lazy-icon"></div></div><div class="image-meta"><span class="image-caption center">索引智能体补齐全书目录与锚点，核对 22 个书目录无缺漏</span></div></div><div class="tag-plugin image"><div class="image-bg" style="aspect-ratio:1361/1068;"><img class="lazy" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAABGdBTUEAALGPC/xhBQAAADhlWElmTU0AKgAAAAgAAYdpAAQAAAABAAAAGgAAAAAAAqACAAQAAAABAAAAAaADAAQAAAABAAAAAQAAAADa6r/EAAAAC0lEQVQIHWNgAAIAAAUAAY27m/MAAAAASUVORK5CYII=" data-src="https://cdn.mousebomb.org/blog/auto/20261210-maixiang-05.webp" alt="交互版 B 的验收结论：同一读数下，换个力度就能把浮沉分开" data-fancybox="true"onerror="this.src=&quot;data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='2rem' height='2rem' viewBox='0 0 24 24'%3E%3C!-- Icon from Solar by 480 Design - https://creativecommons.org/licenses/by/4.0/ --%3E%3Cpath fill='%23F44336' d='M22 12.698c-.002 1.47-.013 2.718-.096 3.743c-.097 1.19-.296 2.184-.74 3.009a4.2 4.2 0 0 1-.73.983c-.833.833-1.893 1.21-3.237 1.39C15.884 22 14.2 22 12.053 22h-.106c-2.148 0-3.83 0-5.144-.177c-1.343-.18-2.404-.557-3.236-1.39c-.738-.738-1.12-1.656-1.322-2.795c-.2-1.12-.236-2.512-.243-4.241Q1.999 12.737 2 12v-.054c0-2.148 0-3.83.177-5.144c.18-1.343.557-2.404 1.39-3.236s1.893-1.21 3.236-1.39c1.168-.157 2.67-.175 4.499-.177a.697.697 0 1 1 0 1.396c-1.855.002-3.234.018-4.313.163c-1.189.16-1.906.464-2.436.994S3.72 5.8 3.56 6.99C3.397 8.2 3.395 9.788 3.395 12v.784l.932-.814a2.14 2.14 0 0 1 2.922.097l3.99 3.99a1.86 1.86 0 0 0 2.385.207l.278-.195a2.79 2.79 0 0 1 3.471.209l2.633 2.37c.265-.557.423-1.288.507-2.32c.079-.972.09-2.152.091-3.63a.698.698 0 0 1 1.396 0' opacity='.5'/%3E%3Cpath fill='%23F44336' fill-rule='evenodd' d='M17.5 11c-2.121 0-3.182 0-3.841-.659S13 8.621 13 6.5s0-3.182.659-3.841S15.379 2 17.5 2s3.182 0 3.841.659S22 4.379 22 6.5s0 3.182-.659 3.841S19.621 11 17.5 11m-1.47-7.03a.75.75 0 1 0-1.06 1.06l1.47 1.47l-1.47 1.47a.75.75 0 0 0 1.06 1.06l1.47-1.47l1.47 1.47a.75.75 0 1 0 1.06-1.06L18.56 6.5l1.47-1.47a.75.75 0 0 0-1.06-1.06L17.5 5.44z' clip-rule='evenodd'/%3E%3C/svg%3E&quot;"/><div class="lazy-icon"></div></div><div class="image-meta"><span class="image-caption center">交互版 B 的验收结论：同一读数下，换个力度就能把浮沉分开</span></div></div><h2 id="四、一些成果"><a href="#四、一些成果" class="headerlink" title="四、一些成果"></a>四、一些成果</h2><p>哎，这一次发现确实好了很多。毕竟这次有医书，有原文。通过原文，至少能够稍微想象出来一点是什么样子，然后给它画成图</p><p>但美中不足的是，古人说的那话还是很讲究通感，并不是从客观物理测量的量化角度去阐述的，所以我们天然不能1:1地用图表来表达。</p><p>所以说也只能作为一个“爱好者”的参考资料，对于我们没有机会学习把脉、没有机会拥有大量案例去体会足够多人类脉搏样本的人，有一个大致的可视化理解。</p><div class="tag-plugin image"><div class="image-bg" style="aspect-ratio:1023/1600;"><img class="lazy" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAABGdBTUEAALGPC/xhBQAAADhlWElmTU0AKgAAAAgAAYdpAAQAAAABAAAAGgAAAAAAAqACAAQAAAABAAAAAaADAAQAAAABAAAAAQAAAADa6r/EAAAAC0lEQVQIHWNgAAIAAAUAAY27m/MAAAAASUVORK5CYII=" data-src="https://cdn.mousebomb.org/blog/auto/20261210-maixiang-06.webp" alt="浮脉与沉脉的指压响应曲线：两线交点处读数相同" data-fancybox="true"onerror="this.src=&quot;data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='2rem' height='2rem' viewBox='0 0 24 24'%3E%3C!-- Icon from Solar by 480 Design - https://creativecommons.org/licenses/by/4.0/ --%3E%3Cpath fill='%23F44336' d='M22 12.698c-.002 1.47-.013 2.718-.096 3.743c-.097 1.19-.296 2.184-.74 3.009a4.2 4.2 0 0 1-.73.983c-.833.833-1.893 1.21-3.237 1.39C15.884 22 14.2 22 12.053 22h-.106c-2.148 0-3.83 0-5.144-.177c-1.343-.18-2.404-.557-3.236-1.39c-.738-.738-1.12-1.656-1.322-2.795c-.2-1.12-.236-2.512-.243-4.241Q1.999 12.737 2 12v-.054c0-2.148 0-3.83.177-5.144c.18-1.343.557-2.404 1.39-3.236s1.893-1.21 3.236-1.39c1.168-.157 2.67-.175 4.499-.177a.697.697 0 1 1 0 1.396c-1.855.002-3.234.018-4.313.163c-1.189.16-1.906.464-2.436.994S3.72 5.8 3.56 6.99C3.397 8.2 3.395 9.788 3.395 12v.784l.932-.814a2.14 2.14 0 0 1 2.922.097l3.99 3.99a1.86 1.86 0 0 0 2.385.207l.278-.195a2.79 2.79 0 0 1 3.471.209l2.633 2.37c.265-.557.423-1.288.507-2.32c.079-.972.09-2.152.091-3.63a.698.698 0 0 1 1.396 0' opacity='.5'/%3E%3Cpath fill='%23F44336' fill-rule='evenodd' d='M17.5 11c-2.121 0-3.182 0-3.841-.659S13 8.621 13 6.5s0-3.182.659-3.841S15.379 2 17.5 2s3.182 0 3.841.659S22 4.379 22 6.5s0 3.182-.659 3.841S19.621 11 17.5 11m-1.47-7.03a.75.75 0 1 0-1.06 1.06l1.47 1.47l-1.47 1.47a.75.75 0 0 0 1.06 1.06l1.47-1.47l1.47 1.47a.75.75 0 1 0 1.06-1.06L18.56 6.5l1.47-1.47a.75.75 0 0 0-1.06-1.06L17.5 5.44z' clip-rule='evenodd'/%3E%3C/svg%3E&quot;"/><div class="lazy-icon"></div></div><div class="image-meta"><span class="image-caption center">浮脉与沉脉的指压响应曲线：两线交点处读数相同</span></div></div><div class="tag-plugin image"><div class="image-bg" style="aspect-ratio:2560/1505;"><img class="lazy" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAABGdBTUEAALGPC/xhBQAAADhlWElmTU0AKgAAAAgAAYdpAAQAAAABAAAAGgAAAAAAAqACAAQAAAABAAAAAaADAAQAAAABAAAAAQAAAADa6r/EAAAAC0lEQVQIHWNgAAIAAAUAAY27m/MAAAAASUVORK5CYII=" data-src="https://cdn.mousebomb.org/blog/auto/20261210-maixiang-07.webp" alt="指下脉象实验室：浮沉对比练习，叠着指压响应与当前读数" data-fancybox="true"onerror="this.src=&quot;data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='2rem' height='2rem' viewBox='0 0 24 24'%3E%3C!-- Icon from Solar by 480 Design - https://creativecommons.org/licenses/by/4.0/ --%3E%3Cpath fill='%23F44336' d='M22 12.698c-.002 1.47-.013 2.718-.096 3.743c-.097 1.19-.296 2.184-.74 3.009a4.2 4.2 0 0 1-.73.983c-.833.833-1.893 1.21-3.237 1.39C15.884 22 14.2 22 12.053 22h-.106c-2.148 0-3.83 0-5.144-.177c-1.343-.18-2.404-.557-3.236-1.39c-.738-.738-1.12-1.656-1.322-2.795c-.2-1.12-.236-2.512-.243-4.241Q1.999 12.737 2 12v-.054c0-2.148 0-3.83.177-5.144c.18-1.343.557-2.404 1.39-3.236s1.893-1.21 3.236-1.39c1.168-.157 2.67-.175 4.499-.177a.697.697 0 1 1 0 1.396c-1.855.002-3.234.018-4.313.163c-1.189.16-1.906.464-2.436.994S3.72 5.8 3.56 6.99C3.397 8.2 3.395 9.788 3.395 12v.784l.932-.814a2.14 2.14 0 0 1 2.922.097l3.99 3.99a1.86 1.86 0 0 0 2.385.207l.278-.195a2.79 2.79 0 0 1 3.471.209l2.633 2.37c.265-.557.423-1.288.507-2.32c.079-.972.09-2.152.091-3.63a.698.698 0 0 1 1.396 0' opacity='.5'/%3E%3Cpath fill='%23F44336' fill-rule='evenodd' d='M17.5 11c-2.121 0-3.182 0-3.841-.659S13 8.621 13 6.5s0-3.182.659-3.841S15.379 2 17.5 2s3.182 0 3.841.659S22 4.379 22 6.5s0 3.182-.659 3.841S19.621 11 17.5 11m-1.47-7.03a.75.75 0 1 0-1.06 1.06l1.47 1.47l-1.47 1.47a.75.75 0 0 0 1.06 1.06l1.47-1.47l1.47 1.47a.75.75 0 1 0 1.06-1.06L18.56 6.5l1.47-1.47a.75.75 0 0 0-1.06-1.06L17.5 5.44z' clip-rule='evenodd'/%3E%3C/svg%3E&quot;"/><div class="lazy-icon"></div></div><div class="image-meta"><span class="image-caption center">指下脉象实验室：浮沉对比练习，叠着指压响应与当前读数</span></div></div><div class="tag-plugin image"><div class="image-bg" style="aspect-ratio:1680/988;"><img class="lazy" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAABGdBTUEAALGPC/xhBQAAADhlWElmTU0AKgAAAAgAAYdpAAQAAAABAAAAGgAAAAAAAqACAAQAAAABAAAAAaADAAQAAAABAAAAAQAAAADa6r/EAAAAC0lEQVQIHWNgAAIAAAUAAY27m/MAAAAASUVORK5CYII=" data-src="https://cdn.mousebomb.org/blog/auto/20261210-maixiang-08.webp" alt="图鉴版 A：古籍风的二十七脉卡片，附体状诗、主病诗与置信度" data-fancybox="true"onerror="this.src=&quot;data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='2rem' height='2rem' viewBox='0 0 24 24'%3E%3C!-- Icon from Solar by 480 Design - https://creativecommons.org/licenses/by/4.0/ --%3E%3Cpath fill='%23F44336' d='M22 12.698c-.002 1.47-.013 2.718-.096 3.743c-.097 1.19-.296 2.184-.74 3.009a4.2 4.2 0 0 1-.73.983c-.833.833-1.893 1.21-3.237 1.39C15.884 22 14.2 22 12.053 22h-.106c-2.148 0-3.83 0-5.144-.177c-1.343-.18-2.404-.557-3.236-1.39c-.738-.738-1.12-1.656-1.322-2.795c-.2-1.12-.236-2.512-.243-4.241Q1.999 12.737 2 12v-.054c0-2.148 0-3.83.177-5.144c.18-1.343.557-2.404 1.39-3.236s1.893-1.21 3.236-1.39c1.168-.157 2.67-.175 4.499-.177a.697.697 0 1 1 0 1.396c-1.855.002-3.234.018-4.313.163c-1.189.16-1.906.464-2.436.994S3.72 5.8 3.56 6.99C3.397 8.2 3.395 9.788 3.395 12v.784l.932-.814a2.14 2.14 0 0 1 2.922.097l3.99 3.99a1.86 1.86 0 0 0 2.385.207l.278-.195a2.79 2.79 0 0 1 3.471.209l2.633 2.37c.265-.557.423-1.288.507-2.32c.079-.972.09-2.152.091-3.63a.698.698 0 0 1 1.396 0' opacity='.5'/%3E%3Cpath fill='%23F44336' fill-rule='evenodd' d='M17.5 11c-2.121 0-3.182 0-3.841-.659S13 8.621 13 6.5s0-3.182.659-3.841S15.379 2 17.5 2s3.182 0 3.841.659S22 4.379 22 6.5s0 3.182-.659 3.841S19.621 11 17.5 11m-1.47-7.03a.75.75 0 1 0-1.06 1.06l1.47 1.47l-1.47 1.47a.75.75 0 0 0 1.06 1.06l1.47-1.47l1.47 1.47a.75.75 0 1 0 1.06-1.06L18.56 6.5l1.47-1.47a.75.75 0 0 0-1.06-1.06L17.5 5.44z' clip-rule='evenodd'/%3E%3C/svg%3E&quot;"/><div class="lazy-icon"></div></div><div class="image-meta"><span class="image-caption center">图鉴版 A：古籍风的二十七脉卡片，附体状诗、主病诗与置信度</span></div></div><div class="tag-plugin image"><div class="image-bg" style="aspect-ratio:2560/1505;"><img class="lazy" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAABGdBTUEAALGPC/xhBQAAADhlWElmTU0AKgAAAAgAAYdpAAQAAAABAAAAGgAAAAAAAqACAAQAAAABAAAAAaADAAQAAAABAAAAAQAAAADa6r/EAAAAC0lEQVQIHWNgAAIAAAUAAY27m/MAAAAASUVORK5CYII=" data-src="https://cdn.mousebomb.org/blog/auto/20261210-maixiang-09.webp" alt="单脉详情：三坐标示意，某一维度无法绘制时明确标注「无特征」" data-fancybox="true"onerror="this.src=&quot;data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='2rem' height='2rem' viewBox='0 0 24 24'%3E%3C!-- Icon from Solar by 480 Design - https://creativecommons.org/licenses/by/4.0/ --%3E%3Cpath fill='%23F44336' d='M22 12.698c-.002 1.47-.013 2.718-.096 3.743c-.097 1.19-.296 2.184-.74 3.009a4.2 4.2 0 0 1-.73.983c-.833.833-1.893 1.21-3.237 1.39C15.884 22 14.2 22 12.053 22h-.106c-2.148 0-3.83 0-5.144-.177c-1.343-.18-2.404-.557-3.236-1.39c-.738-.738-1.12-1.656-1.322-2.795c-.2-1.12-.236-2.512-.243-4.241Q1.999 12.737 2 12v-.054c0-2.148 0-3.83.177-5.144c.18-1.343.557-2.404 1.39-3.236s1.893-1.21 3.236-1.39c1.168-.157 2.67-.175 4.499-.177a.697.697 0 1 1 0 1.396c-1.855.002-3.234.018-4.313.163c-1.189.16-1.906.464-2.436.994S3.72 5.8 3.56 6.99C3.397 8.2 3.395 9.788 3.395 12v.784l.932-.814a2.14 2.14 0 0 1 2.922.097l3.99 3.99a1.86 1.86 0 0 0 2.385.207l.278-.195a2.79 2.79 0 0 1 3.471.209l2.633 2.37c.265-.557.423-1.288.507-2.32c.079-.972.09-2.152.091-3.63a.698.698 0 0 1 1.396 0' opacity='.5'/%3E%3Cpath fill='%23F44336' fill-rule='evenodd' d='M17.5 11c-2.121 0-3.182 0-3.841-.659S13 8.621 13 6.5s0-3.182.659-3.841S15.379 2 17.5 2s3.182 0 3.841.659S22 4.379 22 6.5s0 3.182-.659 3.841S19.621 11 17.5 11m-1.47-7.03a.75.75 0 1 0-1.06 1.06l1.47 1.47l-1.47 1.47a.75.75 0 0 0 1.06 1.06l1.47-1.47l1.47 1.47a.75.75 0 1 0 1.06-1.06L18.56 6.5l1.47-1.47a.75.75 0 0 0-1.06-1.06L17.5 5.44z' clip-rule='evenodd'/%3E%3C/svg%3E&quot;"/><div class="lazy-icon"></div></div><div class="image-meta"><span class="image-caption center">单脉详情：三坐标示意，某一维度无法绘制时明确标注「无特征」</span></div></div><div class="tag-plugin image"><div class="image-bg" style="aspect-ratio:1512/983;"><img class="lazy" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAABGdBTUEAALGPC/xhBQAAADhlWElmTU0AKgAAAAgAAYdpAAQAAAABAAAAGgAAAAAAAqACAAQAAAABAAAAAaADAAQAAAABAAAAAQAAAADa6r/EAAAAC0lEQVQIHWNgAAIAAAUAAY27m/MAAAAASUVORK5CYII=" data-src="https://cdn.mousebomb.org/blog/auto/20261210-maixiang-10.webp" alt="二十七脉图鉴总览与单脉详情" data-fancybox="true"onerror="this.src=&quot;data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='2rem' height='2rem' viewBox='0 0 24 24'%3E%3C!-- Icon from Solar by 480 Design - https://creativecommons.org/licenses/by/4.0/ --%3E%3Cpath fill='%23F44336' d='M22 12.698c-.002 1.47-.013 2.718-.096 3.743c-.097 1.19-.296 2.184-.74 3.009a4.2 4.2 0 0 1-.73.983c-.833.833-1.893 1.21-3.237 1.39C15.884 22 14.2 22 12.053 22h-.106c-2.148 0-3.83 0-5.144-.177c-1.343-.18-2.404-.557-3.236-1.39c-.738-.738-1.12-1.656-1.322-2.795c-.2-1.12-.236-2.512-.243-4.241Q1.999 12.737 2 12v-.054c0-2.148 0-3.83.177-5.144c.18-1.343.557-2.404 1.39-3.236s1.893-1.21 3.236-1.39c1.168-.157 2.67-.175 4.499-.177a.697.697 0 1 1 0 1.396c-1.855.002-3.234.018-4.313.163c-1.189.16-1.906.464-2.436.994S3.72 5.8 3.56 6.99C3.397 8.2 3.395 9.788 3.395 12v.784l.932-.814a2.14 2.14 0 0 1 2.922.097l3.99 3.99a1.86 1.86 0 0 0 2.385.207l.278-.195a2.79 2.79 0 0 1 3.471.209l2.633 2.37c.265-.557.423-1.288.507-2.32c.079-.972.09-2.152.091-3.63a.698.698 0 0 1 1.396 0' opacity='.5'/%3E%3Cpath fill='%23F44336' fill-rule='evenodd' d='M17.5 11c-2.121 0-3.182 0-3.841-.659S13 8.621 13 6.5s0-3.182.659-3.841S15.379 2 17.5 2s3.182 0 3.841.659S22 4.379 22 6.5s0 3.182-.659 3.841S19.621 11 17.5 11m-1.47-7.03a.75.75 0 1 0-1.06 1.06l1.47 1.47l-1.47 1.47a.75.75 0 0 0 1.06 1.06l1.47-1.47l1.47 1.47a.75.75 0 1 0 1.06-1.06L18.56 6.5l1.47-1.47a.75.75 0 0 0-1.06-1.06L17.5 5.44z' clip-rule='evenodd'/%3E%3C/svg%3E&quot;"/><div class="lazy-icon"></div></div><div class="image-meta"><span class="image-caption center">二十七脉图鉴总览与单脉详情</span></div></div><p>如果你也感兴趣，可以去“数学顶刊”🐶GitHub<a href="https://mousebomb.github.io/pulse-atlas/">在线查看</a>。</p><p>但这绝非医学用途，只是古籍资料的数据可视化。</p>]]></content>
+    
+    
+    <summary type="html">延续前年在学习养生知识时想起一个有趣的问题，“把脉”这个学中医专业的朋友也是说要经历过很多年很多的病人才能有体会有经验，所以我就在想，一个现代跨界学习中医的人，利用互联网和AI可以如何快速从理性角度建模呢？用 AI 把《脉经》《濒湖脉学》里的 27 脉描述折算成波形与指压曲线，做成脉象图鉴。</summary>
+    
+    
+    
+    <category term="AI" scheme="https://flashj.cn/categories/AI/"/>
+    
+    
+    <category term="AI" scheme="https://flashj.cn/tags/AI/"/>
+    
+    <category term="中医" scheme="https://flashj.cn/tags/%E4%B8%AD%E5%8C%BB/"/>
+    
+    <category term="LLM" scheme="https://flashj.cn/tags/LLM/"/>
+    
+    <category term="脉象" scheme="https://flashj.cn/tags/%E8%84%89%E8%B1%A1/"/>
+    
+    <category term="开源" scheme="https://flashj.cn/tags/%E5%BC%80%E6%BA%90/"/>
+    
+    <category term="中医古籍" scheme="https://flashj.cn/tags/%E4%B8%AD%E5%8C%BB%E5%8F%A4%E7%B1%8D/"/>
+    
+    <category term="数据可视化" scheme="https://flashj.cn/tags/%E6%95%B0%E6%8D%AE%E5%8F%AF%E8%A7%86%E5%8C%96/"/>
+    
+    <category term="静态网站" scheme="https://flashj.cn/tags/%E9%9D%99%E6%80%81%E7%BD%91%E7%AB%99/"/>
+    
+    <category term="智能体" scheme="https://flashj.cn/tags/%E6%99%BA%E8%83%BD%E4%BD%93/"/>
+    
+    <category term="Codex" scheme="https://flashj.cn/tags/Codex/"/>
+    
+    <category term="Paseo" scheme="https://flashj.cn/tags/Paseo/"/>
+    
+  </entry>
   
   
   
@@ -157,11 +201,11 @@
     
     <category term="vibecoding" scheme="https://flashj.cn/tags/vibecoding/"/>
     
-    <category term="DeepSeek" scheme="https://flashj.cn/tags/DeepSeek/"/>
-    
     <category term="教育" scheme="https://flashj.cn/tags/%E6%95%99%E8%82%B2/"/>
     
     <category term="字节跳动" scheme="https://flashj.cn/tags/%E5%AD%97%E8%8A%82%E8%B7%B3%E5%8A%A8/"/>
+    
+    <category term="DeepSeek" scheme="https://flashj.cn/tags/DeepSeek/"/>
     
     <category term="生命感悟" scheme="https://flashj.cn/tags/%E7%94%9F%E5%91%BD%E6%84%9F%E6%82%9F/"/>
     
@@ -195,9 +239,9 @@
     
     <category term="AI" scheme="https://flashj.cn/tags/AI/"/>
     
-    <category term="DeepSeek" scheme="https://flashj.cn/tags/DeepSeek/"/>
-    
     <category term="教育" scheme="https://flashj.cn/tags/%E6%95%99%E8%82%B2/"/>
+    
+    <category term="DeepSeek" scheme="https://flashj.cn/tags/DeepSeek/"/>
     
     <category term="育儿" scheme="https://flashj.cn/tags/%E8%82%B2%E5%84%BF/"/>
     
@@ -297,6 +341,8 @@
     <category term="工具软件" scheme="https://flashj.cn/categories/%E5%B7%A5%E5%85%B7%E8%BD%AF%E4%BB%B6/"/>
     
     
+    <category term="Paseo" scheme="https://flashj.cn/tags/Paseo/"/>
+    
     <category term="工具软件" scheme="https://flashj.cn/tags/%E5%B7%A5%E5%85%B7%E8%BD%AF%E4%BB%B6/"/>
     
     <category term="OpenCode" scheme="https://flashj.cn/tags/OpenCode/"/>
@@ -304,8 +350,6 @@
     <category term="插件" scheme="https://flashj.cn/tags/%E6%8F%92%E4%BB%B6/"/>
     
     <category term="配置" scheme="https://flashj.cn/tags/%E9%85%8D%E7%BD%AE/"/>
-    
-    <category term="Paseo" scheme="https://flashj.cn/tags/Paseo/"/>
     
   </entry>
   
@@ -331,13 +375,13 @@
     
     <category term="主题" scheme="https://flashj.cn/tags/%E4%B8%BB%E9%A2%98/"/>
     
+    <category term="Paseo" scheme="https://flashj.cn/tags/Paseo/"/>
+    
     <category term="工具软件" scheme="https://flashj.cn/tags/%E5%B7%A5%E5%85%B7%E8%BD%AF%E4%BB%B6/"/>
     
     <category term="OpenCode" scheme="https://flashj.cn/tags/OpenCode/"/>
     
     <category term="插件" scheme="https://flashj.cn/tags/%E6%8F%92%E4%BB%B6/"/>
-    
-    <category term="Paseo" scheme="https://flashj.cn/tags/Paseo/"/>
     
     <category term="OpenViking" scheme="https://flashj.cn/tags/OpenViking/"/>
     
@@ -651,9 +695,9 @@
     
     <category term="主题" scheme="https://flashj.cn/tags/%E4%B8%BB%E9%A2%98/"/>
     
-    <category term="工具软件" scheme="https://flashj.cn/tags/%E5%B7%A5%E5%85%B7%E8%BD%AF%E4%BB%B6/"/>
-    
     <category term="Paseo" scheme="https://flashj.cn/tags/Paseo/"/>
+    
+    <category term="工具软件" scheme="https://flashj.cn/tags/%E5%B7%A5%E5%85%B7%E8%BD%AF%E4%BB%B6/"/>
     
     <category term="Solarized" scheme="https://flashj.cn/tags/Solarized/"/>
     
@@ -685,51 +729,17 @@
     
     <category term="agent" scheme="https://flashj.cn/tags/agent/"/>
     
+    <category term="Paseo" scheme="https://flashj.cn/tags/Paseo/"/>
+    
     <category term="OpenCode" scheme="https://flashj.cn/tags/OpenCode/"/>
     
     <category term="配置" scheme="https://flashj.cn/tags/%E9%85%8D%E7%BD%AE/"/>
     
     <category term="token" scheme="https://flashj.cn/tags/token/"/>
     
-    <category term="Paseo" scheme="https://flashj.cn/tags/Paseo/"/>
-    
     <category term="CommandCode" scheme="https://flashj.cn/tags/CommandCode/"/>
     
     <category term="goat" scheme="https://flashj.cn/tags/goat/"/>
-    
-  </entry>
-  
-  
-  
-  <entry>
-    <title>OpenCode Go 套餐用量估算，一个页面看全所有模型</title>
-    <link href="https://flashj.cn/opencode-go-limits.html"/>
-    <id>https://flashj.cn/opencode-go-limits.html</id>
-    <published>2026-08-29T14:10:00.000Z</published>
-    <updated>2026-10-19T04:05:51.042Z</updated>
-    
-    
-    <content type="html"><![CDATA[<p>我开了 OpenCode Go 套餐之后，就一直很在意一件事：<strong>每个月到底能用多少请求</strong>。</p><p>这玩意 8 月份一直在变——各个档位的模型价格在调，新模型不停加，还有各种活动。基本上我每天都得去官网刷一遍，看自己买的额度对应哪些模型、各能跑多少次。搞得很累。</p><p>关键官网上的月额度数据还<strong>分散在好几张表格里</strong>：</p><ul><li>价格表（每 1M tokens 单价）是一张表</li><li>每月使用额度（$15&#x2F;$30&#x2F;$60 档）混在价格表里</li><li>每次请求的 token 构成（输入&#x2F;缓存&#x2F;输出）又是一张表</li><li>官方按模型给的”每月请求数”还要单独一张表</li></ul><p>而那个大家都爱看的”5 小时额度”图表，又<strong>没有把所有模型都列出来</strong>，只能看个大概。</p><p>效果如图：</p><p><img src="https://cdn.mousebomb.org/blog/auto/202609021732881.png"></p><h2 id="思路"><a href="#思路" class="headerlink" title="思路"></a>思路</h2><p>所以我就把这个命题交给Agent。</p><p>ds接到任务后，就想：既然官方的”每月请求数”表就是拿 单价 × 请求的 token 构成 反推出来的，那我自己拉最新的价格表，用同一套公式算一遍，不就能得到<strong>所有模型的完整用量</strong>了吗？算完再画成图，一眼扫完。</p><p>公式很简单：</p><pre><code>每请求成本 = (输入token×输入价 + 缓存token×缓存价 + 输出token×输出价) / 1,000,000每月请求数 = 每月使用额度 ÷ 每请求成本</code></pre><p>这个口径跟官方生成”请求数估算表”的逻辑是一致的，实测多数模型算出来和官方值偏差 &lt;1%，等于验证了公式。</p><h2 id="实现"><a href="#实现" class="headerlink" title="实现"></a>实现</h2><p>整个工具就是一个<strong>零依赖的单文件 HTML</strong>，打开页面自动抓数据：</p><ul><li>数据源直接抓 GitHub 仓库 <code>anomalyco/opencode</code> 的 dev 分支原始 mdx（跟 opencode.ai 文档同源同步），备一个 jsdelivr CDN 源。两边都带 CORS 头，浏览器可以直接跨域拉取，不需要任何后端。</li><li>解析三块：价格+额度表、请求模式表（每次请求的 token 构成）、官方请求数表（用作对照）。</li><li>模型名做归一化 + 最长前缀匹配，兼容官方那种 <code>GLM-5.3/5.2/5.1</code>、<code>Kimi K2.7 Code</code> 合并写法。</li><li>算完画横向条状图（对数刻度，用量越大条越长），悬停任意条显示明细：单价、每月额度、每请求成本、token 模式、官方对照值。</li><li>抓取失败自动回退到上一次成功的 localStorage 缓存，顶部有”立即刷新”按钮。</li></ul><p>有偏差的条会标 ▲ 提示。多档位模型（比如 DeepSeek V4 Flash 的 Peak&#x2F;Off-Peak）每个档位独立成条，官方只给一个汇总值，一般对不上高档位——这是设计使然，不是算错了。</p><h2 id="效果"><a href="#效果" class="headerlink" title="效果"></a>效果</h2><p>现在每天想确认套餐情况，打开这一个页面就够了，不用再去官网好几张表里来回翻。</p><p>在线预览：<a href="https://mousebomb.org/opencode-go-limits/">https://mousebomb.org/opencode-go-limits/</a></p><p>如果你也用 OpenCode Go，这个页面应该能帮你省点每天翻表格的功夫。</p>]]></content>
-    
-    
-    <summary type="html">OpenCode Go 的月额度分散在好几张表格里，官方给的&quot;5小时额度&quot;图表又没列出所有模型。于是做了个图表页面，自动抓官方价格表，按官方同样的口径把每个模型的每月可用请求数算出来画成图，悬停看明细。</summary>
-    
-    
-    
-    <category term="工具软件" scheme="https://flashj.cn/categories/%E5%B7%A5%E5%85%B7%E8%BD%AF%E4%BB%B6/"/>
-    
-    
-    <category term="AI" scheme="https://flashj.cn/tags/AI/"/>
-    
-    <category term="LLM" scheme="https://flashj.cn/tags/LLM/"/>
-    
-    <category term="agent" scheme="https://flashj.cn/tags/agent/"/>
-    
-    <category term="工具软件" scheme="https://flashj.cn/tags/%E5%B7%A5%E5%85%B7%E8%BD%AF%E4%BB%B6/"/>
-    
-    <category term="OpenCode" scheme="https://flashj.cn/tags/OpenCode/"/>
-    
-    <category term="token" scheme="https://flashj.cn/tags/token/"/>
     
   </entry>
   

@@ -33,16 +33,16 @@
 <meta property="article:tag" content="AI">
 <meta property="article:tag" content="大模型">
 <meta property="article:tag" content="LLM">
+<meta property="article:tag" content="智能体">
 <meta property="article:tag" content="ai笔记">
 <meta property="article:tag" content="LlamaIndex">
-<meta property="article:tag" content="智能体">
 <meta property="article:tag" content="向量化">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="https://cdn.mousebomb.org/blog/auto/cover-B-deep-ink.webp">
 <meta name="twitter:creator" content="@mousebomb"><meta name="twitter:title" content="LlamaIndex SummaryIndex 工作机制">
   
   
-  <meta name="keywords" content="AI,大模型,LLM,ai笔记,LlamaIndex,智能体,向量化">
+  <meta name="keywords" content="AI,大模型,LLM,智能体,ai笔记,LlamaIndex,向量化">
 
   <!-- feed -->
   
@@ -65,7 +65,7 @@
 
   
 
-  <script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","author":{"@type":"Person","name":"Mousebomb","sameAs":[],"image":"https://cdn.mousebomb.org/blog/avatar.png"},"dateCreated":"2025-12-12T18:44:00+08:00","dateModified":"2025-12-12T18:44:00+08:00","datePublished":"2025-12-12T18:44:00+08:00","description":"`SummaryIndex` 是 LlamaIndex 中处理全局问题的强大工具，其核心机制是**将完整文档作为上下文传递给大模型，利用大模型的理解能力生成全局摘要或回答**。通过合理配置参数和优化流程，可以获得高质量的全局回答。在实际应用中，建议结合 `VectorStoreIndex` 和 `SummaryIndex`，根据问题类型自动选择合适的查询引擎，为用户提供更全面、准确的回答。这种双引擎架构充分发挥了两种索引类型的优势，既可以处理具体的局部问题，也可以处理需要全局通读才能回答的问题，为构建高质量的问答系统提供了有力支持。","headline":"LlamaIndex SummaryIndex 工作机制","mainEntityOfPage":{"@type":"WebPage","@id":"https://flashj.cn/llamaIndex-summaryindex-mechanism.html"},"publisher":{"@type":"Organization","name":"Mousebomb","sameAs":[],"image":"https://cdn.mousebomb.org/blog/avatar.png","logo":{"@type":"ImageObject","url":"https://cdn.mousebomb.org/blog/avatar.png"}},"url":"https://flashj.cn/llamaIndex-summaryindex-mechanism.html","keywords":"AI, 大模型, LLM, ai笔记, LlamaIndex, 智能体, 向量化","thumbnailUrl":"https://cdn.mousebomb.org/blog/auto/cover-B-deep-ink.webp","image":["https://cdn.mousebomb.org/blog/auto/cover-B-deep-ink.webp"]}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","author":{"@type":"Person","name":"Mousebomb","sameAs":[],"image":"https://cdn.mousebomb.org/blog/avatar.png"},"dateCreated":"2025-12-12T18:44:00+08:00","dateModified":"2025-12-12T18:44:00+08:00","datePublished":"2025-12-12T18:44:00+08:00","description":"`SummaryIndex` 是 LlamaIndex 中处理全局问题的强大工具，其核心机制是**将完整文档作为上下文传递给大模型，利用大模型的理解能力生成全局摘要或回答**。通过合理配置参数和优化流程，可以获得高质量的全局回答。在实际应用中，建议结合 `VectorStoreIndex` 和 `SummaryIndex`，根据问题类型自动选择合适的查询引擎，为用户提供更全面、准确的回答。这种双引擎架构充分发挥了两种索引类型的优势，既可以处理具体的局部问题，也可以处理需要全局通读才能回答的问题，为构建高质量的问答系统提供了有力支持。","headline":"LlamaIndex SummaryIndex 工作机制","mainEntityOfPage":{"@type":"WebPage","@id":"https://flashj.cn/llamaIndex-summaryindex-mechanism.html"},"publisher":{"@type":"Organization","name":"Mousebomb","sameAs":[],"image":"https://cdn.mousebomb.org/blog/avatar.png","logo":{"@type":"ImageObject","url":"https://cdn.mousebomb.org/blog/avatar.png"}},"url":"https://flashj.cn/llamaIndex-summaryindex-mechanism.html","keywords":"AI, 大模型, LLM, 智能体, ai笔记, LlamaIndex, 向量化","thumbnailUrl":"https://cdn.mousebomb.org/blog/auto/cover-B-deep-ink.webp","image":["https://cdn.mousebomb.org/blog/auto/cover-B-deep-ink.webp"]}</script>
   <script>
 (function () {
   try {
@@ -346,6 +346,24 @@ background:var(--block);color:var(--text-p1)}
     </div>
   
   <div class="widget-body"><div class="ui-collection" data-layout="list" data-variant="nav" data-density="compact">
+  
+    
+<a class="ui-collection__item card-hover card-hover--spotlight" href="/ai-tcm-pulse-atlas.html" title="用AI把27种脉象画成波形图">
+  
+  
+  
+    <span class="ui-collection__content">
+      
+      <span class="ui-collection__title">用AI把27种脉象画成波形图</span>
+      
+      
+    </span>
+  
+  
+  
+  
+</a>
+
   
     
 <a class="ui-collection__item card-hover card-hover--spotlight" href="/mbai-platform.html" title="MBAI：生图、视频、语音本地部署一站式平台">
@@ -653,24 +671,6 @@ background:var(--block);color:var(--text-p1)}
 </a>
 
   
-    
-<a class="ui-collection__item card-hover card-hover--spotlight" href="/paseo-solarized-light.html" title="Paseo Solarized Light 主题插件：低对比度护眼，GitHub 一行命令安装">
-  
-  
-  
-    <span class="ui-collection__content">
-      
-      <span class="ui-collection__title">Paseo Solarized Light 主题插件：低对比度护眼，GitHub 一行命令安装</span>
-      
-      
-    </span>
-  
-  
-  
-  
-</a>
-
-  
 </div></div>
   
 </widget>
@@ -860,7 +860,7 @@ if is_global_question(question):
 <p>这种双引擎架构充分发挥了两种索引类型的优势，既可以处理具体的局部问题，也可以处理需要全局通读才能回答的问题，为构建高质量的问答系统提供了有力支持。</p>
 </article>
 
-<div class="article-tags slide-up"><a class="tag" href="/tags/AI/"><svg class="icon" data-icon="default:hashtag" aria-hidden="true"></svg>AI</a><a class="tag" href="/tags/%E5%A4%A7%E6%A8%A1%E5%9E%8B/"><svg class="icon" data-icon="default:hashtag" aria-hidden="true"></svg>大模型</a><a class="tag" href="/tags/LLM/"><svg class="icon" data-icon="default:hashtag" aria-hidden="true"></svg>LLM</a><a class="tag" href="/tags/ai%E7%AC%94%E8%AE%B0/"><svg class="icon" data-icon="default:hashtag" aria-hidden="true"></svg>ai笔记</a><a class="tag" href="/tags/LlamaIndex/"><svg class="icon" data-icon="default:hashtag" aria-hidden="true"></svg>LlamaIndex</a><a class="tag" href="/tags/%E6%99%BA%E8%83%BD%E4%BD%93/"><svg class="icon" data-icon="default:hashtag" aria-hidden="true"></svg>智能体</a><a class="tag" href="/tags/%E5%90%91%E9%87%8F%E5%8C%96/"><svg class="icon" data-icon="default:hashtag" aria-hidden="true"></svg>向量化</a></div>
+<div class="article-tags slide-up"><a class="tag" href="/tags/AI/"><svg class="icon" data-icon="default:hashtag" aria-hidden="true"></svg>AI</a><a class="tag" href="/tags/%E5%A4%A7%E6%A8%A1%E5%9E%8B/"><svg class="icon" data-icon="default:hashtag" aria-hidden="true"></svg>大模型</a><a class="tag" href="/tags/LLM/"><svg class="icon" data-icon="default:hashtag" aria-hidden="true"></svg>LLM</a><a class="tag" href="/tags/%E6%99%BA%E8%83%BD%E4%BD%93/"><svg class="icon" data-icon="default:hashtag" aria-hidden="true"></svg>智能体</a><a class="tag" href="/tags/ai%E7%AC%94%E8%AE%B0/"><svg class="icon" data-icon="default:hashtag" aria-hidden="true"></svg>ai笔记</a><a class="tag" href="/tags/LlamaIndex/"><svg class="icon" data-icon="default:hashtag" aria-hidden="true"></svg>LlamaIndex</a><a class="tag" href="/tags/%E5%90%91%E9%87%8F%E5%8C%96/"><svg class="icon" data-icon="default:hashtag" aria-hidden="true"></svg>向量化</a></div>
 
 <div class="article-footer slide-up">
     <section id="license">
@@ -879,7 +879,7 @@ if is_global_question(question):
       <div class='title cap theme'>您可能感兴趣的文章</div>
     </section>
     <section class='body'>
-    <div class="related-posts"><a class="item" href="&#x2F;AI-zhong-yi-mai-xiang.html" title="AI中医脉象测试"><span class="title">AI中医脉象测试</span></a><a class="item" href="&#x2F;fellou.html" title="Fellou浏览器"><span class="title">Fellou浏览器</span><span class="excerpt">最近，更新的Trae支持了MCP，开拓了全新的用法，对程序员来说这就是Manus的另一种形态了。紧接着，又收获了新玩意儿，让数字生活变得更美好，一个**Fellou**让浏览器为我打工，自动做深度检索、提高效率。都是国产之光。</span></a><a class="item" href="&#x2F;force-2025-notes.html" title="2025火山引擎原动力大会的一些记录"><span class="title">2025火山引擎原动力大会的一些记录</span><span class="excerpt">字节在多方向发力。每一个形态它都在产品层面做到很极致。不仅在多模态对话助手（to C端） 、云原生、faas等领域，而更在入口端、生态端已经飞驰在高速公路上。最触动我的是Trae Solo。虽然说是个期货，暂时先不关注了，但为什么Tr...</span></a><a class="item" href="&#x2F;llm-context-window-2025-summary.html" title="2025年11月AI大模型上下文窗口信息汇总"><span class="title">2025年11月AI大模型上下文窗口信息汇总</span><span class="excerpt">下午我看MCP相关文档时，发现Claude官方文档建议将超过5万字的文档全文复制到对话中开发，我觉得这不合理（超长输入token）。好奇现在的大模型是否真能处理，便用豆包试，结果上下文超出；Trae的Builder也提示仅支持6000...</span></a><a class="item" href="&#x2F;Playwright-vs-CDP.html" title="Playwright vs CDP 浏览器控制方式对比"><span class="title">Playwright vs CDP 浏览器控制方式对比</span><span class="excerpt">Playwright 是封装好的高级工具，CDP 是浏览器底层的&quot;机器语言&quot;。对于 OpenClaw 直接操作宿主机浏览器主 Profile 的场景，CDP (DevTools MCP) 协议连接 9222 端口是最优选择</span></a></div></section></div>
+    <div class="related-posts"><a class="item" href="&#x2F;AI-zhong-yi-mai-xiang.html" title="AI中医脉象测试"><span class="title">AI中医脉象测试</span></a><a class="item" href="&#x2F;ai-tcm-pulse-atlas.html" title="用AI把27种脉象画成波形图"><span class="title">用AI把27种脉象画成波形图</span><span class="excerpt">延续前年在学习养生知识时想起一个有趣的问题，“把脉”这个学中医专业的朋友也是说要经历过很多年很多的病人才能有体会有经验，所以我就在想，一个现代跨界学习中医的人，利用互联网和AI可以如何快速从理性角度建模呢？用 AI 把《脉经》《濒湖脉...</span></a><a class="item" href="&#x2F;fellou.html" title="Fellou浏览器"><span class="title">Fellou浏览器</span><span class="excerpt">最近，更新的Trae支持了MCP，开拓了全新的用法，对程序员来说这就是Manus的另一种形态了。紧接着，又收获了新玩意儿，让数字生活变得更美好，一个**Fellou**让浏览器为我打工，自动做深度检索、提高效率。都是国产之光。</span></a><a class="item" href="&#x2F;force-2025-notes.html" title="2025火山引擎原动力大会的一些记录"><span class="title">2025火山引擎原动力大会的一些记录</span><span class="excerpt">字节在多方向发力。每一个形态它都在产品层面做到很极致。不仅在多模态对话助手（to C端） 、云原生、faas等领域，而更在入口端、生态端已经飞驰在高速公路上。最触动我的是Trae Solo。虽然说是个期货，暂时先不关注了，但为什么Tr...</span></a><a class="item" href="&#x2F;MSA-MemorySparseAttention.html" title="MSA（Memory Sparse Attention）— 突破 AI 记忆瓶颈的开源方案"><span class="title">MSA（Memory Sparse Attention）— 突破 AI 记忆瓶颈的开源方案</span><span class="excerpt">MSA 把记忆直接嵌入注意力机制本身，而非外挂检索，实现了端到端的长期记忆能力，突破了传统 RAG 的精度上限和 context window 的计算成本瓶颈</span></a></div></section></div>
 
 
   <div class="related-wrap md-text slide-up" id="comments">

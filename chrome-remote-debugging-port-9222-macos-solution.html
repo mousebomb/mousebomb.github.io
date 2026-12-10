@@ -32,8 +32,8 @@
 <meta property="article:author" content="Mousebomb">
 <meta property="article:tag" content="OpenClaw">
 <meta property="article:tag" content="CDP">
-<meta property="article:tag" content="Chrome">
 <meta property="article:tag" content="macOS">
+<meta property="article:tag" content="Chrome">
 <meta property="article:tag" content="远程调试">
 <meta property="article:tag" content="错误备忘">
 <meta name="twitter:card" content="summary_large_image">
@@ -41,7 +41,7 @@
 <meta name="twitter:creator" content="@mousebomb"><meta name="twitter:title" content="macOS Chrome 远程调试端口 9222 启动问题与最终解决方案">
   
   
-  <meta name="keywords" content="OpenClaw,CDP,Chrome,macOS,远程调试,错误备忘">
+  <meta name="keywords" content="OpenClaw,CDP,macOS,Chrome,远程调试,错误备忘">
 
   <!-- feed -->
   
@@ -64,7 +64,7 @@
 
   
 
-  <script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","author":{"@type":"Person","name":"Mousebomb","sameAs":[],"image":"https://cdn.mousebomb.org/blog/avatar.png"},"dateCreated":"2026-04-07T21:17:00+08:00","dateModified":"2026-04-07T21:17:00+08:00","datePublished":"2026-04-07T21:17:00+08:00","description":"解决 macOS Chrome 远程调试端口 9222 问题：SingletonLock 死锁、Chrome 安全限制、rsync 同步 + Automator 一键启动方案","headline":"macOS Chrome 远程调试端口 9222 启动问题与最终解决方案","mainEntityOfPage":{"@type":"WebPage","@id":"https://flashj.cn/chrome-remote-debugging-port-9222-macos-solution.html"},"publisher":{"@type":"Organization","name":"Mousebomb","sameAs":[],"image":"https://cdn.mousebomb.org/blog/avatar.png","logo":{"@type":"ImageObject","url":"https://cdn.mousebomb.org/blog/avatar.png"}},"url":"https://flashj.cn/chrome-remote-debugging-port-9222-macos-solution.html","keywords":"OpenClaw, CDP, Chrome, macOS, 远程调试, 错误备忘","thumbnailUrl":"https://cdn.mousebomb.org/blog/auto/cover-B-deep-ink.webp","image":["https://cdn.mousebomb.org/blog/auto/cover-B-deep-ink.webp"]}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","author":{"@type":"Person","name":"Mousebomb","sameAs":[],"image":"https://cdn.mousebomb.org/blog/avatar.png"},"dateCreated":"2026-04-07T21:17:00+08:00","dateModified":"2026-04-07T21:17:00+08:00","datePublished":"2026-04-07T21:17:00+08:00","description":"解决 macOS Chrome 远程调试端口 9222 问题：SingletonLock 死锁、Chrome 安全限制、rsync 同步 + Automator 一键启动方案","headline":"macOS Chrome 远程调试端口 9222 启动问题与最终解决方案","mainEntityOfPage":{"@type":"WebPage","@id":"https://flashj.cn/chrome-remote-debugging-port-9222-macos-solution.html"},"publisher":{"@type":"Organization","name":"Mousebomb","sameAs":[],"image":"https://cdn.mousebomb.org/blog/avatar.png","logo":{"@type":"ImageObject","url":"https://cdn.mousebomb.org/blog/avatar.png"}},"url":"https://flashj.cn/chrome-remote-debugging-port-9222-macos-solution.html","keywords":"OpenClaw, CDP, macOS, Chrome, 远程调试, 错误备忘","thumbnailUrl":"https://cdn.mousebomb.org/blog/auto/cover-B-deep-ink.webp","image":["https://cdn.mousebomb.org/blog/auto/cover-B-deep-ink.webp"]}</script>
   <script>
 (function () {
   try {
@@ -345,6 +345,24 @@ background:var(--block);color:var(--text-p1)}
     </div>
   
   <div class="widget-body"><div class="ui-collection" data-layout="list" data-variant="nav" data-density="compact">
+  
+    
+<a class="ui-collection__item card-hover card-hover--spotlight" href="/ai-tcm-pulse-atlas.html" title="用AI把27种脉象画成波形图">
+  
+  
+  
+    <span class="ui-collection__content">
+      
+      <span class="ui-collection__title">用AI把27种脉象画成波形图</span>
+      
+      
+    </span>
+  
+  
+  
+  
+</a>
+
   
     
 <a class="ui-collection__item card-hover card-hover--spotlight" href="/mbai-platform.html" title="MBAI：生图、视频、语音本地部署一站式平台">
@@ -652,24 +670,6 @@ background:var(--block);color:var(--text-p1)}
 </a>
 
   
-    
-<a class="ui-collection__item card-hover card-hover--spotlight" href="/paseo-solarized-light.html" title="Paseo Solarized Light 主题插件：低对比度护眼，GitHub 一行命令安装">
-  
-  
-  
-    <span class="ui-collection__content">
-      
-      <span class="ui-collection__title">Paseo Solarized Light 主题插件：低对比度护眼，GitHub 一行命令安装</span>
-      
-      
-    </span>
-  
-  
-  
-  
-</a>
-
-  
 </div></div>
   
 </widget>
@@ -836,7 +836,7 @@ rm -f ~/Library/Application\ Support/Google/Chrome/SingletonCookie
 </blockquote>
 </article>
 
-<div class="article-tags slide-up"><a class="tag" href="/tags/OpenClaw/"><svg class="icon" data-icon="default:hashtag" aria-hidden="true"></svg>OpenClaw</a><a class="tag" href="/tags/CDP/"><svg class="icon" data-icon="default:hashtag" aria-hidden="true"></svg>CDP</a><a class="tag" href="/tags/Chrome/"><svg class="icon" data-icon="default:hashtag" aria-hidden="true"></svg>Chrome</a><a class="tag" href="/tags/macOS/"><svg class="icon" data-icon="default:hashtag" aria-hidden="true"></svg>macOS</a><a class="tag" href="/tags/%E8%BF%9C%E7%A8%8B%E8%B0%83%E8%AF%95/"><svg class="icon" data-icon="default:hashtag" aria-hidden="true"></svg>远程调试</a><a class="tag" href="/tags/%E9%94%99%E8%AF%AF%E5%A4%87%E5%BF%98/"><svg class="icon" data-icon="default:hashtag" aria-hidden="true"></svg>错误备忘</a></div>
+<div class="article-tags slide-up"><a class="tag" href="/tags/OpenClaw/"><svg class="icon" data-icon="default:hashtag" aria-hidden="true"></svg>OpenClaw</a><a class="tag" href="/tags/CDP/"><svg class="icon" data-icon="default:hashtag" aria-hidden="true"></svg>CDP</a><a class="tag" href="/tags/macOS/"><svg class="icon" data-icon="default:hashtag" aria-hidden="true"></svg>macOS</a><a class="tag" href="/tags/Chrome/"><svg class="icon" data-icon="default:hashtag" aria-hidden="true"></svg>Chrome</a><a class="tag" href="/tags/%E8%BF%9C%E7%A8%8B%E8%B0%83%E8%AF%95/"><svg class="icon" data-icon="default:hashtag" aria-hidden="true"></svg>远程调试</a><a class="tag" href="/tags/%E9%94%99%E8%AF%AF%E5%A4%87%E5%BF%98/"><svg class="icon" data-icon="default:hashtag" aria-hidden="true"></svg>错误备忘</a></div>
 
 <div class="article-footer slide-up">
     <section id="license">
@@ -848,7 +848,7 @@ rm -f ~/Library/Application\ Support/Google/Chrome/SingletonCookie
 
 </div>
 
-<div class="related-wrap slide-up" id="read-next"><section class="body"><div class="item" id="prev"><div class="note">较新文章</div><a href="/chrome-devtools-mcp-remote-debugging.html">macOS Chrome Remote Debugging 配置</a></div><div class="item" id="next"><div class="note">较早文章</div><a href="/harness-engineering.html">Harness Engineering 读后感：AI工程的第三次范式转移</a></div></section></div>
+<div class="related-wrap slide-up" id="read-next"><section class="body"><div class="item" id="prev"><div class="note">较新文章</div><a href="/Playwright-vs-CDP.html">Playwright vs CDP 浏览器控制方式对比</a></div><div class="item" id="next"><div class="note">较早文章</div><a href="/chrome-devtools-mcp-remote-debugging.html">macOS Chrome Remote Debugging 配置</a></div></section></div>
 
 <div class="related-wrap slide-up" id="related-posts">
     <section class='header'>

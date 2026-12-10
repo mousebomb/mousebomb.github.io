@@ -31,16 +31,16 @@
 <meta property="article:modified_time" content="2026-04-07T13:17:00.000Z">
 <meta property="article:author" content="Mousebomb">
 <meta property="article:tag" content="DevTools">
+<meta property="article:tag" content="macOS">
 <meta property="article:tag" content="Chrome">
 <meta property="article:tag" content="MCP">
-<meta property="article:tag" content="macOS">
 <meta property="article:tag" content="调试">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="https://cdn.mousebomb.org/blog/auto/cover-B-deep-ink.webp">
 <meta name="twitter:creator" content="@mousebomb"><meta name="twitter:title" content="macOS Chrome Remote Debugging 配置">
   
   
-  <meta name="keywords" content="DevTools,Chrome,MCP,macOS,调试">
+  <meta name="keywords" content="DevTools,macOS,Chrome,MCP,调试">
 
   <!-- feed -->
   
@@ -63,7 +63,7 @@
 
   
 
-  <script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","author":{"@type":"Person","name":"Mousebomb","sameAs":[],"image":"https://cdn.mousebomb.org/blog/avatar.png"},"dateCreated":"2026-04-07T21:17:00+08:00","dateModified":"2026-04-07T21:17:00+08:00","datePublished":"2026-04-07T21:17:00+08:00","description":"macOS 上 Chrome remote debugging 需在 chrome://inspect/#remote-debugging 手动勾选开启，而非依赖命令行参数","headline":"macOS Chrome Remote Debugging 配置","mainEntityOfPage":{"@type":"WebPage","@id":"https://flashj.cn/chrome-devtools-mcp-remote-debugging.html"},"publisher":{"@type":"Organization","name":"Mousebomb","sameAs":[],"image":"https://cdn.mousebomb.org/blog/avatar.png","logo":{"@type":"ImageObject","url":"https://cdn.mousebomb.org/blog/avatar.png"}},"url":"https://flashj.cn/chrome-devtools-mcp-remote-debugging.html","keywords":"DevTools, Chrome, MCP, macOS, 调试","thumbnailUrl":"https://cdn.mousebomb.org/blog/auto/cover-B-deep-ink.webp","image":["https://cdn.mousebomb.org/blog/auto/cover-B-deep-ink.webp"]}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","author":{"@type":"Person","name":"Mousebomb","sameAs":[],"image":"https://cdn.mousebomb.org/blog/avatar.png"},"dateCreated":"2026-04-07T21:17:00+08:00","dateModified":"2026-04-07T21:17:00+08:00","datePublished":"2026-04-07T21:17:00+08:00","description":"macOS 上 Chrome remote debugging 需在 chrome://inspect/#remote-debugging 手动勾选开启，而非依赖命令行参数","headline":"macOS Chrome Remote Debugging 配置","mainEntityOfPage":{"@type":"WebPage","@id":"https://flashj.cn/chrome-devtools-mcp-remote-debugging.html"},"publisher":{"@type":"Organization","name":"Mousebomb","sameAs":[],"image":"https://cdn.mousebomb.org/blog/avatar.png","logo":{"@type":"ImageObject","url":"https://cdn.mousebomb.org/blog/avatar.png"}},"url":"https://flashj.cn/chrome-devtools-mcp-remote-debugging.html","keywords":"DevTools, macOS, Chrome, MCP, 调试","thumbnailUrl":"https://cdn.mousebomb.org/blog/auto/cover-B-deep-ink.webp","image":["https://cdn.mousebomb.org/blog/auto/cover-B-deep-ink.webp"]}</script>
   <script>
 (function () {
   try {
@@ -344,6 +344,24 @@ background:var(--block);color:var(--text-p1)}
     </div>
   
   <div class="widget-body"><div class="ui-collection" data-layout="list" data-variant="nav" data-density="compact">
+  
+    
+<a class="ui-collection__item card-hover card-hover--spotlight" href="/ai-tcm-pulse-atlas.html" title="用AI把27种脉象画成波形图">
+  
+  
+  
+    <span class="ui-collection__content">
+      
+      <span class="ui-collection__title">用AI把27种脉象画成波形图</span>
+      
+      
+    </span>
+  
+  
+  
+  
+</a>
+
   
     
 <a class="ui-collection__item card-hover card-hover--spotlight" href="/mbai-platform.html" title="MBAI：生图、视频、语音本地部署一站式平台">
@@ -651,24 +669,6 @@ background:var(--block);color:var(--text-p1)}
 </a>
 
   
-    
-<a class="ui-collection__item card-hover card-hover--spotlight" href="/paseo-solarized-light.html" title="Paseo Solarized Light 主题插件：低对比度护眼，GitHub 一行命令安装">
-  
-  
-  
-    <span class="ui-collection__content">
-      
-      <span class="ui-collection__title">Paseo Solarized Light 主题插件：低对比度护眼，GitHub 一行命令安装</span>
-      
-      
-    </span>
-  
-  
-  
-  
-</a>
-
-  
 </div></div>
   
 </widget>
@@ -714,7 +714,7 @@ background:var(--block);color:var(--text-p1)}
 <h2 id="关键点"><a href="#关键点" class="headerlink" title="关键点"></a>关键点</h2><p>macOS 的 Chrome 安全机制决定了 remote debugging 必须在应用内部由用户主动授权，命令行参数无法绕过这个限制。</p>
 </article>
 
-<div class="article-tags slide-up"><a class="tag" href="/tags/DevTools/"><svg class="icon" data-icon="default:hashtag" aria-hidden="true"></svg>DevTools</a><a class="tag" href="/tags/Chrome/"><svg class="icon" data-icon="default:hashtag" aria-hidden="true"></svg>Chrome</a><a class="tag" href="/tags/MCP/"><svg class="icon" data-icon="default:hashtag" aria-hidden="true"></svg>MCP</a><a class="tag" href="/tags/macOS/"><svg class="icon" data-icon="default:hashtag" aria-hidden="true"></svg>macOS</a><a class="tag" href="/tags/%E8%B0%83%E8%AF%95/"><svg class="icon" data-icon="default:hashtag" aria-hidden="true"></svg>调试</a></div>
+<div class="article-tags slide-up"><a class="tag" href="/tags/DevTools/"><svg class="icon" data-icon="default:hashtag" aria-hidden="true"></svg>DevTools</a><a class="tag" href="/tags/macOS/"><svg class="icon" data-icon="default:hashtag" aria-hidden="true"></svg>macOS</a><a class="tag" href="/tags/Chrome/"><svg class="icon" data-icon="default:hashtag" aria-hidden="true"></svg>Chrome</a><a class="tag" href="/tags/MCP/"><svg class="icon" data-icon="default:hashtag" aria-hidden="true"></svg>MCP</a><a class="tag" href="/tags/%E8%B0%83%E8%AF%95/"><svg class="icon" data-icon="default:hashtag" aria-hidden="true"></svg>调试</a></div>
 
 <div class="article-footer slide-up">
     <section id="license">
@@ -726,15 +726,14 @@ background:var(--block);color:var(--text-p1)}
 
 </div>
 
-<div class="related-wrap slide-up" id="read-next"><section class="body"><div class="item" id="prev"><div class="note">较新文章</div><a href="/MSA-MemorySparseAttention.html">MSA（Memory Sparse Attention）— 突破 AI 记忆瓶颈的开源方案</a></div><div class="item" id="next"><div class="note">较早文章</div><a href="/chrome-remote-debugging-port-9222-macos-solution.html">macOS Chrome 远程调试端口 9222 启动问题与最终解决方案</a></div></section></div>
+<div class="related-wrap slide-up" id="read-next"><section class="body"><div class="item" id="prev"><div class="note">较新文章</div><a href="/chrome-remote-debugging-port-9222-macos-solution.html">macOS Chrome 远程调试端口 9222 启动问题与最终解决方案</a></div><div class="item" id="next"><div class="note">较早文章</div><a href="/harness-engineering.html">Harness Engineering 读后感：AI工程的第三次范式转移</a></div></section></div>
 
 <div class="related-wrap slide-up" id="related-posts">
     <section class='header'>
       <div class='title cap theme'>您可能感兴趣的文章</div>
     </section>
     <section class='body'>
-    <div class="related-posts"><a class="item" href="&#x2F;chrome-remote-debugging-port-9222-macos-solution.html" title="macOS Chrome 远程调试端口 9222 启动问题与最终解决方案"><span class="title">macOS Chrome 远程调试端口 9222 启动问题与最终解决方案</span><span class="excerpt">解决 macOS Chrome 远程调试端口 9222 问题：SingletonLock 死锁、Chrome 安全限制、rsync 同步 + Automator 一键启动方案</span></a><a class="item" href="&#x2F;Playwright-vs-CDP.html" title="Playwright vs CDP 浏览器控制方式对比"><span class="title">Playwright vs CDP 浏览器控制方式对比</span><span class="excerpt">Playwright 是封装好的高级工具，CDP 是浏览器底层的&quot;机器语言&quot;。对于 OpenClaw 直接操作宿主机浏览器主 Profile 的场景，CDP (DevTools MCP) 协议连接 9222 端口是最优选择</span></a><a class="item" href="&#x2F;chrome6-fp-debug-plugin-install.html" title="新版Chrome手动安装flashplayer plugin无效的问题"><span class="title">新版Chrome手动安装flashplayer plugin无效的问题</span><span class="excerpt">问题描述：
-换系统之后发现，换了新版的Chrome6。我想用debug版的flashplayer插件，于是照常规安装了“flashplayer 10.1 plugin debug”版。装好之后重启Chrome打开http:&#x2F;&#x2F;www....</span></a><a class="item" href="&#x2F;hermes-agent-vs-openclaw.html" title="Hermes Agent 官方文档解读 vs OpenClaw"><span class="title">Hermes Agent 官方文档解读 vs OpenClaw</span><span class="excerpt">Hermes Agent 是 Nous Research 开发的白学元 AI Agent，MIT 协议。核心定位差异：OpenClaw &#x3D; 本地优先的 Agent 编排框架，Hermes &#x3D; 自进化个人操作者</span></a><a class="item" href="&#x2F;Qbserve.html" title="Qbserve-RescueTime替代方案"><span class="title">Qbserve-RescueTime替代方案</span><span class="excerpt">RescueTime 逐渐不适应需求，UI混乱、数据延迟、误报频繁。试用 Qbserve 后满意其单机、直观界面，决定购买替代。</span></a></div></section></div>
+    <div class="related-posts"><a class="item" href="&#x2F;chrome-remote-debugging-port-9222-macos-solution.html" title="macOS Chrome 远程调试端口 9222 启动问题与最终解决方案"><span class="title">macOS Chrome 远程调试端口 9222 启动问题与最终解决方案</span><span class="excerpt">解决 macOS Chrome 远程调试端口 9222 问题：SingletonLock 死锁、Chrome 安全限制、rsync 同步 + Automator 一键启动方案</span></a><a class="item" href="&#x2F;Playwright-vs-CDP.html" title="Playwright vs CDP 浏览器控制方式对比"><span class="title">Playwright vs CDP 浏览器控制方式对比</span><span class="excerpt">Playwright 是封装好的高级工具，CDP 是浏览器底层的&quot;机器语言&quot;。对于 OpenClaw 直接操作宿主机浏览器主 Profile 的场景，CDP (DevTools MCP) 协议连接 9222 端口是最优选择</span></a><a class="item" href="&#x2F;coreaudiod-memory-leak-from-claude-code-hook.html" title="解决 coreaudiod 内存占用高达 45G 的问题"><span class="title">解决 coreaudiod 内存占用高达 45G 的问题</span><span class="excerpt">coreaudiod 进程占用45G内存，排查发现是 Claude Code 的 hook 播放音效导致的内存泄露，通过卸载 PeonPing 并改用 Ghostty 终端原生音效解决。</span></a><a class="item" href="&#x2F;macos-trash-instead-of-rm.html" title="该让 AI 删文件前先进废纸篓了"><span class="title">该让 AI 删文件前先进废纸篓了</span><span class="excerpt">用 WorkBuddy 干活时发现它删临时文件会进废纸篓，而我的 opencode 动不动就是 rm。顺着这个细节查下去，发现 macOS 15 已经内置了 trash 命令，可以替代 rm。</span></a><a class="item" href="&#x2F;Qbserve.html" title="Qbserve-RescueTime替代方案"><span class="title">Qbserve-RescueTime替代方案</span><span class="excerpt">RescueTime 逐渐不适应需求，UI混乱、数据延迟、误报频繁。试用 Qbserve 后满意其单机、直观界面，决定购买替代。</span></a></div></section></div>
 
 
   <div class="related-wrap md-text slide-up" id="comments">

@@ -33,10 +33,10 @@
 <meta property="article:tag" content="AI">
 <meta property="article:tag" content="LLM">
 <meta property="article:tag" content="agent">
+<meta property="article:tag" content="Paseo">
 <meta property="article:tag" content="OpenCode">
 <meta property="article:tag" content="配置">
 <meta property="article:tag" content="token">
-<meta property="article:tag" content="Paseo">
 <meta property="article:tag" content="CommandCode">
 <meta property="article:tag" content="goat">
 <meta name="twitter:card" content="summary_large_image">
@@ -44,7 +44,7 @@
 <meta name="twitter:creator" content="@mousebomb"><meta name="twitter:title" content="把 CommandCode goat 套餐接进 opencode：两步配置 + zdr 自定义请求头">
   
   
-  <meta name="keywords" content="AI,LLM,agent,OpenCode,配置,token,Paseo,CommandCode,goat">
+  <meta name="keywords" content="AI,LLM,agent,Paseo,OpenCode,配置,token,CommandCode,goat">
 
   <!-- feed -->
   
@@ -67,7 +67,7 @@
 
   
 
-  <script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","author":{"@type":"Person","name":"Mousebomb","sameAs":[],"image":"https://cdn.mousebomb.org/blog/avatar.png"},"dateCreated":"2026-08-31T22:13:00+08:00","dateModified":"2026-08-31T22:13:00+08:00","datePublished":"2026-08-31T22:13:00+08:00","description":"买了 CommandCode 的 goat 套餐，想把它当 opencode 的主套餐用。整个接入就两步：先 /connect 存 API Key，再在 opencode.json 里声明 provider。其中 goat 套餐要求每个请求带 x-cmd-zdr: 1 请求头，实测也能在配置里加。","headline":"把 CommandCode goat 套餐接进 opencode：两步配置 + zdr 自定义请求头","mainEntityOfPage":{"@type":"WebPage","@id":"https://flashj.cn/opencode-goat-commandcode-config.html"},"publisher":{"@type":"Organization","name":"Mousebomb","sameAs":[],"image":"https://cdn.mousebomb.org/blog/avatar.png","logo":{"@type":"ImageObject","url":"https://cdn.mousebomb.org/blog/avatar.png"}},"url":"https://flashj.cn/opencode-goat-commandcode-config.html","keywords":"AI, LLM, agent, OpenCode, 配置, token, Paseo, CommandCode, goat","thumbnailUrl":"https://cdn.mousebomb.org/blog/auto/CommandCodeGOAT.webp","image":["https://cdn.mousebomb.org/blog/auto/CommandCodeGOAT.webp"]}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","author":{"@type":"Person","name":"Mousebomb","sameAs":[],"image":"https://cdn.mousebomb.org/blog/avatar.png"},"dateCreated":"2026-08-31T22:13:00+08:00","dateModified":"2026-08-31T22:13:00+08:00","datePublished":"2026-08-31T22:13:00+08:00","description":"买了 CommandCode 的 goat 套餐，想把它当 opencode 的主套餐用。整个接入就两步：先 /connect 存 API Key，再在 opencode.json 里声明 provider。其中 goat 套餐要求每个请求带 x-cmd-zdr: 1 请求头，实测也能在配置里加。","headline":"把 CommandCode goat 套餐接进 opencode：两步配置 + zdr 自定义请求头","mainEntityOfPage":{"@type":"WebPage","@id":"https://flashj.cn/opencode-goat-commandcode-config.html"},"publisher":{"@type":"Organization","name":"Mousebomb","sameAs":[],"image":"https://cdn.mousebomb.org/blog/avatar.png","logo":{"@type":"ImageObject","url":"https://cdn.mousebomb.org/blog/avatar.png"}},"url":"https://flashj.cn/opencode-goat-commandcode-config.html","keywords":"AI, LLM, agent, Paseo, OpenCode, 配置, token, CommandCode, goat","thumbnailUrl":"https://cdn.mousebomb.org/blog/auto/CommandCodeGOAT.webp","image":["https://cdn.mousebomb.org/blog/auto/CommandCodeGOAT.webp"]}</script>
   <script>
 (function () {
   try {
@@ -348,6 +348,24 @@ background:var(--block);color:var(--text-p1)}
     </div>
   
   <div class="widget-body"><div class="ui-collection" data-layout="list" data-variant="nav" data-density="compact">
+  
+    
+<a class="ui-collection__item card-hover card-hover--spotlight" href="/ai-tcm-pulse-atlas.html" title="用AI把27种脉象画成波形图">
+  
+  
+  
+    <span class="ui-collection__content">
+      
+      <span class="ui-collection__title">用AI把27种脉象画成波形图</span>
+      
+      
+    </span>
+  
+  
+  
+  
+</a>
+
   
     
 <a class="ui-collection__item card-hover card-hover--spotlight" href="/mbai-platform.html" title="MBAI：生图、视频、语音本地部署一站式平台">
@@ -645,24 +663,6 @@ background:var(--block);color:var(--text-p1)}
     <span class="ui-collection__content">
       
       <span class="ui-collection__title">GOAT套餐接opencode后切换思考强度的配置</span>
-      
-      
-    </span>
-  
-  
-  
-  
-</a>
-
-  
-    
-<a class="ui-collection__item card-hover card-hover--spotlight" href="/paseo-solarized-light.html" title="Paseo Solarized Light 主题插件：低对比度护眼，GitHub 一行命令安装">
-  
-  
-  
-    <span class="ui-collection__content">
-      
-      <span class="ui-collection__title">Paseo Solarized Light 主题插件：低对比度护眼，GitHub 一行命令安装</span>
       
       
     </span>
@@ -1683,7 +1683,7 @@ ZDR ✗  xai/grok-4.6 (422)
 </ol>
 </article>
 
-<div class="article-tags slide-up"><a class="tag" href="/tags/AI/"><svg class="icon" data-icon="default:hashtag" aria-hidden="true"></svg>AI</a><a class="tag" href="/tags/LLM/"><svg class="icon" data-icon="default:hashtag" aria-hidden="true"></svg>LLM</a><a class="tag" href="/tags/agent/"><svg class="icon" data-icon="default:hashtag" aria-hidden="true"></svg>agent</a><a class="tag" href="/tags/OpenCode/"><svg class="icon" data-icon="default:hashtag" aria-hidden="true"></svg>OpenCode</a><a class="tag" href="/tags/%E9%85%8D%E7%BD%AE/"><svg class="icon" data-icon="default:hashtag" aria-hidden="true"></svg>配置</a><a class="tag" href="/tags/token/"><svg class="icon" data-icon="default:hashtag" aria-hidden="true"></svg>token</a><a class="tag" href="/tags/Paseo/"><svg class="icon" data-icon="default:hashtag" aria-hidden="true"></svg>Paseo</a><a class="tag" href="/tags/CommandCode/"><svg class="icon" data-icon="default:hashtag" aria-hidden="true"></svg>CommandCode</a><a class="tag" href="/tags/goat/"><svg class="icon" data-icon="default:hashtag" aria-hidden="true"></svg>goat</a></div>
+<div class="article-tags slide-up"><a class="tag" href="/tags/AI/"><svg class="icon" data-icon="default:hashtag" aria-hidden="true"></svg>AI</a><a class="tag" href="/tags/LLM/"><svg class="icon" data-icon="default:hashtag" aria-hidden="true"></svg>LLM</a><a class="tag" href="/tags/agent/"><svg class="icon" data-icon="default:hashtag" aria-hidden="true"></svg>agent</a><a class="tag" href="/tags/Paseo/"><svg class="icon" data-icon="default:hashtag" aria-hidden="true"></svg>Paseo</a><a class="tag" href="/tags/OpenCode/"><svg class="icon" data-icon="default:hashtag" aria-hidden="true"></svg>OpenCode</a><a class="tag" href="/tags/%E9%85%8D%E7%BD%AE/"><svg class="icon" data-icon="default:hashtag" aria-hidden="true"></svg>配置</a><a class="tag" href="/tags/token/"><svg class="icon" data-icon="default:hashtag" aria-hidden="true"></svg>token</a><a class="tag" href="/tags/CommandCode/"><svg class="icon" data-icon="default:hashtag" aria-hidden="true"></svg>CommandCode</a><a class="tag" href="/tags/goat/"><svg class="icon" data-icon="default:hashtag" aria-hidden="true"></svg>goat</a></div>
 
 <div class="article-footer slide-up">
     <section id="license">
@@ -1702,7 +1702,7 @@ ZDR ✗  xai/grok-4.6 (422)
       <div class='title cap theme'>您可能感兴趣的文章</div>
     </section>
     <section class='body'>
-    <div class="related-posts"><a class="item" href="&#x2F;opencode-goat-reasoning-variants.html" title="GOAT套餐接opencode后切换思考强度的配置"><span class="title">GOAT套餐接opencode后切换思考强度的配置</span><span class="excerpt">前一篇 goat 接入配置漏了一环：deepseek-v4-flash 等模型在 &#x2F;models 里选不了思考深度。排查发现不是 GOAT 套餐不支持，而是自定义 provider 手写模型缺 reasoning 能力声明，被 ope...</span></a><a class="item" href="&#x2F;opencode-go-limits.html" title="OpenCode Go 套餐用量估算，一个页面看全所有模型"><span class="title">OpenCode Go 套餐用量估算，一个页面看全所有模型</span><span class="excerpt">OpenCode Go 的月额度分散在好几张表格里，官方给的&quot;5小时额度&quot;图表又没列出所有模型。于是做了个图表页面，自动抓官方价格表，按官方同样的口径把每个模型的每月可用请求数算出来画成图，悬停看明细。</span></a><a class="item" href="&#x2F;no-more-fomo-dsh-qwen38.html" title="DeepSeek Harness 和 Qwen3.8 都不是我的刚需"><span class="title">DeepSeek Harness 和 Qwen3.8 都不是我的刚需</span><span class="excerpt">DeepSeek Harness 让很多人沸腾了，我用了一次就没继续；Qwen3.8 27B 能力起飞了，我也没有本地部署。求新又求稳的取舍之下，OpenCode + Paseo + OpenViking 已经足够顺，一切没有实质、可...</span></a><a class="item" href="&#x2F;paseo.html" title="神器Paseo，打通多家编程智能体"><span class="title">神器Paseo，打通多家编程智能体</span><span class="excerpt">Paseo 真的很好用，我最近每天都在用他搭配OpenCode写代码和文章。</span></a><a class="item" href="&#x2F;Qbserve.html" title="Qbserve-RescueTime替代方案"><span class="title">Qbserve-RescueTime替代方案</span><span class="excerpt">RescueTime 逐渐不适应需求，UI混乱、数据延迟、误报频繁。试用 Qbserve 后满意其单机、直观界面，决定购买替代。</span></a></div></section></div>
+    <div class="related-posts"><a class="item" href="&#x2F;opencode-goat-reasoning-variants.html" title="GOAT套餐接opencode后切换思考强度的配置"><span class="title">GOAT套餐接opencode后切换思考强度的配置</span><span class="excerpt">前一篇 goat 接入配置漏了一环：deepseek-v4-flash 等模型在 &#x2F;models 里选不了思考深度。排查发现不是 GOAT 套餐不支持，而是自定义 provider 手写模型缺 reasoning 能力声明，被 ope...</span></a><a class="item" href="&#x2F;opencode-go-limits.html" title="OpenCode Go 套餐用量估算，一个页面看全所有模型"><span class="title">OpenCode Go 套餐用量估算，一个页面看全所有模型</span><span class="excerpt">OpenCode Go 的月额度分散在好几张表格里，官方给的&quot;5小时额度&quot;图表又没列出所有模型。于是做了个图表页面，自动抓官方价格表，按官方同样的口径把每个模型的每月可用请求数算出来画成图，悬停看明细。</span></a><a class="item" href="&#x2F;ai-tcm-pulse-atlas.html" title="用AI把27种脉象画成波形图"><span class="title">用AI把27种脉象画成波形图</span><span class="excerpt">延续前年在学习养生知识时想起一个有趣的问题，“把脉”这个学中医专业的朋友也是说要经历过很多年很多的病人才能有体会有经验，所以我就在想，一个现代跨界学习中医的人，利用互联网和AI可以如何快速从理性角度建模呢？用 AI 把《脉经》《濒湖脉...</span></a><a class="item" href="&#x2F;no-more-fomo-dsh-qwen38.html" title="DeepSeek Harness 和 Qwen3.8 都不是我的刚需"><span class="title">DeepSeek Harness 和 Qwen3.8 都不是我的刚需</span><span class="excerpt">DeepSeek Harness 让很多人沸腾了，我用了一次就没继续；Qwen3.8 27B 能力起飞了，我也没有本地部署。求新又求稳的取舍之下，OpenCode + Paseo + OpenViking 已经足够顺，一切没有实质、可...</span></a><a class="item" href="&#x2F;Qbserve.html" title="Qbserve-RescueTime替代方案"><span class="title">Qbserve-RescueTime替代方案</span><span class="excerpt">RescueTime 逐渐不适应需求，UI混乱、数据延迟、误报频繁。试用 Qbserve 后满意其单机、直观界面，决定购买替代。</span></a></div></section></div>
 
 
   <div class="ai-anno-post-group">

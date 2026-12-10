@@ -1,9 +1,34 @@
 {
-  "generated": "2026-12-08T13:44:56.154Z",
+  "generated": "2026-12-10T12:23:58.604Z",
   "lang": "zh-CN",
   "count": 20,
-  "total": 602,
+  "total": 603,
   "posts": [
+    {
+      "slug": "ai-tcm-pulse-atlas",
+      "title": "用AI把27种脉象画成波形图",
+      "url": "https://flashj.cn/ai-tcm-pulse-atlas.html",
+      "date": "2026-12-10T12:19:00.000Z",
+      "updated": "2026-12-10T12:21:31.096Z",
+      "cover": "https://cdn.mousebomb.org/blog/auto/pulse-atlas-cover-v2.webp",
+      "excerpt": "延续前年在学习养生知识时想起一个有趣的问题，“把脉”这个学中医专业的朋友也是说要经历过很多年很多的病人才能有体会有经验，所以我就在想，一个现代跨界学习中医的人，利用互联网和AI可以如何快速从理性角度建模呢？用 AI 把《脉经》《濒湖脉学》里…",
+      "tags": [
+        "AI",
+        "中医",
+        "LLM",
+        "脉象",
+        "开源",
+        "中医古籍",
+        "数据可视化",
+        "静态网站",
+        "智能体",
+        "Codex",
+        "Paseo"
+      ],
+      "categories": [
+        "AI"
+      ]
+    },
     {
       "slug": "mbai-platform",
       "title": "MBAI：生图、视频、语音本地部署一站式平台",
@@ -82,9 +107,9 @@
         "游戏",
         "AI",
         "vibecoding",
-        "DeepSeek",
         "教育",
         "字节跳动",
+        "DeepSeek",
         "生命感悟",
         "GTA",
         "育儿"
@@ -104,8 +129,8 @@
       "tags": [
         "游戏",
         "AI",
-        "DeepSeek",
         "教育",
+        "DeepSeek",
         "育儿"
       ],
       "categories": [
@@ -164,11 +189,11 @@
       "cover": "https://cdn.mousebomb.org/blog/auto/opencode.webp",
       "excerpt": "我的用法是 Paseo 当外壳、连本机的 opencode serve，不在终端里跑 TUI。10 月 1 号把 OpenCode 从 v1 迁到 v2 之后，opencode-notifier 就再也不响了：插件日志里加载成功，系统音量也…",
       "tags": [
+        "Paseo",
         "工具软件",
         "OpenCode",
         "插件",
-        "配置",
-        "Paseo"
+        "配置"
       ],
       "categories": [
         "工具软件"
@@ -184,10 +209,10 @@
       "excerpt": "我平时主力用 Paseo + OpenCode + OpenViking，最近 Paseo 官方也上了插件目录，现在既有社区的 paseo.cafe 又有了官方的 paseo.sh/plugins。我之前为了眼睛舒服，移植的solarize…",
       "tags": [
         "主题",
+        "Paseo",
         "工具软件",
         "OpenCode",
         "插件",
-        "Paseo",
         "OpenViking"
       ],
       "categories": [
@@ -371,8 +396,8 @@
       "excerpt": "给 Paseo 做了一个 Solarized Light 护眼主题插件，用官方 addTheme 插件接口实现，不用改任何 Paseo 文件、升级不丢失。Paseo 0.7.0 起支持直接从 GitHub 安装插件，一行命令搞定。",
       "tags": [
         "主题",
-        "工具软件",
         "Paseo",
+        "工具软件",
         "Solarized"
       ],
       "categories": [
@@ -391,32 +416,12 @@
         "AI",
         "LLM",
         "agent",
+        "Paseo",
         "OpenCode",
         "配置",
         "token",
-        "Paseo",
         "CommandCode",
         "goat"
-      ],
-      "categories": [
-        "工具软件"
-      ]
-    },
-    {
-      "slug": "opencode-go-limits",
-      "title": "OpenCode Go 套餐用量估算，一个页面看全所有模型",
-      "url": "https://flashj.cn/opencode-go-limits.html",
-      "date": "2026-08-29T14:10:00.000Z",
-      "updated": "2026-10-19T04:05:51.042Z",
-      "cover": "https://cdn.mousebomb.org/blog/auto/202609021732881.png",
-      "excerpt": "OpenCode Go 的月额度分散在好几张表格里，官方给的\"5小时额度\"图表又没列出所有模型。于是做了个图表页面，自动抓官方价格表，按官方同样的口径把每个模型的每月可用请求数算出来画成图，悬停看明细。",
-      "tags": [
-        "AI",
-        "LLM",
-        "agent",
-        "工具软件",
-        "OpenCode",
-        "token"
       ],
       "categories": [
         "工具软件"

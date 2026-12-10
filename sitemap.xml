@@ -502,6 +502,22 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://flashj.cn/ai-product-managers-handbook-reading.html"/>
   </url>
   <url>
+    <loc>https://flashj.cn/ai-tcm-pulse-atlas.html</loc>
+    <lastmod>2026-12-10</lastmod>
+    <priority>0.9</priority>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://flashj.cn/ai-tcm-pulse-atlas.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://flashj.cn/en/ai-tcm-pulse-atlas.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://flashj.cn/ai-tcm-pulse-atlas.html"/>
+  </url>
+  <url>
+    <loc>https://flashj.cn/en/ai-tcm-pulse-atlas.html</loc>
+    <lastmod>2026-12-10</lastmod>
+    <priority>0.9</priority>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://flashj.cn/ai-tcm-pulse-atlas.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://flashj.cn/en/ai-tcm-pulse-atlas.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://flashj.cn/ai-tcm-pulse-atlas.html"/>
+  </url>
+  <url>
     <loc>https://flashj.cn/aierwen-hualishu.html</loc>
     <lastmod>2008-07-16</lastmod>
     <priority>0.9</priority>
