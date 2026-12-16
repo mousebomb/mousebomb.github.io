@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-16T02:38:08.974Z",
+  "generated": "2026-12-16T06:57:43.165Z",
   "lang": "zh-CN",
   "count": 20,
   "total": 603,
@@ -34,7 +34,7 @@
       "title": "MBAI：生图、视频、语音本地部署一站式平台",
       "url": "https://flashj.cn/mbai-platform.html",
       "date": "2026-12-08T12:30:00.000Z",
-      "updated": "2026-12-16T02:07:53.664Z",
+      "updated": "2026-12-16T06:35:00.878Z",
       "cover": "https://cdn.mousebomb.org/blog/auto/20261208-mbai-cover.webp",
       "excerpt": "硬盘被十几年攒下的工具链吃空了——三个版本的 StableDiffusion、Flux_Forge、cosyvoice、mockingbird、framepack、comfyui……为了玩《影之刃零》腾空间，我把它们收进同一个本地平台：一个…",
       "tags": [

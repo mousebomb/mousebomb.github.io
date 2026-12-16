@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-16T02:38:42.987Z",
+  "generated": "2026-12-16T06:58:21.261Z",
   "lang": "en",
   "count": 20,
   "total": 414,
@@ -34,7 +34,7 @@
       "title": "MBAI: a one-stop platform for local deployment of image generation, video, and voice",
       "url": "https://flashj.cn/en/mbai-platform.html",
       "date": "2026-12-08T12:30:00.000Z",
-      "updated": "2026-12-16T02:07:53.664Z",
+      "updated": "2026-12-16T06:52:04.447Z",
       "cover": "https://cdn.mousebomb.org/blog/auto/20261208-mbai-cover.webp",
       "excerpt": "My hard drive had been eaten hollow by a toolchain I'd piled up over more than a decade — three versions of StableDiffusion, Flux_Forge, cosyvoice, mockingbird, framepack, comfyui... To free up space for Phantom Blade Zero, I pulled them al…",
       "tags": [
