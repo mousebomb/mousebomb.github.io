@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-10T12:24:32.063Z",
+  "generated": "2026-12-16T02:34:14.014Z",
   "lang": "en",
   "count": 20,
   "total": 414,
@@ -9,12 +9,12 @@
       "title": "Using AI to Turn the 27 Pulse Types into Waveform Charts",
       "url": "https://flashj.cn/en/ai-tcm-pulse-atlas.html",
       "date": "2026-12-10T12:19:00.000Z",
-      "updated": "2026-12-10T12:22:56.065Z",
+      "updated": "2026-12-16T02:07:53.656Z",
       "cover": "https://cdn.mousebomb.org/blog/auto/pulse-atlas-cover-v2.webp",
       "excerpt": "Continuing from the year before last, while learning about health and wellness, I thought of an interesting question. A friend who studied traditional Chinese medicine said that \"pulse reading\" requires years of experience and many patients…",
       "tags": [
-        "TCM",
         "AI",
+        "TCM",
         "LLM",
         "Pulse Diagnosis",
         "Open Source",
@@ -34,7 +34,7 @@
       "title": "MBAI: a one-stop platform for local deployment of image generation, video, and voice",
       "url": "https://flashj.cn/en/mbai-platform.html",
       "date": "2026-12-08T12:30:00.000Z",
-      "updated": "2026-12-08T13:42:04.940Z",
+      "updated": "2026-12-16T02:07:53.664Z",
       "cover": "https://cdn.mousebomb.org/blog/auto/20261208-mbai-cover.webp",
       "excerpt": "My hard drive had been eaten hollow by a toolchain I'd piled up over more than a decade — three versions of StableDiffusion, Flux_Forge, cosyvoice, mockingbird, framepack, comfyui... To free up space for Phantom Blade Zero, I pulled them al…",
       "tags": [
@@ -123,7 +123,7 @@
       "title": "Study Town: A Math Monopoly I Made for My Daughter",
       "url": "https://flashj.cn/en/studytown.html",
       "date": "2026-11-06T02:20:00.000Z",
-      "updated": "2026-11-15T03:43:12.969Z",
+      "updated": "2026-12-16T02:07:53.668Z",
       "cover": "https://cdn.mousebomb.org/blog/auto/20261106-studytown-cover-v2.webp",
       "excerpt": "On the morning of the 4th, she wanted a little town map where she could roll dice. By the afternoon, the first version was already live: a 20-tile board, math problems generated on the fly, thirty outfits, a cat, and a room. The code was wr…",
       "tags": [
@@ -204,7 +204,7 @@
       "title": "Paseo's plugin directory",
       "url": "https://flashj.cn/en/paseo-plugins.html",
       "date": "2026-10-19T05:50:00.000Z",
-      "updated": "2026-11-22T04:20:11.485Z",
+      "updated": "2026-12-16T02:07:53.666Z",
       "cover": "https://cdn.mousebomb.org/blog/auto/paseo-blueprint.webp",
       "excerpt": "My daily driver stack is Paseo + OpenCode + OpenViking. Paseo recently shipped an official plugin directory too, so now there's both the community one at paseo.cafe and the official one at paseo.sh/plugins. I'd ported the solarized theme ea…",
       "tags": [
@@ -224,7 +224,7 @@
       "title": "TRAE committed code for me — why is it signed as Claude?",
       "url": "https://flashj.cn/en/trae-signed-commit-as-claude.html",
       "date": "2026-10-16T03:11:00.000Z",
-      "updated": "2026-10-16T03:51:39.063Z",
+      "updated": "2026-12-16T02:07:53.669Z",
       "cover": "https://cdn.mousebomb.org/blog/auto/trae-sign-as-claude-cover.webp",
       "excerpt": "After I fixed a small bug, TRAE went ahead and added Co-Authored-By: Claude Sonnet 4.6 to the commit message on its own. That's ridiculous as hell — even when I commit with Claude Code, it doesn't add a Claude signature. Add the credit syst…",
       "tags": [
@@ -308,7 +308,7 @@
       "title": "Feishu's official MCP causes a memory leak: tracking down orphan processes from lark-mcp",
       "url": "https://flashj.cn/en/lark-mcp-memory-leak-from-orphan-processes.html",
       "date": "2026-09-20T01:53:00.000Z",
-      "updated": "2026-10-18T11:00:54.146Z",
+      "updated": "2026-12-16T02:07:53.663Z",
       "cover": "https://cdn.mousebomb.org/blog/auto/feishu-hightech.webp",
       "excerpt": "Mac memory mysteriously eaten up, and it turns out dozens of orphan node processes were left behind by Feishu's official lark-mcp. The root cause is that its stdio lifecycle only handles data inflow, not pipe closure, so the process doesn't…",
       "tags": [
@@ -369,7 +369,7 @@
       "title": "Configuring thinking-effort switching after hooking the GOAT plan up to opencode",
       "url": "https://flashj.cn/en/opencode-goat-reasoning-variants.html",
       "date": "2026-09-02T09:19:00.000Z",
-      "updated": "2026-10-18T11:00:54.457Z",
+      "updated": "2026-12-16T02:07:53.666Z",
       "cover": "https://cdn.mousebomb.org/blog/auto/CommandCodeGOAT.webp",
       "excerpt": "The previous post on the goat setup missed one piece: models like deepseek-v4-flash couldn't pick a thinking depth in /models. Digging in, it turned out the GOAT plan does support it — the problem was that the hand-written models in the cus…",
       "tags": [
@@ -391,7 +391,7 @@
       "title": "Paseo Solarized Light theme plugin: low contrast and easy on the eyes, install from GitHub with one command",
       "url": "https://flashj.cn/en/paseo-solarized-light.html",
       "date": "2026-09-01T16:00:00.000Z",
-      "updated": "2026-10-19T10:32:58.513Z",
+      "updated": "2026-12-16T02:07:53.667Z",
       "cover": "https://cdn.mousebomb.org/blog/auto/paseo-solarized.webp",
       "excerpt": "I built a Solarized Light eye-friendly theme plugin for Paseo using the official addTheme plugin API. No need to touch any Paseo files, and nothing is lost on upgrade. Since Paseo 0.7.0 you can install plugins straight from GitHub, one comm…",
       "tags": [

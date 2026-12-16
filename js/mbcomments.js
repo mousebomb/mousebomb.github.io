@@ -653,18 +653,102 @@
   form.addEventListener('submit', submit);
 
   // ---------- 懒加载 ----------
+  // 首次进入视口附近才请求评论。图多的页面里懒加载图片会把文档撑高，
+  // 平滑滚动到页脚时评论区可能被推离视口，单靠 IntersectionObserver 会漏触发；
+  // 这里补两个主动入口：「参与讨论」点击立即加载，以及滚动/锚点跳转时兜底检查。
+  let loadStarted = false;
+  let io = null;
+  function ensureLoaded() {
+    if (loadStarted) return;
+    loadStarted = true;
+    if (io) io.disconnect();
+    load(1);
+  }
+
+  // 评论区与视口相交（或相距 margin 内）就触发加载
+  function isNearViewport(margin) {
+    const rect = root.getBoundingClientRect();
+    return rect.top < window.innerHeight + margin && rect.bottom > -margin;
+  }
+
+  let nearCheckRaf = 0;
+  function scheduleNearCheck() {
+    if (loadStarted || nearCheckRaf) return;
+    nearCheckRaf = requestAnimationFrame(() => {
+      nearCheckRaf = 0;
+      if (isNearViewport(300)) ensureLoaded();
+    });
+  }
+
   if ('IntersectionObserver' in window) {
-    const io = new IntersectionObserver(
+    io = new IntersectionObserver(
       (entries) => {
-        if (entries.some((e) => e.isIntersecting)) {
-          io.disconnect();
-          load(1);
-        }
+        if (entries.some((e) => e.isIntersecting)) ensureLoaded();
       },
       { rootMargin: '300px 0px' },
     );
     io.observe(root);
   } else {
-    load(1);
+    ensureLoaded();
   }
+
+  window.addEventListener('scroll', scheduleNearCheck, { passive: true });
+  window.addEventListener('hashchange', scheduleNearCheck);
+
+  // ---------- 「参与讨论」跳转 ----------
+  // 主题的 util.scrollComment 按点击瞬间的文档高度算目标坐标；图多的页面在滚动期间
+  // 懒加载图片陆续撑开高度，评论区会被推走，最终既看不到评论区也触发不了懒加载。
+  // 捕获阶段接管按钮点击：立即加载评论，并逐帧按评论区当前位置逼近。
+  let jumpRaf = 0;
+
+  function cancelJump() {
+    if (jumpRaf) {
+      cancelAnimationFrame(jumpRaf);
+      jumpRaf = 0;
+    }
+  }
+
+  function jumpToComments() {
+    cancelJump();
+    ensureLoaded();
+    const target = document.getElementById('comments') || root;
+    const startTime = performance.now();
+    function step(now) {
+      const targetY = Math.max(0, target.getBoundingClientRect().top + window.scrollY - 32);
+      const diff = targetY - window.scrollY;
+      const maxY = Math.max(0, document.documentElement.scrollHeight - window.innerHeight);
+      // 已滚到文档底部仍够不到目标（评论区比视口短）时也算到位，避免空转
+      const atBottom = window.scrollY >= maxY - 1 && diff > 0;
+      // 到达目标，或布局持续变化追了 2.5 秒仍没完，就停下并钳到最终位置
+      if (Math.abs(diff) <= 1.5 || atBottom || now - startTime > 2500) {
+        window.scrollTo({ top: targetY, behavior: 'instant' });
+        jumpRaf = 0;
+        return;
+      }
+      // 指数逼近：布局每变一次，下一帧都会朝新位置继续收敛
+      window.scrollTo({ top: window.scrollY + diff * 0.18, behavior: 'instant' });
+      jumpRaf = requestAnimationFrame(step);
+    }
+    jumpRaf = requestAnimationFrame(step);
+  }
+
+  // 用户任何主动滚动/操作都立刻交还控制权，别把人拽回来
+  window.addEventListener('wheel', cancelJump, { passive: true });
+  window.addEventListener('touchstart', cancelJump, { passive: true });
+  window.addEventListener('pointerdown', cancelJump, { passive: true });
+  window.addEventListener('keydown', cancelJump, { passive: true });
+
+  // 主题右栏按钮是内联 onclick="util.scrollComment()"，捕获阶段拦截即可阻止它
+  document.addEventListener(
+    'click',
+    (event) => {
+      const target = event.target;
+      const trigger = target && target.closest ? target.closest('[onclick*="scrollComment"]') : null;
+      if (!trigger) return;
+      event.preventDefault();
+      event.stopPropagation();
+      jumpToComments();
+    },
+    true,
+  );
 })();

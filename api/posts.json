@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-10T12:23:58.604Z",
+  "generated": "2026-12-16T02:33:38.338Z",
   "lang": "zh-CN",
   "count": 20,
   "total": 603,
@@ -9,7 +9,7 @@
       "title": "用AI把27种脉象画成波形图",
       "url": "https://flashj.cn/ai-tcm-pulse-atlas.html",
       "date": "2026-12-10T12:19:00.000Z",
-      "updated": "2026-12-10T12:21:31.096Z",
+      "updated": "2026-12-16T02:07:53.655Z",
       "cover": "https://cdn.mousebomb.org/blog/auto/pulse-atlas-cover-v2.webp",
       "excerpt": "延续前年在学习养生知识时想起一个有趣的问题，“把脉”这个学中医专业的朋友也是说要经历过很多年很多的病人才能有体会有经验，所以我就在想，一个现代跨界学习中医的人，利用互联网和AI可以如何快速从理性角度建模呢？用 AI 把《脉经》《濒湖脉学》里…",
       "tags": [
@@ -34,7 +34,7 @@
       "title": "MBAI：生图、视频、语音本地部署一站式平台",
       "url": "https://flashj.cn/mbai-platform.html",
       "date": "2026-12-08T12:30:00.000Z",
-      "updated": "2026-12-08T12:49:16.368Z",
+      "updated": "2026-12-16T02:07:53.664Z",
       "cover": "https://cdn.mousebomb.org/blog/auto/20261208-mbai-cover.webp",
       "excerpt": "硬盘被十几年攒下的工具链吃空了——三个版本的 StableDiffusion、Flux_Forge、cosyvoice、mockingbird、framepack、comfyui……为了玩《影之刃零》腾空间，我把它们收进同一个本地平台：一个…",
       "tags": [
@@ -107,9 +107,9 @@
         "游戏",
         "AI",
         "vibecoding",
+        "DeepSeek",
         "教育",
         "字节跳动",
-        "DeepSeek",
         "生命感悟",
         "GTA",
         "育儿"
@@ -123,14 +123,14 @@
       "title": "知识小镇：给女儿做的数学大富翁",
       "url": "https://flashj.cn/studytown.html",
       "date": "2026-11-06T02:20:00.000Z",
-      "updated": "2026-11-15T03:37:37.769Z",
+      "updated": "2026-12-16T02:07:53.668Z",
       "cover": "https://cdn.mousebomb.org/blog/auto/20261106-studytown-cover-v2.webp",
       "excerpt": "4 号早上她想要一个能掷骰子的小镇地图，下午第一版就挂网上了：20 格棋盘、现场生成的数学题、三十套换装、一只猫、一间房。代码是 DeepSeek 写的，图是本地生图服务出的，第一版总花费 12.87 元。",
       "tags": [
         "游戏",
         "AI",
-        "教育",
         "DeepSeek",
+        "教育",
         "育儿"
       ],
       "categories": [
@@ -165,7 +165,7 @@
       "title": "清理堆积十余年的站点遗产，送走 PHP5.6",
       "url": "https://flashj.cn/php5-no-patch-legacy-cleanup.html",
       "date": "2026-10-22T06:00:00.000Z",
-      "updated": "2026-10-22T14:30:44.058Z",
+      "updated": "2026-12-16T02:07:53.668Z",
       "cover": "https://cdn.mousebomb.org/blog/auto/php5-no-patch-legacy-cleanup.webp",
       "excerpt": "一个 CVSS 9.2、无需登录就能远程执行代码的 PHP 漏洞，官方修复只覆盖 8.2 到 8.5。我服务器上跑的是 5.6，没有补丁，也没有回移。上午我本来只想确认一下自己受多大影响，结果一路查下去，给持续十几年堆叠、不断熵增的站点遗产…",
       "tags": [
@@ -204,7 +204,7 @@
       "title": "Paseo的插件目录",
       "url": "https://flashj.cn/paseo-plugins.html",
       "date": "2026-10-19T05:50:00.000Z",
-      "updated": "2026-10-19T06:31:02.933Z",
+      "updated": "2026-12-16T02:07:53.666Z",
       "cover": "https://cdn.mousebomb.org/blog/auto/paseo-blueprint.webp",
       "excerpt": "我平时主力用 Paseo + OpenCode + OpenViking，最近 Paseo 官方也上了插件目录，现在既有社区的 paseo.cafe 又有了官方的 paseo.sh/plugins。我之前为了眼睛舒服，移植的solarize…",
       "tags": [
@@ -224,7 +224,7 @@
       "title": "TRAE 替我提交代码，怎么署名成了 Claude？",
       "url": "https://flashj.cn/trae-signed-commit-as-claude.html",
       "date": "2026-10-16T03:11:00.000Z",
-      "updated": "2026-10-16T05:53:35.633Z",
+      "updated": "2026-12-16T02:07:53.669Z",
       "cover": "https://cdn.mousebomb.org/blog/auto/trae-sign-as-claude-cover.webp",
       "excerpt": "改完一个小 bug，TRAE 提交时自作主张在 commit message 里加上了 Co-Authored-By: Claude Sonnet 4.6。大爷的离谱，我用 Claude Code 提交都不会加Claude署名。再加上积分制…",
       "tags": [
@@ -308,7 +308,7 @@
       "title": "飞书官方 MCP 导致内存泄露：lark-mcp 孤儿进程排查",
       "url": "https://flashj.cn/lark-mcp-memory-leak-from-orphan-processes.html",
       "date": "2026-09-20T01:53:00.000Z",
-      "updated": "2026-10-18T11:00:49.546Z",
+      "updated": "2026-12-16T02:07:53.663Z",
       "cover": "https://cdn.mousebomb.org/blog/auto/feishu-hightech.webp",
       "excerpt": "Mac 内存莫名被吃光，一查是飞书官方 lark-mcp 留下的几十个孤儿 node 进程。根因是它的 stdio 生命周期只处理了数据流入、没处理管道关闭，宿主退出后进程不自杀；上游 Issue 和 PR 都提了却一直挂着没合并，仓库已停…",
       "tags": [
@@ -369,7 +369,7 @@
       "title": "GOAT套餐接opencode后切换思考强度的配置",
       "url": "https://flashj.cn/opencode-goat-reasoning-variants.html",
       "date": "2026-09-02T09:19:00.000Z",
-      "updated": "2026-10-18T11:00:49.869Z",
+      "updated": "2026-12-16T02:07:53.665Z",
       "cover": "https://cdn.mousebomb.org/blog/auto/CommandCodeGOAT.webp",
       "excerpt": "前一篇 goat 接入配置漏了一环：deepseek-v4-flash 等模型在 /models 里选不了思考深度。排查发现不是 GOAT 套餐不支持，而是自定义 provider 手写模型缺 reasoning 能力声明，被 openco…",
       "tags": [
@@ -391,7 +391,7 @@
       "title": "Paseo Solarized Light 主题插件：低对比度护眼，GitHub 一行命令安装",
       "url": "https://flashj.cn/paseo-solarized-light.html",
       "date": "2026-09-01T16:00:00.000Z",
-      "updated": "2026-10-19T06:35:09.244Z",
+      "updated": "2026-12-16T02:07:53.667Z",
       "cover": "https://cdn.mousebomb.org/blog/auto/paseo-solarized.webp",
       "excerpt": "给 Paseo 做了一个 Solarized Light 护眼主题插件，用官方 addTheme 插件接口实现，不用改任何 Paseo 文件、升级不丢失。Paseo 0.7.0 起支持直接从 GitHub 安装插件，一行命令搞定。",
       "tags": [
