@@ -37,9 +37,9 @@
     <category term="AI" scheme="https://flashj.cn/en/categories/AI/"/>
     
     
-    <category term="AI" scheme="https://flashj.cn/en/tags/AI/"/>
-    
     <category term="TCM" scheme="https://flashj.cn/en/tags/TCM/"/>
+    
+    <category term="AI" scheme="https://flashj.cn/en/tags/AI/"/>
     
     <category term="LLM" scheme="https://flashj.cn/en/tags/LLM/"/>
     
@@ -697,9 +697,9 @@
     
     <category term="Tools" scheme="https://flashj.cn/en/tags/Tools/"/>
     
-    <category term="Theme" scheme="https://flashj.cn/en/tags/Theme/"/>
-    
     <category term="Solarized" scheme="https://flashj.cn/en/tags/Solarized/"/>
+    
+    <category term="Theme" scheme="https://flashj.cn/en/tags/Theme/"/>
     
   </entry>
   

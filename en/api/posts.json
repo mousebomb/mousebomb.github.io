@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-16T02:34:14.014Z",
+  "generated": "2026-12-16T02:38:42.987Z",
   "lang": "en",
   "count": 20,
   "total": 414,
@@ -13,8 +13,8 @@
       "cover": "https://cdn.mousebomb.org/blog/auto/pulse-atlas-cover-v2.webp",
       "excerpt": "Continuing from the year before last, while learning about health and wellness, I thought of an interesting question. A friend who studied traditional Chinese medicine said that \"pulse reading\" requires years of experience and many patients…",
       "tags": [
-        "AI",
         "TCM",
+        "AI",
         "LLM",
         "Pulse Diagnosis",
         "Open Source",
@@ -397,8 +397,8 @@
       "tags": [
         "Paseo",
         "Tools",
-        "Theme",
-        "Solarized"
+        "Solarized",
+        "Theme"
       ],
       "categories": [
         "Tools"
