@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!-- 外链跳转中间页：不收录，跳转时只向目标站发送 origin（https://flashj.cn/） -->
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="referrer" content="origin">
+  <title>正在跳转…</title>
+  <style>
+    body { font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif; padding: 48px 20px; color: #222; }
+    a { word-break: break-all; }
+  </style>
+</head>
+<body>
+  <p id="msg">正在跳转…</p>
+  <p id="fallback" hidden></p>
+  <noscript>需要启用 JavaScript 才能继续跳转。</noscript>
+  <script>
+    (function () {
+      var msg = document.getElementById('msg');
+      var fallback = document.getElementById('fallback');
+      var target = '';
+      // hash 不发送给服务器；编码后的目标 URL 在解码后保留查询串与锚点
+      try { target = decodeURIComponent(location.hash.slice(1)); } catch (e) {}
+      var url = null;
+      try { url = new URL(target); } catch (e) {}
+      // 只放行 http / https，拒绝 javascript:、data: 等协议
+      if (!url || (url.protocol !== 'http:' && url.protocol !== 'https:')) {
+        msg.textContent = '跳转地址无效。';
+        return;
+      }
+      // 兜底展示目标链接（用 textContent，禁止 innerHTML 注入）
+      fallback.textContent = '如果没有自动跳转，请点击：';
+      var a = document.createElement('a');
+      a.href = url.href;
+      a.textContent = url.href;
+      a.rel = 'noopener noreferrer';
+      fallback.appendChild(a);
+      fallback.hidden = false;
+      location.replace(url.href);
+    })();
+  </script>
+</body>
+</html>
