@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-23T10:57:09.652Z",
+  "generated": "2026-12-23T12:32:26.103Z",
   "lang": "en",
   "count": 20,
   "total": 415,
@@ -74,8 +74,8 @@
       "tags": [
         "AI",
         "Open Source",
-        "Tools",
         "MCP",
+        "Tools",
         "ComfyUI",
         "Text-to-Image"
       ],
@@ -141,9 +141,9 @@
         "Game",
         "AI",
         "vibecoding",
+        "DeepSeek",
         "Education",
         "ByteDance",
-        "DeepSeek",
         "Life Insights",
         "GTA",
         "Parenting"
@@ -163,8 +163,8 @@
       "tags": [
         "Game",
         "AI",
-        "Education",
         "DeepSeek",
+        "Education",
         "Parenting"
       ],
       "categories": [
@@ -431,8 +431,8 @@
       "tags": [
         "Paseo",
         "Tools",
-        "Theme",
-        "Solarized"
+        "Solarized",
+        "Theme"
       ],
       "categories": [
         "Tools"
