@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-23T10:39:35.232Z",
+  "generated": "2026-12-23T10:57:09.652Z",
   "lang": "en",
   "count": 20,
   "total": 415,
@@ -47,8 +47,8 @@
       "cover": "https://cdn.mousebomb.org/blog/auto/pulse-atlas-cover-v2.webp",
       "excerpt": "Continuing from the year before last, while learning about health and wellness, I thought of an interesting question. A friend who studied traditional Chinese medicine said that \"pulse reading\" requires years of experience and many patients…",
       "tags": [
-        "TCM",
         "AI",
+        "TCM",
         "LLM",
         "Pulse Diagnosis",
         "Open Source",
@@ -74,8 +74,8 @@
       "tags": [
         "AI",
         "Open Source",
-        "MCP",
         "Tools",
+        "MCP",
         "ComfyUI",
         "Text-to-Image"
       ],
@@ -115,8 +115,8 @@
         "AI",
         "LLM",
         "Education",
-        "Children's",
         "Learning",
+        "Children's",
         "Shenzhen",
         "Life Insights",
         "Parenting",
@@ -141,9 +141,9 @@
         "Game",
         "AI",
         "vibecoding",
-        "DeepSeek",
         "Education",
         "ByteDance",
+        "DeepSeek",
         "Life Insights",
         "GTA",
         "Parenting"
@@ -163,8 +163,8 @@
       "tags": [
         "Game",
         "AI",
-        "DeepSeek",
         "Education",
+        "DeepSeek",
         "Parenting"
       ],
       "categories": [
@@ -263,10 +263,10 @@
       "excerpt": "After I fixed a small bug, TRAE went ahead and added Co-Authored-By: Claude Sonnet 4.6 to the commit message on its own. That's ridiculous as hell — even when I commit with Claude Code, it doesn't add a Claude signature. Add the credit syst…",
       "tags": [
         "AI",
-        "Tool",
         "Trae",
         "vibecoding",
         "ClaudeCode",
+        "Tool",
         "ByteDance",
         "Claude",
         "OpenCode"

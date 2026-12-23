@@ -930,7 +930,7 @@ background:var(--block);color:var(--text-p1)}
       <div class='title cap theme'>您可能感兴趣的文章</div>
     </section>
     <section class='body'>
-    <div class="related-posts"><a class="item" href="&#x2F;opencode-go-limits.html" title="OpenCode Go 套餐用量估算，一个页面看全所有模型"><span class="title">OpenCode Go 套餐用量估算，一个页面看全所有模型</span><span class="excerpt">OpenCode Go 的月额度分散在好几张表格里，官方给的&quot;5小时额度&quot;图表又没列出所有模型。于是做了个图表页面，自动抓官方价格表，按官方同样的口径把每个模型的每月可用请求数算出来画成图，悬停看明细。</span></a><a class="item" href="&#x2F;AI-zhong-yi-mai-xiang.html" title="AI中医脉象测试"><span class="title">AI中医脉象测试</span></a><a class="item" href="&#x2F;ai-tcm-pulse-atlas.html" title="用AI把27种脉象画成波形图"><span class="title">用AI把27种脉象画成波形图</span><span class="excerpt">延续前年在学习养生知识时想起一个有趣的问题，“把脉”这个学中医专业的朋友也是说要经历过很多年很多的病人才能有体会有经验，所以我就在想，一个现代跨界学习中医的人，利用互联网和AI可以如何快速从理性角度建模呢？用 AI 把《脉经》《濒湖脉...</span></a><a class="item" href="&#x2F;agi-future-like-manus.html" title="Manus和最近折腾的AI工具"><span class="title">Manus和最近折腾的AI工具</span><span class="excerpt">Trae国内版接入DeepSeek，部分场景优于Claude3.5-Sonnet。QwQ-32B性能接近R1，适合本地部署。Manus若普及将颠覆现有技术，未来AI需云资源支持多模态操作与智能体协作。</span></a><a class="item" href="&#x2F;MSA-MemorySparseAttention.html" title="MSA（Memory Sparse Attention）— 突破 AI 记忆瓶颈的开源方案"><span class="title">MSA（Memory Sparse Attention）— 突破 AI 记忆瓶颈的开源方案</span><span class="excerpt">MSA 把记忆直接嵌入注意力机制本身，而非外挂检索，实现了端到端的长期记忆能力，突破了传统 RAG 的精度上限和 context window 的计算成本瓶颈</span></a></div></section></div>
+    <div class="related-posts"><a class="item" href="&#x2F;opencode-go-limits.html" title="OpenCode Go 套餐用量估算，一个页面看全所有模型"><span class="title">OpenCode Go 套餐用量估算，一个页面看全所有模型</span><span class="excerpt">OpenCode Go 的月额度分散在好几张表格里，官方给的&quot;5小时额度&quot;图表又没列出所有模型。于是做了个图表页面，自动抓官方价格表，按官方同样的口径把每个模型的每月可用请求数算出来画成图，悬停看明细。</span></a><a class="item" href="&#x2F;AI-zhong-yi-mai-xiang.html" title="AI中医脉象测试"><span class="title">AI中医脉象测试</span></a><a class="item" href="&#x2F;agi-future-like-manus.html" title="Manus和最近折腾的AI工具"><span class="title">Manus和最近折腾的AI工具</span><span class="excerpt">Trae国内版接入DeepSeek，部分场景优于Claude3.5-Sonnet。QwQ-32B性能接近R1，适合本地部署。Manus若普及将颠覆现有技术，未来AI需云资源支持多模态操作与智能体协作。</span></a><a class="item" href="&#x2F;ai-tcm-pulse-atlas.html" title="用AI把27种脉象画成波形图"><span class="title">用AI把27种脉象画成波形图</span><span class="excerpt">延续前年在学习养生知识时想起一个有趣的问题，“把脉”这个学中医专业的朋友也是说要经历过很多年很多的病人才能有体会有经验，所以我就在想，一个现代跨界学习中医的人，利用互联网和AI可以如何快速从理性角度建模呢？用 AI 把《脉经》《濒湖脉...</span></a><a class="item" href="&#x2F;MSA-MemorySparseAttention.html" title="MSA（Memory Sparse Attention）— 突破 AI 记忆瓶颈的开源方案"><span class="title">MSA（Memory Sparse Attention）— 突破 AI 记忆瓶颈的开源方案</span><span class="excerpt">MSA 把记忆直接嵌入注意力机制本身，而非外挂检索，实现了端到端的长期记忆能力，突破了传统 RAG 的精度上限和 context window 的计算成本瓶颈</span></a></div></section></div>
 
 
   <div class="ai-anno-post-group">
@@ -2393,10 +2393,16 @@ background:var(--block);color:var(--text-p1)}
 .ai-anno-backdrop[hidden],
 .ai-anno-sheet[hidden] { display: none; }
 
+/*
+ * z-index 必须高于主题的 .float-panel（右下角悬浮按钮，z-index: 999999，
+ * 见 themes/stellar/source/css/_common/device.styl）。否则移动端底部抽屉
+ * 打开时，悬浮按钮会盖在面板上面（2026-12-23 修复）。
+ * 主题禁止修改，只能从批注侧抬高层级；两个值只差 1，遮罩始终压在面板下。
+ */
 .ai-anno-backdrop {
   position: fixed;
   inset: 0;
-  z-index: 9998;
+  z-index: 1000000;
   background: rgba(0, 0, 0, 0.35);
 }
 
@@ -2405,7 +2411,7 @@ background:var(--block);color:var(--text-p1)}
   left: 0;
   right: 0;
   bottom: 0;
-  z-index: 9999;
+  z-index: 1000001;
   max-height: 60vh;
   display: flex;
   flex-direction: column;

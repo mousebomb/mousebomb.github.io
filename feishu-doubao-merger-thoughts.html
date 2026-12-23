@@ -2404,10 +2404,16 @@ background:var(--block);color:var(--text-p1)}
 .ai-anno-backdrop[hidden],
 .ai-anno-sheet[hidden] { display: none; }
 
+/*
+ * z-index 必须高于主题的 .float-panel（右下角悬浮按钮，z-index: 999999，
+ * 见 themes/stellar/source/css/_common/device.styl）。否则移动端底部抽屉
+ * 打开时，悬浮按钮会盖在面板上面（2026-12-23 修复）。
+ * 主题禁止修改，只能从批注侧抬高层级；两个值只差 1，遮罩始终压在面板下。
+ */
 .ai-anno-backdrop {
   position: fixed;
   inset: 0;
-  z-index: 9998;
+  z-index: 1000000;
   background: rgba(0, 0, 0, 0.35);
 }
 
@@ -2416,7 +2422,7 @@ background:var(--block);color:var(--text-p1)}
   left: 0;
   right: 0;
   bottom: 0;
-  z-index: 9999;
+  z-index: 1000001;
   max-height: 60vh;
   display: flex;
   flex-direction: column;
