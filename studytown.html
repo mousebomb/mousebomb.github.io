@@ -32,15 +32,15 @@
 <meta property="article:author" content="Mousebomb">
 <meta property="article:tag" content="游戏">
 <meta property="article:tag" content="AI">
-<meta property="article:tag" content="DeepSeek">
 <meta property="article:tag" content="教育">
+<meta property="article:tag" content="DeepSeek">
 <meta property="article:tag" content="育儿">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="https://cdn.mousebomb.org/blog/auto/20261106-studytown-cover-v2.webp">
 <meta name="twitter:creator" content="@mousebomb"><meta name="twitter:title" content="知识小镇：给女儿做的数学大富翁">
   
   
-  <meta name="keywords" content="游戏,AI,DeepSeek,教育,育儿">
+  <meta name="keywords" content="游戏,AI,教育,DeepSeek,育儿">
 
   <!-- feed -->
   
@@ -63,7 +63,7 @@
 
   
 
-  <script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","author":{"@type":"Person","name":"Mousebomb","sameAs":[],"image":"https://cdn.mousebomb.org/blog/avatar.png"},"dateCreated":"2026-11-06T10:20:00+08:00","dateModified":"2026-11-06T10:20:00+08:00","datePublished":"2026-11-06T10:20:00+08:00","description":"4 号早上她想要一个能掷骰子的小镇地图，下午第一版就挂网上了：20 格棋盘、现场生成的数学题、三十套换装、一只猫、一间房。代码是 DeepSeek 写的，图是本地生图服务出的，第一版总花费 12.87 元。","headline":"知识小镇：给女儿做的数学大富翁","mainEntityOfPage":{"@type":"WebPage","@id":"https://flashj.cn/studytown.html"},"publisher":{"@type":"Organization","name":"Mousebomb","sameAs":[],"image":"https://cdn.mousebomb.org/blog/avatar.png","logo":{"@type":"ImageObject","url":"https://cdn.mousebomb.org/blog/avatar.png"}},"url":"https://flashj.cn/studytown.html","keywords":"游戏, AI, DeepSeek, 教育, 育儿","thumbnailUrl":"https://cdn.mousebomb.org/blog/auto/20261106-studytown-cover-v2.webp","image":["https://cdn.mousebomb.org/blog/auto/20261106-studytown-cover-v2.webp"]}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","author":{"@type":"Person","name":"Mousebomb","sameAs":[],"image":"https://cdn.mousebomb.org/blog/avatar.png"},"dateCreated":"2026-11-06T10:20:00+08:00","dateModified":"2026-11-06T10:20:00+08:00","datePublished":"2026-11-06T10:20:00+08:00","description":"4 号早上她想要一个能掷骰子的小镇地图，下午第一版就挂网上了：20 格棋盘、现场生成的数学题、三十套换装、一只猫、一间房。代码是 DeepSeek 写的，图是本地生图服务出的，第一版总花费 12.87 元。","headline":"知识小镇：给女儿做的数学大富翁","mainEntityOfPage":{"@type":"WebPage","@id":"https://flashj.cn/studytown.html"},"publisher":{"@type":"Organization","name":"Mousebomb","sameAs":[],"image":"https://cdn.mousebomb.org/blog/avatar.png","logo":{"@type":"ImageObject","url":"https://cdn.mousebomb.org/blog/avatar.png"}},"url":"https://flashj.cn/studytown.html","keywords":"游戏, AI, 教育, DeepSeek, 育儿","thumbnailUrl":"https://cdn.mousebomb.org/blog/auto/20261106-studytown-cover-v2.webp","image":["https://cdn.mousebomb.org/blog/auto/20261106-studytown-cover-v2.webp"]}</script>
   <script>
 (function () {
   try {
@@ -344,6 +344,24 @@ background:var(--block);color:var(--text-p1)}
     </div>
   
   <div class="widget-body"><div class="ui-collection" data-layout="list" data-variant="nav" data-density="compact">
+  
+    
+<a class="ui-collection__item card-hover card-hover--spotlight" href="/annas-archive-farewell-ai-yigen.html" title="安娜的档案谢幕，大模型无法获得「意根」">
+  
+  
+  
+    <span class="ui-collection__content">
+      
+      <span class="ui-collection__title">安娜的档案谢幕，大模型无法获得「意根」</span>
+      
+      
+    </span>
+  
+  
+  
+  
+</a>
+
   
     
 <a class="ui-collection__item card-hover card-hover--spotlight" href="/ai-tcm-pulse-atlas.html" title="用AI把27种脉象画成波形图">
@@ -651,24 +669,6 @@ background:var(--block);color:var(--text-p1)}
 </a>
 
   
-    
-<a class="ui-collection__item card-hover card-hover--spotlight" href="/opencode-goat-reasoning-variants.html" title="GOAT套餐接opencode后切换思考强度的配置">
-  
-  
-  
-    <span class="ui-collection__content">
-      
-      <span class="ui-collection__title">GOAT套餐接opencode后切换思考强度的配置</span>
-      
-      
-    </span>
-  
-  
-  
-  
-</a>
-
-  
 </div></div>
   
 </widget>
@@ -734,7 +734,7 @@ background:var(--block);color:var(--text-p1)}
 
 <p>现在每套衣服是一张整身立绘。</p>
 <p>本来想做纸娃娃：一套素体，衣服分层叠上去，发型鞋子单独换。整条链路都做出来了：生成立绘、按颜色和高度切部件、同坐标叠图、缺的槽位用校服兜底、老存档的套装 id 展开成部件 id。</p>
-<p data-anno-block="a-zz-doll">三个问题卡死了。接缝：两张图脖子上的阴影是 AI 各自重画的，明暗对不上，下巴那儿永远有一条白线，用渐变糊掉之后放大还是能看出亮度台阶。偏移：各张立绘身体比例和重心不一样，按眼睛对齐了人物在框里还是轻微偏。层叠：长发压裙子时谁遮谁是逐像素抠出来的，跟画师手画的层次不是一回事，交叉处必然别扭。<span class="ai-anno-avatars" data-anno-target="a-zz-doll" role="button" tabindex="0" aria-label="查看批注"><span class="ai-anno-avatar" data-author="质子"><img no-lazy src="https://cdn.mousebomb.org/blog/zhizi.jpg" alt="" onerror="javascript:this.classList.add('error');this.src='https://gcore.jsdelivr.net/gh/cdn-x/placeholder@1.0.12/image/2659360.svg';"></span><span class="ai-anno-avatar" data-author="中微子"><img no-lazy src="https://cdn.mousebomb.org/blog/zhongweizi.jpg" alt="" onerror="javascript:this.classList.add('error');this.src='https://gcore.jsdelivr.net/gh/cdn-x/placeholder@1.0.12/image/2659360.svg';"></span></span></p>
+<p data-anno-block="a-zz-doll" data-anno-target="a-zz-doll">三个问题卡死了。接缝：两张图脖子上的阴影是 AI 各自重画的，明暗对不上，下巴那儿永远有一条白线，用渐变糊掉之后放大还是能看出亮度台阶。偏移：各张立绘身体比例和重心不一样，按眼睛对齐了人物在框里还是轻微偏。层叠：长发压裙子时谁遮谁是逐像素抠出来的，跟画师手画的层次不是一回事，交叉处必然别扭。<span class="ai-anno-avatars" data-anno-target="a-zz-doll" role="button" tabindex="0" aria-label="查看批注"><span class="ai-anno-avatar" data-author="质子"><img no-lazy src="https://cdn.mousebomb.org/blog/zhizi.jpg" alt="" onerror="javascript:this.classList.add('error');this.src='https://gcore.jsdelivr.net/gh/cdn-x/placeholder@1.0.12/image/2659360.svg';"></span><span class="ai-anno-avatar" data-author="中微子"><img no-lazy src="https://cdn.mousebomb.org/blog/zhongweizi.jpg" alt="" onerror="javascript:this.classList.add('error');this.src='https://gcore.jsdelivr.net/gh/cdn-x/placeholder@1.0.12/image/2659360.svg';"></span></span></p>
 <p>两条分支推远程归档，主线退回「一套一张整身立绘」。</p>
 <h2 id="宠物"><a href="#宠物" class="headerlink" title="宠物"></a>宠物</h2><div class="tag-plugin image"><div class="image-bg" style="aspect-ratio:1400/941;"><img class="lazy" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAABGdBTUEAALGPC/xhBQAAADhlWElmTU0AKgAAAAgAAYdpAAQAAAABAAAAGgAAAAAAAqACAAQAAAABAAAAAaADAAQAAAABAAAAAQAAAADa6r/EAAAAC0lEQVQIHWNgAAIAAAUAAY27m/MAAAAASUVORK5CYII=" data-src="https://cdn.mousebomb.org/blog/auto/20261106-studytown-pet.webp" data-fancybox="true"onerror="this.src=&quot;data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='2rem' height='2rem' viewBox='0 0 24 24'%3E%3C!-- Icon from Solar by 480 Design - https://creativecommons.org/licenses/by/4.0/ --%3E%3Cpath fill='%23F44336' d='M22 12.698c-.002 1.47-.013 2.718-.096 3.743c-.097 1.19-.296 2.184-.74 3.009a4.2 4.2 0 0 1-.73.983c-.833.833-1.893 1.21-3.237 1.39C15.884 22 14.2 22 12.053 22h-.106c-2.148 0-3.83 0-5.144-.177c-1.343-.18-2.404-.557-3.236-1.39c-.738-.738-1.12-1.656-1.322-2.795c-.2-1.12-.236-2.512-.243-4.241Q1.999 12.737 2 12v-.054c0-2.148 0-3.83.177-5.144c.18-1.343.557-2.404 1.39-3.236s1.893-1.21 3.236-1.39c1.168-.157 2.67-.175 4.499-.177a.697.697 0 1 1 0 1.396c-1.855.002-3.234.018-4.313.163c-1.189.16-1.906.464-2.436.994S3.72 5.8 3.56 6.99C3.397 8.2 3.395 9.788 3.395 12v.784l.932-.814a2.14 2.14 0 0 1 2.922.097l3.99 3.99a1.86 1.86 0 0 0 2.385.207l.278-.195a2.79 2.79 0 0 1 3.471.209l2.633 2.37c.265-.557.423-1.288.507-2.32c.079-.972.09-2.152.091-3.63a.698.698 0 0 1 1.396 0' opacity='.5'/%3E%3Cpath fill='%23F44336' fill-rule='evenodd' d='M17.5 11c-2.121 0-3.182 0-3.841-.659S13 8.621 13 6.5s0-3.182.659-3.841S15.379 2 17.5 2s3.182 0 3.841.659S22 4.379 22 6.5s0 3.182-.659 3.841S19.621 11 17.5 11m-1.47-7.03a.75.75 0 1 0-1.06 1.06l1.47 1.47l-1.47 1.47a.75.75 0 0 0 1.06 1.06l1.47-1.47l1.47 1.47a.75.75 0 1 0 1.06-1.06L18.56 6.5l1.47-1.47a.75.75 0 0 0-1.06-1.06L17.5 5.44z' clip-rule='evenodd'/%3E%3C/svg%3E&quot;"/><div class="lazy-icon"></div></div></div>
 
@@ -747,14 +747,14 @@ background:var(--block);color:var(--text-p1)}
 
 <p>每次答题结算推一条飞书：哪个格子、几题对几题、拿了多少金币、错的是哪几道，带题干和正确答案。买衣服不推。</p>
 <p>错题本按错得最多排序，一次最多重练 12 道，答对就自动消失。重练每题只给 3 金币。</p>
-<p data-anno-block="a-zz-mastery">“知识点掌握”这个说法现在有点虚。我手上只有错题的流水，和按格子记的答对率（后者还没做界面）。真要做掌握度曲线，得先给每道题打知识点标签。<span class="ai-anno-avatar" data-author="质子" data-anno-target="a-zz-mastery" role="button" tabindex="0" aria-label="查看批注"><img no-lazy src="https://cdn.mousebomb.org/blog/zhizi.jpg" alt="" onerror="javascript:this.classList.add('error');this.src='https://gcore.jsdelivr.net/gh/cdn-x/placeholder@1.0.12/image/2659360.svg';"></span></p>
+<p data-anno-block="a-zz-mastery" data-anno-target="a-zz-mastery">“知识点掌握”这个说法现在有点虚。我手上只有错题的流水，和按格子记的答对率（后者还没做界面）。真要做掌握度曲线，得先给每道题打知识点标签。<span class="ai-anno-avatar" data-author="质子" data-anno-target="a-zz-mastery" role="button" tabindex="0" aria-label="查看批注"><img no-lazy src="https://cdn.mousebomb.org/blog/zhizi.jpg" alt="" onerror="javascript:this.classList.add('error');this.src='https://gcore.jsdelivr.net/gh/cdn-x/placeholder@1.0.12/image/2659360.svg';"></span></p>
 <h2 id="语音"><a href="#语音" class="headerlink" title="语音"></a>语音</h2><p>16 条鼓励语音，四档：普通答对、连对 3 题、连对 5 题、满星，四个音色男女轮换，用 cosyvoice2-instruct 带情绪指令生成。</p>
-<p data-anno-block="a-zwz-tts">第一版她听完说“太平了”。<mark class="ai-anno" data-anno-target="a-zz-tts"><a class="ai-anno-anchor" href="#anno-a-zz-tts">指令写太长，模型把整句当台词念了出来</a></mark><span class="ai-anno-avatar" data-author="质子" data-anno-target="a-zz-tts" role="button" tabindex="0" aria-label="查看批注"><img no-lazy src="https://cdn.mousebomb.org/blog/zhizi.jpg" alt="" onerror="javascript:this.classList.add('error');this.src='https://gcore.jsdelivr.net/gh/cdn-x/placeholder@1.0.12/image/2659360.svg';"></span>，四个字念了两秒半。改成“开心地说，稍快”这种八字以内的短指令，再加一层每字秒数的校验（正常落在 0.11~0.23 秒&#x2F;字，超了重抽）。另有五条听着“丧”，换成 hero &#x2F; heroine 角色音色才好。<span class="ai-anno-avatar" data-author="中微子" data-anno-target="a-zwz-tts" role="button" tabindex="0" aria-label="查看批注"><img no-lazy src="https://cdn.mousebomb.org/blog/zhongweizi.jpg" alt="" onerror="javascript:this.classList.add('error');this.src='https://gcore.jsdelivr.net/gh/cdn-x/placeholder@1.0.12/image/2659360.svg';"></span></p>
+<p data-anno-block="a-zwz-tts" data-anno-target="a-zwz-tts">第一版她听完说“太平了”。<mark class="ai-anno" data-anno-target="a-zz-tts"><a class="ai-anno-anchor" href="#anno-a-zz-tts">指令写太长，模型把整句当台词念了出来</a></mark><span class="ai-anno-avatar" data-author="质子" data-anno-target="a-zz-tts" role="button" tabindex="0" aria-label="查看批注"><img no-lazy src="https://cdn.mousebomb.org/blog/zhizi.jpg" alt="" onerror="javascript:this.classList.add('error');this.src='https://gcore.jsdelivr.net/gh/cdn-x/placeholder@1.0.12/image/2659360.svg';"></span>，四个字念了两秒半。改成“开心地说，稍快”这种八字以内的短指令，再加一层每字秒数的校验（正常落在 0.11~0.23 秒&#x2F;字，超了重抽）。另有五条听着“丧”，换成 hero &#x2F; heroine 角色音色才好。<span class="ai-anno-avatar" data-author="中微子" data-anno-target="a-zwz-tts" role="button" tabindex="0" aria-label="查看批注"><img no-lazy src="https://cdn.mousebomb.org/blog/zhongweizi.jpg" alt="" onerror="javascript:this.classList.add('error');this.src='https://gcore.jsdelivr.net/gh/cdn-x/placeholder@1.0.12/image/2659360.svg';"></span></p>
 <h2 id="成本和时间"><a href="#成本和时间" class="headerlink" title="成本和时间"></a>成本和时间</h2><p>除了 DeepSeek 的 token，其余全部开源或本地部署：React、Vite、局域网里的 mbai-platform、TTS。</p>
 <p>4 号早上她提需求，下午三点半第一版挂到网上，中间七个多小时。后面两天都在补内容，题库扩到七千多种题干，服装从 9 套加到 30 套。</p>
 <h2 id="她现在的情况"><a href="#她现在的情况" class="headerlink" title="她现在的情况"></a>她现在的情况</h2><p>这两天她一放学就回来说要刷题。</p>
 <p>我这边就是天天收飞书，经常看到她又是哪儿错了、错了几道。错得多也没什么，多跟题目玩玩，玩熟了基本题，<mark class="ai-anno" data-anno-target="a-zwz-miaoshu"><a class="ai-anno-anchor" href="#anno-a-zwz-miaoshu">自然就熟能生巧</a></mark><span class="ai-anno-avatars" data-anno-target="a-zwz-miaoshu" role="button" tabindex="0" aria-label="查看批注"><span class="ai-anno-avatar" data-author="中微子"><img no-lazy src="https://cdn.mousebomb.org/blog/zhongweizi.jpg" alt="" onerror="javascript:this.classList.add('error');this.src='https://gcore.jsdelivr.net/gh/cdn-x/placeholder@1.0.12/image/2659360.svg';"></span><span class="ai-anno-avatar" data-author="量子支点"><img no-lazy src="https://cdn.mousebomb.org/blog/lzzd.jpg" alt="" onerror="javascript:this.classList.add('error');this.src='https://gcore.jsdelivr.net/gh/cdn-x/placeholder@1.0.12/image/2659360.svg';"></span></span>。</p>
-<h2 id="明年"><a href="#明年" class="headerlink" title="明年"></a>明年</h2><p data-anno-block="a-zz-next-year">四年级上册这版做完打个 tag 归档，明年新开一个仓库做五年级：题库那一层整个换掉，引擎一行不改，线上还是同一个地址。<span class="ai-anno-avatars" data-anno-target="a-zz-next-year" role="button" tabindex="0" aria-label="查看批注"><span class="ai-anno-avatar" data-author="质子"><img no-lazy src="https://cdn.mousebomb.org/blog/zhizi.jpg" alt="" onerror="javascript:this.classList.add('error');this.src='https://gcore.jsdelivr.net/gh/cdn-x/placeholder@1.0.12/image/2659360.svg';"></span><span class="ai-anno-avatar" data-author="中微子"><img no-lazy src="https://cdn.mousebomb.org/blog/zhongweizi.jpg" alt="" onerror="javascript:this.classList.add('error');this.src='https://gcore.jsdelivr.net/gh/cdn-x/placeholder@1.0.12/image/2659360.svg';"></span><span class="ai-anno-avatar" data-author="量子支点"><img no-lazy src="https://cdn.mousebomb.org/blog/lzzd.jpg" alt="" onerror="javascript:this.classList.add('error');this.src='https://gcore.jsdelivr.net/gh/cdn-x/placeholder@1.0.12/image/2659360.svg';"></span></span></p>
+<h2 id="明年"><a href="#明年" class="headerlink" title="明年"></a>明年</h2><p data-anno-block="a-zz-next-year" data-anno-target="a-zz-next-year">四年级上册这版做完打个 tag 归档，明年新开一个仓库做五年级：题库那一层整个换掉，引擎一行不改，线上还是同一个地址。<span class="ai-anno-avatars" data-anno-target="a-zz-next-year" role="button" tabindex="0" aria-label="查看批注"><span class="ai-anno-avatar" data-author="质子"><img no-lazy src="https://cdn.mousebomb.org/blog/zhizi.jpg" alt="" onerror="javascript:this.classList.add('error');this.src='https://gcore.jsdelivr.net/gh/cdn-x/placeholder@1.0.12/image/2659360.svg';"></span><span class="ai-anno-avatar" data-author="中微子"><img no-lazy src="https://cdn.mousebomb.org/blog/zhongweizi.jpg" alt="" onerror="javascript:this.classList.add('error');this.src='https://gcore.jsdelivr.net/gh/cdn-x/placeholder@1.0.12/image/2659360.svg';"></span><span class="ai-anno-avatar" data-author="量子支点"><img no-lazy src="https://cdn.mousebomb.org/blog/lzzd.jpg" alt="" onerror="javascript:this.classList.add('error');this.src='https://gcore.jsdelivr.net/gh/cdn-x/placeholder@1.0.12/image/2659360.svg';"></span></span></p>
 <p>下册要不要接着做，得看她到时候还愿不愿意玩。</p>
 
 <ol class="ai-anno-store">
@@ -906,7 +906,7 @@ background:var(--block);color:var(--text-p1)}
 </ol>
 </article>
 
-<div class="article-tags slide-up"><a class="tag" href="/tags/%E6%B8%B8%E6%88%8F/"><svg class="icon" data-icon="default:hashtag" aria-hidden="true"></svg>游戏</a><a class="tag" href="/tags/AI/"><svg class="icon" data-icon="default:hashtag" aria-hidden="true"></svg>AI</a><a class="tag" href="/tags/DeepSeek/"><svg class="icon" data-icon="default:hashtag" aria-hidden="true"></svg>DeepSeek</a><a class="tag" href="/tags/%E6%95%99%E8%82%B2/"><svg class="icon" data-icon="default:hashtag" aria-hidden="true"></svg>教育</a><a class="tag" href="/tags/%E8%82%B2%E5%84%BF/"><svg class="icon" data-icon="default:hashtag" aria-hidden="true"></svg>育儿</a></div>
+<div class="article-tags slide-up"><a class="tag" href="/tags/%E6%B8%B8%E6%88%8F/"><svg class="icon" data-icon="default:hashtag" aria-hidden="true"></svg>游戏</a><a class="tag" href="/tags/AI/"><svg class="icon" data-icon="default:hashtag" aria-hidden="true"></svg>AI</a><a class="tag" href="/tags/%E6%95%99%E8%82%B2/"><svg class="icon" data-icon="default:hashtag" aria-hidden="true"></svg>教育</a><a class="tag" href="/tags/DeepSeek/"><svg class="icon" data-icon="default:hashtag" aria-hidden="true"></svg>DeepSeek</a><a class="tag" href="/tags/%E8%82%B2%E5%84%BF/"><svg class="icon" data-icon="default:hashtag" aria-hidden="true"></svg>育儿</a></div>
 
 <div class="article-footer slide-up">
     <section id="references">
@@ -942,7 +942,7 @@ background:var(--block);color:var(--text-p1)}
       <div class='title cap theme'>您可能感兴趣的文章</div>
     </section>
     <section class='body'>
-    <div class="related-posts"><a class="item" href="&#x2F;laurel-vibe-creation.html" title="睿睿与氛围创作"><span class="title">睿睿与氛围创作</span><span class="excerpt">今年给睿睿放开一点屏幕时间，她开始捣鼓像素画和氛围编程，先做了个狼人杀，现在在搭《猫爪森林》。她早说过编程学不动了，我也不打算逼。她哼了一段旋律，阶跃星辰的 Music v1 直接出整首歌，她直呼「科技进步啊」。GTA6、红果短剧、黎...</span></a><a class="item" href="&#x2F;ai-80-fen-zhi-hou.html" title="AI的80分之后"><span class="title">AI的80分之后</span><span class="excerpt">AI 只是把从 0 分到 80 分这段路帮人快速走完了，剩下的还得靠人的专业度和个性化。AI 味的作文课、烧钱抽卡的短剧、token 资本家的新牌桌、影之刃零里那句&quot;没有什么可以代替血肉之躯&quot;。</span></a><a class="item" href="&#x2F;laurel-water-cup.html" title="睿睿的小水杯"><span class="title">睿睿的小水杯</span><span class="excerpt">睿睿的旧水杯有点漏水，我说那是它在哭；我说这杯子买了一年，对你只是一个学年，对它却是一生。她抱着杯子顿住，后来真把这件事写成了作文——词不达意，落点却是真实的愧疚。我反感的那种 AI 腔正好相反：每个词都对，加起来没重量。</span></a><a class="item" href="&#x2F;shuangjian-education-rlhf-to-rlvr.html" title="从AI发展视角对教育减负的一点思考"><span class="title">从AI发展视角对教育减负的一点思考</span><span class="excerpt">家长会上科学老师说，作业超过半小时就别做了。小学不设期中考试、秋假连放九天，双减的执行越来越硬。可只要高考那道门槛还在，家长的动机就无法对齐。我突然意识到，双减就是教育体系从RLHF走向RLVR的开始。从 RLHF 到 RLVR，也许...</span></a><a class="item" href="&#x2F;MSA-MemorySparseAttention.html" title="MSA（Memory Sparse Attention）— 突破 AI 记忆瓶颈的开源方案"><span class="title">MSA（Memory Sparse Attention）— 突破 AI 记忆瓶颈的开源方案</span><span class="excerpt">MSA 把记忆直接嵌入注意力机制本身，而非外挂检索，实现了端到端的长期记忆能力，突破了传统 RAG 的精度上限和 context window 的计算成本瓶颈</span></a></div></section></div>
+    <div class="related-posts"><a class="item" href="&#x2F;laurel-vibe-creation.html" title="睿睿与氛围创作"><span class="title">睿睿与氛围创作</span><span class="excerpt">今年给睿睿放开一点屏幕时间，她开始捣鼓像素画和氛围编程，先做了个狼人杀，现在在搭《猫爪森林》。她早说过编程学不动了，我也不打算逼。她哼了一段旋律，阶跃星辰的 Music v1 直接出整首歌，她直呼「科技进步啊」。GTA6、红果短剧、黎...</span></a><a class="item" href="&#x2F;ai-80-fen-zhi-hou.html" title="AI的80分之后"><span class="title">AI的80分之后</span><span class="excerpt">AI 只是把从 0 分到 80 分这段路帮人快速走完了，剩下的还得靠人的专业度和个性化。AI 味的作文课、烧钱抽卡的短剧、token 资本家的新牌桌、影之刃零里那句&quot;没有什么可以代替血肉之躯&quot;。</span></a><a class="item" href="&#x2F;annas-archive-farewell-ai-yigen.html" title="安娜的档案谢幕，大模型无法获得「意根」"><span class="title">安娜的档案谢幕，大模型无法获得「意根」</span><span class="excerpt">安娜的档案宣布大概率终结运营：影子图书馆被 Anthropic 批量下载，另一边它又买书、拆脊、扫描成私有语料。AI 吞下了人类几千年的文字，却仍没有获得《黑神话》说的「意根」。</span></a><a class="item" href="&#x2F;laurel-water-cup.html" title="睿睿的小水杯"><span class="title">睿睿的小水杯</span><span class="excerpt">睿睿的旧水杯有点漏水，我说那是它在哭；我说这杯子买了一年，对你只是一个学年，对它却是一生。她抱着杯子顿住，后来真把这件事写成了作文——词不达意，落点却是真实的愧疚。我反感的那种 AI 腔正好相反：每个词都对，加起来没重量。</span></a><a class="item" href="&#x2F;MSA-MemorySparseAttention.html" title="MSA（Memory Sparse Attention）— 突破 AI 记忆瓶颈的开源方案"><span class="title">MSA（Memory Sparse Attention）— 突破 AI 记忆瓶颈的开源方案</span><span class="excerpt">MSA 把记忆直接嵌入注意力机制本身，而非外挂检索，实现了端到端的长期记忆能力，突破了传统 RAG 的精度上限和 context window 的计算成本瓶颈</span></a></div></section></div>
 
 
   <div class="ai-anno-post-group">
@@ -2201,7 +2201,13 @@ background:var(--block);color:var(--text-p1)}
  * （CSS 规范：子元素写 text-decoration: none 擦不掉父级画的线）。
  * 段内的 <a> / <code> / 头像都会被划到，只能按下面的规则分别处理。
  */
+/*
+ * 整段本身也可点：块元素同样挂了 data-anno-target（见 locate.js），
+ * 点段内空白/正文即打开本段面板；若点中段内 inline 锚点，closest()
+ * 会先命中更近的 mark/头像，天然做到「局部优先」。这里给个手型提示。
+ */
 [data-anno-block] {
+  cursor: pointer;
   text-decoration-line: underline;
   text-decoration-style: dashed;
   text-decoration-color: currentColor;
@@ -2366,6 +2372,39 @@ background:var(--block);color:var(--text-p1)}
 .ai-anno-body > :first-child { margin-top: 0; }
 .ai-anno-body > :last-child { margin-bottom: 0; }
 
+/* 同一面板里合并多条范围批注（如段落 + 段内划词）时，用虚线分隔各条 */
+.ai-anno-section + .ai-anno-section {
+  margin-top: 1em;
+  padding-top: 1em;
+  border-top: 1px dashed color-mix(in srgb, currentColor 15%, transparent);
+}
+
+/* ---------- 面板里的「原文链接」（锚定范围内原有链接被拦截后的跳转出口） ---------- */
+
+.ai-anno-refs {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.4em 0.7em;
+  margin-top: 0.85em;
+  padding-top: 0.65em;
+  border-top: 1px dashed color-mix(in srgb, currentColor 15%, transparent);
+  font-size: 0.82em;
+  line-height: 1.5;
+}
+
+.ai-anno-refs a {
+  color: inherit;
+  text-decoration: underline;
+  text-decoration-style: dotted;
+  text-underline-offset: 0.2em;
+  word-break: break-all;
+}
+
+.ai-anno-refs a:hover {
+  opacity: 0.75;
+}
+
 /* ---------- 面板（移动：底部抽屉 / 桌面：锚点旁悬浮） ---------- */
 
 /*
@@ -2474,6 +2513,7 @@ background:var(--block);color:var(--text-p1)}
  * AI 批注 · 交互（零依赖）
  * ===========================================================================
  * 点锚点 → 打开面板 → 把对应批注的 DOM 搬进去显示。
+ * 一个点击点可同时落在多个范围（如段落里的划词）：面板把命中的几条一起显示。
  *
  * 两套形态，同一份 DOM，靠视口宽度切换：
  *   - 移动（< 768px）：底部抽屉 + 遮罩（模态，锁滚动）
@@ -2500,7 +2540,7 @@ background:var(--block);color:var(--text-p1)}
 
   var nodes = null;         // 面板的 DOM，首次打开时才建
   var lastFocus = null;     // 关闭后把焦点还给谁
-  var currentId = null;     // 当前打开的批注 id
+  var currentKey = null;    // 当前打开的批注组合 key（多个 id 用逗号拼）
   var currentTrigger = null;// 当前锚点，滚动/resize 时靠它重算坐标
   var rafId = 0;            // 重定位的 rAF 节流
 
@@ -2616,22 +2656,64 @@ background:var(--block);color:var(--text-p1)}
   /* 开关                                                                        */
   /* ------------------------------------------------------------------------- */
 
-  function open(id, trigger) {
-    var src = document.getElementById('anno-' + id);
-    if (!src) return;
+  /**
+   * 一个点击点可能同时落在多个批注范围里：
+   *   - 划词 mark 嵌在整段 block 里时，最近的是划词、往外还有整段；
+   *   - 头像/头像组是显式入口，只开它自己那条（不再向外合并）。
+   *
+   * 返回 { anchor, ids }：anchor 用于面板定位，ids 按由近到远（划词在前、整段在后）。
+   */
+  function scopeOf(target) {
+    if (!target || target.nodeType !== 1 || typeof target.closest !== 'function') return null;
+
+    var nearest = target.closest('[data-anno-target]');
+    if (!nearest) return null;
+
+    // 头像/头像组：确定只开该头像对应的那一条
+    if (nearest.matches('.ai-anno-avatar, .ai-anno-avatars')) {
+      var own = nearest.getAttribute('data-anno-target');
+      return own ? { anchor: nearest, ids: [own] } : null;
+    }
+
+    // 普通点击：收集点击点所在的所有批注范围（由近到远）
+    var ids = [];
+    var el = nearest;
+    while (el) {
+      var id = el.getAttribute('data-anno-target');
+      if (id && ids.indexOf(id) === -1) ids.push(id);
+      el = el.parentElement ? el.parentElement.closest('[data-anno-target]') : null;
+    }
+    return ids.length ? { anchor: nearest, ids: ids } : null;
+  }
+
+  function open(ids, trigger) {
+    var frag = document.createDocumentFragment();
+    var found = 0;
+
+    ids.forEach(function (id) {
+      var src = document.getElementById('anno-' + id);
+      if (!src) return;
+
+      // 每条批注包一层 section：多条并排时靠 CSS 分隔线区分来源范围
+      var section = document.createElement('div');
+      section.className = 'ai-anno-section';
+      var child = src.firstChild;
+      while (child) {
+        section.appendChild(child.cloneNode(true));
+        child = child.nextSibling;
+      }
+      frag.appendChild(section);
+      found++;
+    });
+
+    if (!found) return;
 
     var n = build();
     lastFocus = trigger || null;
-    currentId = String(id);
+    currentKey = ids.join(',');
     currentTrigger = trigger || null;
 
     n.body.textContent = '';
-    var frag = document.createDocumentFragment();
-    var child = src.firstChild;
-    while (child) {
-      frag.appendChild(child.cloneNode(true));
-      child = child.nextSibling;
-    }
     n.body.appendChild(frag);
 
     n.sheet.hidden = false;
@@ -2646,7 +2728,7 @@ background:var(--block);color:var(--text-p1)}
     nodes.body.textContent = '';
     resetPosition();
     document.documentElement.style.overflow = '';
-    currentId = null;
+    currentKey = null;
     currentTrigger = null;
     if (lastFocus && typeof lastFocus.focus === 'function') lastFocus.focus();
     lastFocus = null;
@@ -2659,11 +2741,6 @@ background:var(--block);color:var(--text-p1)}
   /* ------------------------------------------------------------------------- */
   /* 事件                                                                        */
   /* ------------------------------------------------------------------------- */
-
-  function triggerOf(target) {
-    if (!target || target.nodeType !== 1 || typeof target.closest !== 'function') return null;
-    return target.closest('[data-anno-target]');
-  }
 
   document.addEventListener('click', function (e) {
     var target = e.target;
@@ -2685,8 +2762,8 @@ background:var(--block);color:var(--text-p1)}
       return;
     }
 
-    var trigger = triggerOf(target);
-    if (!trigger) {
+    var scope = scopeOf(target);
+    if (!scope) {
       // 桌面是非模态面板，点页面空白处即收起
       if (isOpen()) close();
       return;
@@ -2694,9 +2771,9 @@ background:var(--block);color:var(--text-p1)}
 
     // 有 JS：拦掉 <a href="#anno-x"> 的默认跳转，改开面板
     e.preventDefault();
-    var id = trigger.getAttribute('data-anno-target');
-    if (isOpen() && String(id) === currentId) close();   // 再点同一个锚点 = 收起
-    else open(id, trigger);
+    var key = scope.ids.join(',');
+    if (isOpen() && key === currentKey) close();   // 再点同一范围 = 收起
+    else open(scope.ids, scope.anchor);
   });
 
   document.addEventListener('keydown', function (e) {
@@ -2706,14 +2783,12 @@ background:var(--block);color:var(--text-p1)}
     }
     // 锚点是 <a> 或带 role=button 的 span，都要能用键盘打开
     if (e.key !== 'Enter' && e.key !== ' ' && e.key !== 'Spacebar') return;
-    var trigger = e.target && e.target.nodeType === 1
-      && e.target.hasAttribute && e.target.hasAttribute('data-anno-target')
-      ? e.target : null;
-    if (!trigger) return;
+    var scope = scopeOf(e.target);
+    if (!scope || !e.target.hasAttribute || !e.target.hasAttribute('data-anno-target')) return;
     e.preventDefault();
-    var id = trigger.getAttribute('data-anno-target');
-    if (isOpen() && String(id) === currentId) close();
-    else open(id, trigger);
+    var key = scope.ids.join(',');
+    if (isOpen() && key === currentKey) close();
+    else open(scope.ids, e.target);
   });
 
   window.addEventListener('scroll', scheduleLayout, { passive: true });

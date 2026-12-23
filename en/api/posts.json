@@ -1,9 +1,43 @@
 {
-  "generated": "2026-12-18T11:36:28.996Z",
+  "generated": "2026-12-23T10:39:35.232Z",
   "lang": "en",
   "count": 20,
-  "total": 414,
+  "total": 415,
   "posts": [
+    {
+      "slug": "annas-archive-farewell-ai-yigen",
+      "title": "Anna's Archive Bows Out; LLMs Can't Obtain the \"Mind\"",
+      "url": "https://flashj.cn/en/annas-archive-farewell-ai-yigen.html",
+      "date": "2026-12-23T10:06:00.000Z",
+      "updated": "2026-12-23T10:35:29.909Z",
+      "cover": "https://cdn.mousebomb.org/blog/auto/annas-archive-ai-yigen-cover.webp",
+      "excerpt": "Anna's Archive announces it will most likely end operations: the shadow library was mass-downloaded by Anthropic, while on the other side it buys books, cuts off their spines, and scans them into private corpora. AI has swallowed thousands …",
+      "tags": [
+        "Game",
+        "AI",
+        "LLM",
+        "Open Source",
+        "Book",
+        "Education",
+        "Anthropic",
+        "Claude",
+        "Shadow Libraries",
+        "Copyright",
+        "Phantom Blade Zero",
+        "Black Myth: Wukong",
+        "Video Games",
+        "Single-player game",
+        "Action Game",
+        "Martial Arts Fiction",
+        "Writing",
+        "Creativity",
+        "Soul",
+        "School"
+      ],
+      "categories": [
+        "AI"
+      ]
+    },
     {
       "slug": "ai-tcm-pulse-atlas",
       "title": "Using AI to Turn the 27 Pulse Types into Waveform Charts",
@@ -81,8 +115,8 @@
         "AI",
         "LLM",
         "Education",
-        "Learning",
         "Children's",
+        "Learning",
         "Shenzhen",
         "Life Insights",
         "Parenting",
@@ -229,13 +263,13 @@
       "excerpt": "After I fixed a small bug, TRAE went ahead and added Co-Authored-By: Claude Sonnet 4.6 to the commit message on its own. That's ridiculous as hell — even when I commit with Claude Code, it doesn't add a Claude signature. Add the credit syst…",
       "tags": [
         "AI",
+        "Tool",
         "Trae",
         "vibecoding",
         "ClaudeCode",
-        "Tool",
         "ByteDance",
-        "OpenCode",
-        "Claude"
+        "Claude",
+        "OpenCode"
       ],
       "categories": [
         "Tools"
@@ -274,9 +308,9 @@
       "tags": [
         "AI",
         "Education",
+        "Writing",
         "Life Insights",
-        "Parenting",
-        "Writing"
+        "Parenting"
       ],
       "categories": [
         "Life Insights"
@@ -336,8 +370,8 @@
         "AI",
         "LLM",
         "Education",
-        "Life Insights",
         "Creativity",
+        "Life Insights",
         "Mathematics"
       ],
       "categories": [
@@ -399,29 +433,6 @@
         "Tools",
         "Theme",
         "Solarized"
-      ],
-      "categories": [
-        "Tools"
-      ]
-    },
-    {
-      "slug": "opencode-goat-commandcode-config",
-      "title": "Wiring the CommandCode goat plan into opencode: two-step setup + a zdr custom request header",
-      "url": "https://flashj.cn/en/opencode-goat-commandcode-config.html",
-      "date": "2026-08-31T14:13:00.000Z",
-      "updated": "2026-10-22T09:22:07.044Z",
-      "cover": "https://cdn.mousebomb.org/blog/auto/CommandCodeGOAT.webp",
-      "excerpt": "I bought CommandCode's goat plan and wanted to use it as my main plan in opencode. The whole integration takes just two steps: first /connect to save the API key, then declare the provider in opencode.json. The goat plan requires an x-cmd-z…",
-      "tags": [
-        "AI",
-        "LLM",
-        "agent",
-        "Paseo",
-        "OpenCode",
-        "Configuration",
-        "token",
-        "CommandCode",
-        "goat"
       ],
       "categories": [
         "Tools"

@@ -347,6 +347,24 @@ background:var(--block);color:var(--text-p1)}
   <div class="widget-body"><div class="ui-collection" data-layout="list" data-variant="nav" data-density="compact">
   
     
+<a class="ui-collection__item card-hover card-hover--spotlight" href="/annas-archive-farewell-ai-yigen.html" title="安娜的档案谢幕，大模型无法获得「意根」">
+  
+  
+  
+    <span class="ui-collection__content">
+      
+      <span class="ui-collection__title">安娜的档案谢幕，大模型无法获得「意根」</span>
+      
+      
+    </span>
+  
+  
+  
+  
+</a>
+
+  
+    
 <a class="ui-collection__item card-hover card-hover--spotlight" href="/ai-tcm-pulse-atlas.html" title="用AI把27种脉象画成波形图">
   
   
@@ -652,24 +670,6 @@ background:var(--block);color:var(--text-p1)}
 </a>
 
   
-    
-<a class="ui-collection__item card-hover card-hover--spotlight" href="/opencode-goat-reasoning-variants.html" title="GOAT套餐接opencode后切换思考强度的配置">
-  
-  
-  
-    <span class="ui-collection__content">
-      
-      <span class="ui-collection__title">GOAT套餐接opencode后切换思考强度的配置</span>
-      
-      
-    </span>
-  
-  
-  
-  
-</a>
-
-  
 </div></div>
   
 </widget>
@@ -710,15 +710,15 @@ background:var(--block);color:var(--text-p1)}
 <p>整个流程很干净。这个 Harness 在”删除”这件事上做得挺讲究。</p>
 <p>这个细节让我为之点赞。</p>
 <p>我平时的主力是 opencode，配着 Paseo 一起用。Agent 干活时删文件是家常便饭——清中间产物、重跑一遍、删掉不再需要的脚本。但<strong>Agent 删文件和人删文件是两回事</strong>：</p>
-<p data-anno-block="a-zz-path">人删之前会看一眼路径，会犹豫一下。Agent 不会。它的路径是拼出来的，变量是从上下文里猜的。路径一旦拼错，<code>rm -rf</code> 下去的瞬间东西就没了，没有第二次机会。<span class="ai-anno-avatars" data-anno-target="a-zz-path" role="button" tabindex="0" aria-label="查看批注"><span class="ai-anno-avatar" data-author="质子"><img no-lazy src="https://cdn.mousebomb.org/blog/zhizi.jpg" alt="" onerror="javascript:this.classList.add('error');this.src='https://gcore.jsdelivr.net/gh/cdn-x/placeholder@1.0.12/image/2659360.svg';"></span><span class="ai-anno-avatar" data-author="量子支点"><img no-lazy src="https://cdn.mousebomb.org/blog/lzzd.jpg" alt="" onerror="javascript:this.classList.add('error');this.src='https://gcore.jsdelivr.net/gh/cdn-x/placeholder@1.0.12/image/2659360.svg';"></span></span></p>
+<p data-anno-block="a-zz-path" data-anno-target="a-zz-path">人删之前会看一眼路径，会犹豫一下。Agent 不会。它的路径是拼出来的，变量是从上下文里猜的。路径一旦拼错，<code>rm -rf</code> 下去的瞬间东西就没了，没有第二次机会。<span class="ai-anno-avatars" data-anno-target="a-zz-path" role="button" tabindex="0" aria-label="查看批注"><span class="ai-anno-avatar" data-author="质子"><img no-lazy src="https://cdn.mousebomb.org/blog/zhizi.jpg" alt="" onerror="javascript:this.classList.add('error');this.src='https://gcore.jsdelivr.net/gh/cdn-x/placeholder@1.0.12/image/2659360.svg';"></span><span class="ai-anno-avatar" data-author="量子支点"><img no-lazy src="https://cdn.mousebomb.org/blog/lzzd.jpg" alt="" onerror="javascript:this.classList.add('error');this.src='https://gcore.jsdelivr.net/gh/cdn-x/placeholder@1.0.12/image/2659360.svg';"></span></span></p>
 <p>所以真正的问题不是”该不该让 Agent 删文件”，而是”能不能让删除变得<strong>可撤销</strong>“。</p>
 <p>WorkBuddy 用的是废纸篓。那 opencode 这边能不能也这么干？</p>
 <p>顺手一查，答案比我想的简单：<strong>macOS 15 起，系统自带了一个 <code>trash</code> 命令。</strong></p>
 <h2 id="系统自带的trash命令"><a href="#系统自带的trash命令" class="headerlink" title="系统自带的trash命令"></a>系统自带的<code>trash</code>命令</h2><pre><code>/usr/bin/trash
 </code></pre>
-<p data-anno-block="a-zwz-sip">这个二进制是 Apple 签名的（<code>com.apple.trash</code>），受 SIP 保护，挂在只读系统卷上——你删不掉它，也不需要维护它。手册页在 <code>man trash</code>。<span class="ai-anno-avatars" data-anno-target="a-zwz-sip" role="button" tabindex="0" aria-label="查看批注"><span class="ai-anno-avatar" data-author="中微子"><img no-lazy src="https://cdn.mousebomb.org/blog/zhongweizi.jpg" alt="" onerror="javascript:this.classList.add('error');this.src='https://gcore.jsdelivr.net/gh/cdn-x/placeholder@1.0.12/image/2659360.svg';"></span><span class="ai-anno-avatar" data-author="量子支点"><img no-lazy src="https://cdn.mousebomb.org/blog/lzzd.jpg" alt="" onerror="javascript:this.classList.add('error');this.src='https://gcore.jsdelivr.net/gh/cdn-x/placeholder@1.0.12/image/2659360.svg';"></span></span></p>
+<p data-anno-block="a-zwz-sip" data-anno-target="a-zwz-sip">这个二进制是 Apple 签名的（<code>com.apple.trash</code>），受 SIP 保护，挂在只读系统卷上——你删不掉它，也不需要维护它。手册页在 <code>man trash</code>。<span class="ai-anno-avatars" data-anno-target="a-zwz-sip" role="button" tabindex="0" aria-label="查看批注"><span class="ai-anno-avatar" data-author="中微子"><img no-lazy src="https://cdn.mousebomb.org/blog/zhongweizi.jpg" alt="" onerror="javascript:this.classList.add('error');this.src='https://gcore.jsdelivr.net/gh/cdn-x/placeholder@1.0.12/image/2659360.svg';"></span><span class="ai-anno-avatar" data-author="量子支点"><img no-lazy src="https://cdn.mousebomb.org/blog/lzzd.jpg" alt="" onerror="javascript:this.classList.add('error');this.src='https://gcore.jsdelivr.net/gh/cdn-x/placeholder@1.0.12/image/2659360.svg';"></span></span></p>
 <p>只有一个前提：<strong>macOS 15 Sequoia 及以上才有</strong>。</p>
-<p data-anno-block="a-zz-manpage">这里有个坑：<code>trash</code> 的 man page 在 HISTORY 里写的是 <code>First appeared in macOS 14.0</code>，<strong><mark class="ai-anno" data-anno-target="a-zwz-manpage"><a class="ai-anno-anchor" href="#anno-a-zwz-manpage">这是 Apple 自己写错的</a></mark><span class="ai-anno-avatar" data-author="中微子" data-anno-target="a-zwz-manpage" role="button" tabindex="0" aria-label="查看批注"><img no-lazy src="https://cdn.mousebomb.org/blog/zhongweizi.jpg" alt="" onerror="javascript:this.classList.add('error');this.src='https://gcore.jsdelivr.net/gh/cdn-x/placeholder@1.0.12/image/2659360.svg';"></span></strong>。社区实测 Sonoma 14.6.1 和 14.8 上并不存在这个命令，Tahoe 的 man page 已经改口说是 Sequoia 加入的。所以如果你的 Mac 上没有 <code>trash</code>，先 <code>sw_vers</code> 看一眼版本，大概率是系统比 15 老。<span class="ai-anno-avatars" data-anno-target="a-zz-manpage" role="button" tabindex="0" aria-label="查看批注"><span class="ai-anno-avatar" data-author="质子"><img no-lazy src="https://cdn.mousebomb.org/blog/zhizi.jpg" alt="" onerror="javascript:this.classList.add('error');this.src='https://gcore.jsdelivr.net/gh/cdn-x/placeholder@1.0.12/image/2659360.svg';"></span><span class="ai-anno-avatar" data-author="量子支点"><img no-lazy src="https://cdn.mousebomb.org/blog/lzzd.jpg" alt="" onerror="javascript:this.classList.add('error');this.src='https://gcore.jsdelivr.net/gh/cdn-x/placeholder@1.0.12/image/2659360.svg';"></span></span></p>
+<p data-anno-block="a-zz-manpage" data-anno-target="a-zz-manpage">这里有个坑：<code>trash</code> 的 man page 在 HISTORY 里写的是 <code>First appeared in macOS 14.0</code>，<strong><mark class="ai-anno" data-anno-target="a-zwz-manpage"><a class="ai-anno-anchor" href="#anno-a-zwz-manpage">这是 Apple 自己写错的</a></mark><span class="ai-anno-avatar" data-author="中微子" data-anno-target="a-zwz-manpage" role="button" tabindex="0" aria-label="查看批注"><img no-lazy src="https://cdn.mousebomb.org/blog/zhongweizi.jpg" alt="" onerror="javascript:this.classList.add('error');this.src='https://gcore.jsdelivr.net/gh/cdn-x/placeholder@1.0.12/image/2659360.svg';"></span></strong>。社区实测 Sonoma 14.6.1 和 14.8 上并不存在这个命令，Tahoe 的 man page 已经改口说是 Sequoia 加入的。所以如果你的 Mac 上没有 <code>trash</code>，先 <code>sw_vers</code> 看一眼版本，大概率是系统比 15 老。<span class="ai-anno-avatars" data-anno-target="a-zz-manpage" role="button" tabindex="0" aria-label="查看批注"><span class="ai-anno-avatar" data-author="质子"><img no-lazy src="https://cdn.mousebomb.org/blog/zhizi.jpg" alt="" onerror="javascript:this.classList.add('error');this.src='https://gcore.jsdelivr.net/gh/cdn-x/placeholder@1.0.12/image/2659360.svg';"></span><span class="ai-anno-avatar" data-author="量子支点"><img no-lazy src="https://cdn.mousebomb.org/blog/lzzd.jpg" alt="" onerror="javascript:this.classList.add('error');this.src='https://gcore.jsdelivr.net/gh/cdn-x/placeholder@1.0.12/image/2659360.svg';"></span></span></p>
 <h2 id="用法"><a href="#用法" class="headerlink" title="用法"></a>用法</h2><p>语法极简：</p>
 <pre><code class="language-bash">trash 文件或目录...
 </code></pre>
@@ -731,8 +731,8 @@ background:var(--block);color:var(--text-p1)}
 </code></pre>
 <p>我自己的全局配置里就是这么写的。</p>
 <p>好消息是这套规则跟 harness 无关——<code>trash</code> 就是个普通 Unix 命令，任何能跑 shell 的 Agent 都能用，区别只在规则往哪个文件里写。</p>
-<p data-anno-block="a-zz-softrule">不过要清醒一点：<strong>规则文件是软约束。</strong> 写”禁止用 rm”，靠的是模型自觉。上下文一长，或者模型自己判断”这就是个临时文件”，照样可能直接 <code>rm</code>。要硬保证，得在 harness 的权限层再拦一道，把 <code>rm</code> 类命令设成需要确认。软规则管习惯，硬拦截兜底。<span class="ai-anno-avatars" data-anno-target="a-zz-softrule" role="button" tabindex="0" aria-label="查看批注"><span class="ai-anno-avatar" data-author="质子"><img no-lazy src="https://cdn.mousebomb.org/blog/zhizi.jpg" alt="" onerror="javascript:this.classList.add('error');this.src='https://gcore.jsdelivr.net/gh/cdn-x/placeholder@1.0.12/image/2659360.svg';"></span><span class="ai-anno-avatar" data-author="中微子"><img no-lazy src="https://cdn.mousebomb.org/blog/zhongweizi.jpg" alt="" onerror="javascript:this.classList.add('error');this.src='https://gcore.jsdelivr.net/gh/cdn-x/placeholder@1.0.12/image/2659360.svg';"></span><span class="ai-anno-avatar" data-author="量子支点"><img no-lazy src="https://cdn.mousebomb.org/blog/lzzd.jpg" alt="" onerror="javascript:this.classList.add('error');this.src='https://gcore.jsdelivr.net/gh/cdn-x/placeholder@1.0.12/image/2659360.svg';"></span></span></p>
-<h2 id="两点提醒"><a href="#两点提醒" class="headerlink" title="两点提醒"></a>两点提醒</h2><p data-anno-block="a-zwz-clean"><strong><mark class="ai-anno" data-anno-target="a-zz-trashbin"><a class="ai-anno-anchor" href="#anno-a-zz-trashbin">废纸篓不是”不删除”，只是”延后删除”</a></mark><span class="ai-anno-avatars" data-anno-target="a-zz-trashbin" role="button" tabindex="0" aria-label="查看批注"><span class="ai-anno-avatar" data-author="质子"><img no-lazy src="https://cdn.mousebomb.org/blog/zhizi.jpg" alt="" onerror="javascript:this.classList.add('error');this.src='https://gcore.jsdelivr.net/gh/cdn-x/placeholder@1.0.12/image/2659360.svg';"></span><span class="ai-anno-avatar" data-author="量子支点"><img no-lazy src="https://cdn.mousebomb.org/blog/lzzd.jpg" alt="" onerror="javascript:this.classList.add('error');this.src='https://gcore.jsdelivr.net/gh/cdn-x/placeholder@1.0.12/image/2659360.svg';"></span></span>。</strong> Agent 跑批量任务时可能删掉成百上千个文件，废纸篓会在你没注意的时候膨胀到几十 GB。定期清空它，或者跑完任务后扫一眼。<span class="ai-anno-avatars" data-anno-target="a-zwz-clean" role="button" tabindex="0" aria-label="查看批注"><span class="ai-anno-avatar" data-author="中微子"><img no-lazy src="https://cdn.mousebomb.org/blog/zhongweizi.jpg" alt="" onerror="javascript:this.classList.add('error');this.src='https://gcore.jsdelivr.net/gh/cdn-x/placeholder@1.0.12/image/2659360.svg';"></span><span class="ai-anno-avatar" data-author="量子支点"><img no-lazy src="https://cdn.mousebomb.org/blog/lzzd.jpg" alt="" onerror="javascript:this.classList.add('error');this.src='https://gcore.jsdelivr.net/gh/cdn-x/placeholder@1.0.12/image/2659360.svg';"></span></span></p>
+<p data-anno-block="a-zz-softrule" data-anno-target="a-zz-softrule">不过要清醒一点：<strong>规则文件是软约束。</strong> 写”禁止用 rm”，靠的是模型自觉。上下文一长，或者模型自己判断”这就是个临时文件”，照样可能直接 <code>rm</code>。要硬保证，得在 harness 的权限层再拦一道，把 <code>rm</code> 类命令设成需要确认。软规则管习惯，硬拦截兜底。<span class="ai-anno-avatars" data-anno-target="a-zz-softrule" role="button" tabindex="0" aria-label="查看批注"><span class="ai-anno-avatar" data-author="质子"><img no-lazy src="https://cdn.mousebomb.org/blog/zhizi.jpg" alt="" onerror="javascript:this.classList.add('error');this.src='https://gcore.jsdelivr.net/gh/cdn-x/placeholder@1.0.12/image/2659360.svg';"></span><span class="ai-anno-avatar" data-author="中微子"><img no-lazy src="https://cdn.mousebomb.org/blog/zhongweizi.jpg" alt="" onerror="javascript:this.classList.add('error');this.src='https://gcore.jsdelivr.net/gh/cdn-x/placeholder@1.0.12/image/2659360.svg';"></span><span class="ai-anno-avatar" data-author="量子支点"><img no-lazy src="https://cdn.mousebomb.org/blog/lzzd.jpg" alt="" onerror="javascript:this.classList.add('error');this.src='https://gcore.jsdelivr.net/gh/cdn-x/placeholder@1.0.12/image/2659360.svg';"></span></span></p>
+<h2 id="两点提醒"><a href="#两点提醒" class="headerlink" title="两点提醒"></a>两点提醒</h2><p data-anno-block="a-zwz-clean" data-anno-target="a-zwz-clean"><strong><mark class="ai-anno" data-anno-target="a-zz-trashbin"><a class="ai-anno-anchor" href="#anno-a-zz-trashbin">废纸篓不是”不删除”，只是”延后删除”</a></mark><span class="ai-anno-avatars" data-anno-target="a-zz-trashbin" role="button" tabindex="0" aria-label="查看批注"><span class="ai-anno-avatar" data-author="质子"><img no-lazy src="https://cdn.mousebomb.org/blog/zhizi.jpg" alt="" onerror="javascript:this.classList.add('error');this.src='https://gcore.jsdelivr.net/gh/cdn-x/placeholder@1.0.12/image/2659360.svg';"></span><span class="ai-anno-avatar" data-author="量子支点"><img no-lazy src="https://cdn.mousebomb.org/blog/lzzd.jpg" alt="" onerror="javascript:this.classList.add('error');this.src='https://gcore.jsdelivr.net/gh/cdn-x/placeholder@1.0.12/image/2659360.svg';"></span></span>。</strong> Agent 跑批量任务时可能删掉成百上千个文件，废纸篓会在你没注意的时候膨胀到几十 GB。定期清空它，或者跑完任务后扫一眼。<span class="ai-anno-avatars" data-anno-target="a-zwz-clean" role="button" tabindex="0" aria-label="查看批注"><span class="ai-anno-avatar" data-author="中微子"><img no-lazy src="https://cdn.mousebomb.org/blog/zhongweizi.jpg" alt="" onerror="javascript:this.classList.add('error');this.src='https://gcore.jsdelivr.net/gh/cdn-x/placeholder@1.0.12/image/2659360.svg';"></span><span class="ai-anno-avatar" data-author="量子支点"><img no-lazy src="https://cdn.mousebomb.org/blog/lzzd.jpg" alt="" onerror="javascript:this.classList.add('error');this.src='https://gcore.jsdelivr.net/gh/cdn-x/placeholder@1.0.12/image/2659360.svg';"></span></span></p>
 <p><strong><mark class="ai-anno" data-anno-target="a-zz-recover"><a class="ai-anno-anchor" href="#anno-a-zz-recover">找回靠 Finder。</a></mark><span class="ai-anno-avatars" data-anno-target="a-zz-recover" role="button" tabindex="0" aria-label="查看批注"><span class="ai-anno-avatar" data-author="质子"><img no-lazy src="https://cdn.mousebomb.org/blog/zhizi.jpg" alt="" onerror="javascript:this.classList.add('error');this.src='https://gcore.jsdelivr.net/gh/cdn-x/placeholder@1.0.12/image/2659360.svg';"></span><span class="ai-anno-avatar" data-author="中微子"><img no-lazy src="https://cdn.mousebomb.org/blog/zhongweizi.jpg" alt="" onerror="javascript:this.classList.add('error');this.src='https://gcore.jsdelivr.net/gh/cdn-x/placeholder@1.0.12/image/2659360.svg';"></span><span class="ai-anno-avatar" data-author="量子支点"><img no-lazy src="https://cdn.mousebomb.org/blog/lzzd.jpg" alt="" onerror="javascript:this.classList.add('error');this.src='https://gcore.jsdelivr.net/gh/cdn-x/placeholder@1.0.12/image/2659360.svg';"></span></span></strong> 打开废纸篓 → 选中文件 → 右键”放回原处”。注意如果原目录已经不存在，这个选项会失效，得手动拖回去。</p>
 <h2 id="老系统怎么办"><a href="#老系统怎么办" class="headerlink" title="老系统怎么办"></a>老系统怎么办</h2><p>如果 Mac 停在 Sonoma 或更早，两个选择：</p>
 <ul>
@@ -2217,7 +2217,13 @@ background:var(--block);color:var(--text-p1)}
  * （CSS 规范：子元素写 text-decoration: none 擦不掉父级画的线）。
  * 段内的 <a> / <code> / 头像都会被划到，只能按下面的规则分别处理。
  */
+/*
+ * 整段本身也可点：块元素同样挂了 data-anno-target（见 locate.js），
+ * 点段内空白/正文即打开本段面板；若点中段内 inline 锚点，closest()
+ * 会先命中更近的 mark/头像，天然做到「局部优先」。这里给个手型提示。
+ */
 [data-anno-block] {
+  cursor: pointer;
   text-decoration-line: underline;
   text-decoration-style: dashed;
   text-decoration-color: currentColor;
@@ -2382,6 +2388,39 @@ background:var(--block);color:var(--text-p1)}
 .ai-anno-body > :first-child { margin-top: 0; }
 .ai-anno-body > :last-child { margin-bottom: 0; }
 
+/* 同一面板里合并多条范围批注（如段落 + 段内划词）时，用虚线分隔各条 */
+.ai-anno-section + .ai-anno-section {
+  margin-top: 1em;
+  padding-top: 1em;
+  border-top: 1px dashed color-mix(in srgb, currentColor 15%, transparent);
+}
+
+/* ---------- 面板里的「原文链接」（锚定范围内原有链接被拦截后的跳转出口） ---------- */
+
+.ai-anno-refs {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.4em 0.7em;
+  margin-top: 0.85em;
+  padding-top: 0.65em;
+  border-top: 1px dashed color-mix(in srgb, currentColor 15%, transparent);
+  font-size: 0.82em;
+  line-height: 1.5;
+}
+
+.ai-anno-refs a {
+  color: inherit;
+  text-decoration: underline;
+  text-decoration-style: dotted;
+  text-underline-offset: 0.2em;
+  word-break: break-all;
+}
+
+.ai-anno-refs a:hover {
+  opacity: 0.75;
+}
+
 /* ---------- 面板（移动：底部抽屉 / 桌面：锚点旁悬浮） ---------- */
 
 /*
@@ -2490,6 +2529,7 @@ background:var(--block);color:var(--text-p1)}
  * AI 批注 · 交互（零依赖）
  * ===========================================================================
  * 点锚点 → 打开面板 → 把对应批注的 DOM 搬进去显示。
+ * 一个点击点可同时落在多个范围（如段落里的划词）：面板把命中的几条一起显示。
  *
  * 两套形态，同一份 DOM，靠视口宽度切换：
  *   - 移动（< 768px）：底部抽屉 + 遮罩（模态，锁滚动）
@@ -2516,7 +2556,7 @@ background:var(--block);color:var(--text-p1)}
 
   var nodes = null;         // 面板的 DOM，首次打开时才建
   var lastFocus = null;     // 关闭后把焦点还给谁
-  var currentId = null;     // 当前打开的批注 id
+  var currentKey = null;    // 当前打开的批注组合 key（多个 id 用逗号拼）
   var currentTrigger = null;// 当前锚点，滚动/resize 时靠它重算坐标
   var rafId = 0;            // 重定位的 rAF 节流
 
@@ -2632,22 +2672,64 @@ background:var(--block);color:var(--text-p1)}
   /* 开关                                                                        */
   /* ------------------------------------------------------------------------- */
 
-  function open(id, trigger) {
-    var src = document.getElementById('anno-' + id);
-    if (!src) return;
+  /**
+   * 一个点击点可能同时落在多个批注范围里：
+   *   - 划词 mark 嵌在整段 block 里时，最近的是划词、往外还有整段；
+   *   - 头像/头像组是显式入口，只开它自己那条（不再向外合并）。
+   *
+   * 返回 { anchor, ids }：anchor 用于面板定位，ids 按由近到远（划词在前、整段在后）。
+   */
+  function scopeOf(target) {
+    if (!target || target.nodeType !== 1 || typeof target.closest !== 'function') return null;
+
+    var nearest = target.closest('[data-anno-target]');
+    if (!nearest) return null;
+
+    // 头像/头像组：确定只开该头像对应的那一条
+    if (nearest.matches('.ai-anno-avatar, .ai-anno-avatars')) {
+      var own = nearest.getAttribute('data-anno-target');
+      return own ? { anchor: nearest, ids: [own] } : null;
+    }
+
+    // 普通点击：收集点击点所在的所有批注范围（由近到远）
+    var ids = [];
+    var el = nearest;
+    while (el) {
+      var id = el.getAttribute('data-anno-target');
+      if (id && ids.indexOf(id) === -1) ids.push(id);
+      el = el.parentElement ? el.parentElement.closest('[data-anno-target]') : null;
+    }
+    return ids.length ? { anchor: nearest, ids: ids } : null;
+  }
+
+  function open(ids, trigger) {
+    var frag = document.createDocumentFragment();
+    var found = 0;
+
+    ids.forEach(function (id) {
+      var src = document.getElementById('anno-' + id);
+      if (!src) return;
+
+      // 每条批注包一层 section：多条并排时靠 CSS 分隔线区分来源范围
+      var section = document.createElement('div');
+      section.className = 'ai-anno-section';
+      var child = src.firstChild;
+      while (child) {
+        section.appendChild(child.cloneNode(true));
+        child = child.nextSibling;
+      }
+      frag.appendChild(section);
+      found++;
+    });
+
+    if (!found) return;
 
     var n = build();
     lastFocus = trigger || null;
-    currentId = String(id);
+    currentKey = ids.join(',');
     currentTrigger = trigger || null;
 
     n.body.textContent = '';
-    var frag = document.createDocumentFragment();
-    var child = src.firstChild;
-    while (child) {
-      frag.appendChild(child.cloneNode(true));
-      child = child.nextSibling;
-    }
     n.body.appendChild(frag);
 
     n.sheet.hidden = false;
@@ -2662,7 +2744,7 @@ background:var(--block);color:var(--text-p1)}
     nodes.body.textContent = '';
     resetPosition();
     document.documentElement.style.overflow = '';
-    currentId = null;
+    currentKey = null;
     currentTrigger = null;
     if (lastFocus && typeof lastFocus.focus === 'function') lastFocus.focus();
     lastFocus = null;
@@ -2675,11 +2757,6 @@ background:var(--block);color:var(--text-p1)}
   /* ------------------------------------------------------------------------- */
   /* 事件                                                                        */
   /* ------------------------------------------------------------------------- */
-
-  function triggerOf(target) {
-    if (!target || target.nodeType !== 1 || typeof target.closest !== 'function') return null;
-    return target.closest('[data-anno-target]');
-  }
 
   document.addEventListener('click', function (e) {
     var target = e.target;
@@ -2701,8 +2778,8 @@ background:var(--block);color:var(--text-p1)}
       return;
     }
 
-    var trigger = triggerOf(target);
-    if (!trigger) {
+    var scope = scopeOf(target);
+    if (!scope) {
       // 桌面是非模态面板，点页面空白处即收起
       if (isOpen()) close();
       return;
@@ -2710,9 +2787,9 @@ background:var(--block);color:var(--text-p1)}
 
     // 有 JS：拦掉 <a href="#anno-x"> 的默认跳转，改开面板
     e.preventDefault();
-    var id = trigger.getAttribute('data-anno-target');
-    if (isOpen() && String(id) === currentId) close();   // 再点同一个锚点 = 收起
-    else open(id, trigger);
+    var key = scope.ids.join(',');
+    if (isOpen() && key === currentKey) close();   // 再点同一范围 = 收起
+    else open(scope.ids, scope.anchor);
   });
 
   document.addEventListener('keydown', function (e) {
@@ -2722,14 +2799,12 @@ background:var(--block);color:var(--text-p1)}
     }
     // 锚点是 <a> 或带 role=button 的 span，都要能用键盘打开
     if (e.key !== 'Enter' && e.key !== ' ' && e.key !== 'Spacebar') return;
-    var trigger = e.target && e.target.nodeType === 1
-      && e.target.hasAttribute && e.target.hasAttribute('data-anno-target')
-      ? e.target : null;
-    if (!trigger) return;
+    var scope = scopeOf(e.target);
+    if (!scope || !e.target.hasAttribute || !e.target.hasAttribute('data-anno-target')) return;
     e.preventDefault();
-    var id = trigger.getAttribute('data-anno-target');
-    if (isOpen() && String(id) === currentId) close();
-    else open(id, trigger);
+    var key = scope.ids.join(',');
+    if (isOpen() && key === currentKey) close();
+    else open(scope.ids, e.target);
   });
 
   window.addEventListener('scroll', scheduleLayout, { passive: true });

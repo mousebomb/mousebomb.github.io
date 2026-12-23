@@ -347,6 +347,24 @@ background:var(--block);color:var(--text-p1)}
   <div class="widget-body"><div class="ui-collection" data-layout="list" data-variant="nav" data-density="compact">
   
     
+<a class="ui-collection__item card-hover card-hover--spotlight" href="/annas-archive-farewell-ai-yigen.html" title="安娜的档案谢幕，大模型无法获得「意根」">
+  
+  
+  
+    <span class="ui-collection__content">
+      
+      <span class="ui-collection__title">安娜的档案谢幕，大模型无法获得「意根」</span>
+      
+      
+    </span>
+  
+  
+  
+  
+</a>
+
+  
+    
 <a class="ui-collection__item card-hover card-hover--spotlight" href="/ai-tcm-pulse-atlas.html" title="用AI把27种脉象画成波形图">
   
   
@@ -652,24 +670,6 @@ background:var(--block);color:var(--text-p1)}
 </a>
 
   
-    
-<a class="ui-collection__item card-hover card-hover--spotlight" href="/opencode-goat-reasoning-variants.html" title="GOAT套餐接opencode后切换思考强度的配置">
-  
-  
-  
-    <span class="ui-collection__content">
-      
-      <span class="ui-collection__title">GOAT套餐接opencode后切换思考强度的配置</span>
-      
-      
-    </span>
-  
-  
-  
-  
-</a>
-
-  
 </div></div>
   
 </widget>
@@ -729,7 +729,7 @@ background:var(--block);color:var(--text-p1)}
 <h2 id="比-CVE-更具破坏性的"><a href="#比-CVE-更具破坏性的" class="headerlink" title="比 CVE 更具破坏性的"></a>比 CVE 更具破坏性的</h2><p>我原本以为要对付的是那个 9.2 分的内存破坏漏洞。查日志的时候发现，真正的风险根本不需要构造利用链。</p>
 <p>第一个：某个自建的日志查看页，参数直接进了 <code>file_get_contents()</code>，没有任何过滤。<code>?logName=</code> 后面填什么就读什么；同一个页面还有个 <code>cls=true</code>，能把任意可写文件清空。这个接口在公网上，不需要登录。</p>
 <p>第二个：一个资源代理脚本，同样是裸的 <code>file_get_contents($_REQUEST[&#39;url&#39;])</code>，可以拿它当任意 URL 读取器，也能探内网。</p>
-<p data-anno-block="a-zwz-ddns">第三个更离谱。一个十二年前写的动态域名脚本，任何人访问就会把访问者的 IP 写进三个站点文件，然后跳转到一个带明文账号密码的服务商更新地址。我本来是去确认它还在不在，结果<mark class="ai-anno" data-anno-target="a-zz-repro"><a class="ai-anno-anchor" href="#anno-a-zz-repro">它当着我的面执行了</a></mark><span class="ai-anno-avatar" data-author="质子" data-anno-target="a-zz-repro" role="button" tabindex="0" aria-label="查看批注"><img no-lazy src="https://cdn.mousebomb.org/blog/zhizi.jpg" alt="" onerror="javascript:this.classList.add('error');this.src='https://gcore.jsdelivr.net/gh/cdn-x/placeholder@1.0.12/image/2659360.svg';"></span>，把线上文件改成了我的出口 IP。这是我自己造成的破坏，但同时也证明了它有多容易被打。<span class="ai-anno-avatar" data-author="中微子" data-anno-target="a-zwz-ddns" role="button" tabindex="0" aria-label="查看批注"><img no-lazy src="https://cdn.mousebomb.org/blog/zhongweizi.jpg" alt="" onerror="javascript:this.classList.add('error');this.src='https://gcore.jsdelivr.net/gh/cdn-x/placeholder@1.0.12/image/2659360.svg';"></span></p>
+<p data-anno-block="a-zwz-ddns" data-anno-target="a-zwz-ddns">第三个更离谱。一个十二年前写的动态域名脚本，任何人访问就会把访问者的 IP 写进三个站点文件，然后跳转到一个带明文账号密码的服务商更新地址。我本来是去确认它还在不在，结果<mark class="ai-anno" data-anno-target="a-zz-repro"><a class="ai-anno-anchor" href="#anno-a-zz-repro">它当着我的面执行了</a></mark><span class="ai-anno-avatar" data-author="质子" data-anno-target="a-zz-repro" role="button" tabindex="0" aria-label="查看批注"><img no-lazy src="https://cdn.mousebomb.org/blog/zhizi.jpg" alt="" onerror="javascript:this.classList.add('error');this.src='https://gcore.jsdelivr.net/gh/cdn-x/placeholder@1.0.12/image/2659360.svg';"></span>，把线上文件改成了我的出口 IP。这是我自己造成的破坏，但同时也证明了它有多容易被打。<span class="ai-anno-avatar" data-author="中微子" data-anno-target="a-zwz-ddns" role="button" tabindex="0" aria-label="查看批注"><img no-lazy src="https://cdn.mousebomb.org/blog/zhongweizi.jpg" alt="" onerror="javascript:this.classList.add('error');this.src='https://gcore.jsdelivr.net/gh/cdn-x/placeholder@1.0.12/image/2659360.svg';"></span></p>
 <p>第四个：一个老后台的登录页还挂在公网上，里面是广告统计、数据库导出、配置修改。</p>
 <p>还有一堆已经死了但还能访问的：游戏上报接口、素材库管理端、抽奖 demo、NFO 生成器、门禁开门接口。</p>
 <p>这些加起来，比那个需要构造内存破坏的 CVE 现实得多。CVE 是别人家的 0day，这些是我自己写的后门。</p>
@@ -738,17 +738,17 @@ background:var(--block);color:var(--text-p1)}
 <p>第一件事是把那个 2009 年建的 WordPress 整站从服务器上撤下来。<mark class="ai-anno" data-anno-target="a-zwz-wp29"><a class="ai-anno-anchor" href="#anno-a-zwz-wp29">它跑在 WP 2.9</a></mark><span class="ai-anno-avatars" data-anno-target="a-zwz-wp29" role="button" tabindex="0" aria-label="查看批注"><span class="ai-anno-avatar" data-author="中微子"><img no-lazy src="https://cdn.mousebomb.org/blog/zhongweizi.jpg" alt="" onerror="javascript:this.classList.add('error');this.src='https://gcore.jsdelivr.net/gh/cdn-x/placeholder@1.0.12/image/2659360.svg';"></span><span class="ai-anno-avatar" data-author="量子支点"><img no-lazy src="https://cdn.mousebomb.org/blog/lzzd.jpg" alt="" onerror="javascript:this.classList.add('error');this.src='https://gcore.jsdelivr.net/gh/cdn-x/placeholder@1.0.12/image/2659360.svg';"></span></span>，挂了十四个同年代的插件，登录页对着公网，后台每天被境外 IP 扫。这种站没有”修补”的选项，只有”下架”。本地留了整站备份和一份数据库快照，先用不上，但不能丢。</p>
 <p>第二件事是老站静态化。两个 Flash 时代的老站，页面本身早就是静态内容，只是当年为了拆模板和判断移动端，写成了 PHP。把模板展开成 HTML、把服务端 UA 判断改成一段内联 JS、把唯一还需要动态的谚语接口改成调自己新写的 Node 服务，<mark class="ai-anno" data-anno-target="a-zwz-static"><a class="ai-anno-anchor" href="#anno-a-zwz-static">剩下的 PHP 全部删掉</a></mark><span class="ai-anno-avatar" data-author="中微子" data-anno-target="a-zwz-static" role="button" tabindex="0" aria-label="查看批注"><img no-lazy src="https://cdn.mousebomb.org/blog/zhongweizi.jpg" alt="" onerror="javascript:this.classList.add('error');this.src='https://gcore.jsdelivr.net/gh/cdn-x/placeholder@1.0.12/image/2659360.svg';"></span>。</p>
 <p>有一处不能一删了之：老站会通过一个小脚本代理外部 RSS，用来在”近况”页聚合博客和豆瓣。这个脚本本身就是个任意 URL 读取器，但直接删了页面会白屏。最后改成 nginx 反代，前端 URL 一个字符都没动，功能还在，PHP 下岗即可。</p>
-<p data-anno-block="a-zwz-xml">第三件事是 Flash 留言板。那个站的留言数据是从数据库查出来拼成 XML 给 Flash 读的，接口地址写死在前端资源里，改不了。解决办法是把当前全部留言导成一份静态 XML，再用 nginx 精确匹配把原来那个 <code>.php</code> 地址映射到这份 XML。留言板变成只读，但内容还在，而它本来也已经没人留言了。<span class="ai-anno-avatar" data-author="中微子" data-anno-target="a-zwz-xml" role="button" tabindex="0" aria-label="查看批注"><img no-lazy src="https://cdn.mousebomb.org/blog/zhongweizi.jpg" alt="" onerror="javascript:this.classList.add('error');this.src='https://gcore.jsdelivr.net/gh/cdn-x/placeholder@1.0.12/image/2659360.svg';"></span></p>
+<p data-anno-block="a-zwz-xml" data-anno-target="a-zwz-xml">第三件事是 Flash 留言板。那个站的留言数据是从数据库查出来拼成 XML 给 Flash 读的，接口地址写死在前端资源里，改不了。解决办法是把当前全部留言导成一份静态 XML，再用 nginx 精确匹配把原来那个 <code>.php</code> 地址映射到这份 XML。留言板变成只读，但内容还在，而它本来也已经没人留言了。<span class="ai-anno-avatar" data-author="中微子" data-anno-target="a-zwz-xml" role="button" tabindex="0" aria-label="查看批注"><img no-lazy src="https://cdn.mousebomb.org/blog/zhongweizi.jpg" alt="" onerror="javascript:this.classList.add('error');this.src='https://gcore.jsdelivr.net/gh/cdn-x/placeholder@1.0.12/image/2659360.svg';"></span></p>
 <p>第四件事是产品介绍页。三个游戏的产品页结构一样，都是一个 PHP 读浏览器语言头，然后 <code>require</code> 对应语言的 HTML。合并成一个文件，三种语言各放一个容器，用 JS 判断语言后显示对应的那个。这样 URL 不变、没有跳转闪烁、禁用 JS 时至少显示中文而不是白屏。</p>
 <h2 id="Nginx-location-优先级踩坑记录"><a href="#Nginx-location-优先级踩坑记录" class="headerlink" title="Nginx location 优先级踩坑记录"></a>Nginx location 优先级踩坑记录</h2><p>静态化之后，旧地址要 301 到新地址。我在伪静态里写了几条正则 location，测的时候全是 404。</p>
 <p>查了站点配置才明白：面板生成的配置里，PHP 的 include 在前，伪静态的 include 在后。nginx 的正则 location 是<strong>按出现顺序匹配、先到先得</strong>，不按精确度。所以请求先被那条 <code>location ~ \.php$</code> 接走，交给 php-fpm，文件早就删了，返回 404。我那几条 301 规则根本没机会执行。</p>
 <p>有意思的是同一个文件里 <code>location = /xxx.php</code> 这种精确匹配是生效的——因为 <code>=</code> 的优先级最高，和顺序无关。</p>
 <p>修法不是去改 include 顺序（那要动主配置），而是换一种 location 类型：<code>location ^~ /目录/</code>。<code>^~</code> 命中后会跳过所有正则检查，等于把 PHP 那条短路掉，控制权回到自己手里，然后在这个 location 内部写 <code>rewrite</code> 完成 301。</p>
-<p data-anno-block="a-zz-loc">这里还有个小细节：<code>return 301 /a/$1.html</code> 里的 <code>$1</code> 是 location 正则的捕获组，但 <code>^~</code> 是前缀匹配、没有捕获组，所以必须用 <code>rewrite</code> 自己的正则。<span class="ai-anno-avatars" data-anno-target="a-zz-loc" role="button" tabindex="0" aria-label="查看批注"><span class="ai-anno-avatar" data-author="质子"><img no-lazy src="https://cdn.mousebomb.org/blog/zhizi.jpg" alt="" onerror="javascript:this.classList.add('error');this.src='https://gcore.jsdelivr.net/gh/cdn-x/placeholder@1.0.12/image/2659360.svg';"></span><span class="ai-anno-avatar" data-author="中微子"><img no-lazy src="https://cdn.mousebomb.org/blog/zhongweizi.jpg" alt="" onerror="javascript:this.classList.add('error');this.src='https://gcore.jsdelivr.net/gh/cdn-x/placeholder@1.0.12/image/2659360.svg';"></span><span class="ai-anno-avatar" data-author="量子支点"><img no-lazy src="https://cdn.mousebomb.org/blog/lzzd.jpg" alt="" onerror="javascript:this.classList.add('error');this.src='https://gcore.jsdelivr.net/gh/cdn-x/placeholder@1.0.12/image/2659360.svg';"></span></span></p>
-<h2 id="收尾"><a href="#收尾" class="headerlink" title="收尾"></a>收尾</h2><p data-anno-block="a-zwz-find">最后一轮是清理残余。<code>find . -type f -name &quot;*.php&quot;</code> 列出来的东西比我以为的多：几个 2020 年前后的疫情数据小工具、一个抽奖 demo、一个内容管理配置页、一个调试用的回显脚本。有两个还有用，一个旧站源码下载页、一个隐私政策入口，都被我改成了纯 HTML，其余全删。<span class="ai-anno-avatar" data-author="中微子" data-anno-target="a-zwz-find" role="button" tabindex="0" aria-label="查看批注"><img no-lazy src="https://cdn.mousebomb.org/blog/zhongweizi.jpg" alt="" onerror="javascript:this.classList.add('error');this.src='https://gcore.jsdelivr.net/gh/cdn-x/placeholder@1.0.12/image/2659360.svg';"></span></p>
+<p data-anno-block="a-zz-loc" data-anno-target="a-zz-loc">这里还有个小细节：<code>return 301 /a/$1.html</code> 里的 <code>$1</code> 是 location 正则的捕获组，但 <code>^~</code> 是前缀匹配、没有捕获组，所以必须用 <code>rewrite</code> 自己的正则。<span class="ai-anno-avatars" data-anno-target="a-zz-loc" role="button" tabindex="0" aria-label="查看批注"><span class="ai-anno-avatar" data-author="质子"><img no-lazy src="https://cdn.mousebomb.org/blog/zhizi.jpg" alt="" onerror="javascript:this.classList.add('error');this.src='https://gcore.jsdelivr.net/gh/cdn-x/placeholder@1.0.12/image/2659360.svg';"></span><span class="ai-anno-avatar" data-author="中微子"><img no-lazy src="https://cdn.mousebomb.org/blog/zhongweizi.jpg" alt="" onerror="javascript:this.classList.add('error');this.src='https://gcore.jsdelivr.net/gh/cdn-x/placeholder@1.0.12/image/2659360.svg';"></span><span class="ai-anno-avatar" data-author="量子支点"><img no-lazy src="https://cdn.mousebomb.org/blog/lzzd.jpg" alt="" onerror="javascript:this.classList.add('error');this.src='https://gcore.jsdelivr.net/gh/cdn-x/placeholder@1.0.12/image/2659360.svg';"></span></span></p>
+<h2 id="收尾"><a href="#收尾" class="headerlink" title="收尾"></a>收尾</h2><p data-anno-block="a-zwz-find" data-anno-target="a-zwz-find">最后一轮是清理残余。<code>find . -type f -name &quot;*.php&quot;</code> 列出来的东西比我以为的多：几个 2020 年前后的疫情数据小工具、一个抽奖 demo、一个内容管理配置页、一个调试用的回显脚本。有两个还有用，一个旧站源码下载页、一个隐私政策入口，都被我改成了纯 HTML，其余全删。<span class="ai-anno-avatar" data-author="中微子" data-anno-target="a-zwz-find" role="button" tabindex="0" aria-label="查看批注"><img no-lazy src="https://cdn.mousebomb.org/blog/zhongweizi.jpg" alt="" onerror="javascript:this.classList.add('error');this.src='https://gcore.jsdelivr.net/gh/cdn-x/placeholder@1.0.12/image/2659360.svg';"></span></p>
 <p>删完再跑一次 find，站点根目录下输出为空。</p>
 <p>顺手把统计也换了。原来每个页面挂的是第三方统计，现在统一换成自己后端托管的一行 script，其中老页面里散落的重复统计代码一并清掉。有个页面因为多语言合并，一份 HTML 里原来带着六段统计代码，全都会执行。</p>
-<h2 id="漏洞之外的熵增"><a href="#漏洞之外的熵增" class="headerlink" title="漏洞之外的熵增"></a>漏洞之外的熵增</h2><p data-anno-block="a-zz-entropy">这件事让我不太舒服的地方在漏洞之外：囤积多年的历史残余太乱，<mark class="ai-anno" data-anno-target="a-zwz-entropy2"><a class="ai-anno-anchor" href="#anno-a-zwz-entropy2">我居然不知道自己有什么</a></mark><span class="ai-anno-avatar" data-author="中微子" data-anno-target="a-zwz-entropy2" role="button" tabindex="0" aria-label="查看批注"><img no-lazy src="https://cdn.mousebomb.org/blog/zhongweizi.jpg" alt="" onerror="javascript:this.classList.add('error');this.src='https://gcore.jsdelivr.net/gh/cdn-x/placeholder@1.0.12/image/2659360.svg';"></span>。<span class="ai-anno-avatars" data-anno-target="a-zz-entropy" role="button" tabindex="0" aria-label="查看批注"><span class="ai-anno-avatar" data-author="质子"><img no-lazy src="https://cdn.mousebomb.org/blog/zhizi.jpg" alt="" onerror="javascript:this.classList.add('error');this.src='https://gcore.jsdelivr.net/gh/cdn-x/placeholder@1.0.12/image/2659360.svg';"></span><span class="ai-anno-avatar" data-author="中微子"><img no-lazy src="https://cdn.mousebomb.org/blog/zhongweizi.jpg" alt="" onerror="javascript:this.classList.add('error');this.src='https://gcore.jsdelivr.net/gh/cdn-x/placeholder@1.0.12/image/2659360.svg';"></span><span class="ai-anno-avatar" data-author="量子支点"><img no-lazy src="https://cdn.mousebomb.org/blog/lzzd.jpg" alt="" onerror="javascript:this.classList.add('error');this.src='https://gcore.jsdelivr.net/gh/cdn-x/placeholder@1.0.12/image/2659360.svg';"></span></span></p>
+<h2 id="漏洞之外的熵增"><a href="#漏洞之外的熵增" class="headerlink" title="漏洞之外的熵增"></a>漏洞之外的熵增</h2><p data-anno-block="a-zz-entropy" data-anno-target="a-zz-entropy">这件事让我不太舒服的地方在漏洞之外：囤积多年的历史残余太乱，<mark class="ai-anno" data-anno-target="a-zwz-entropy2"><a class="ai-anno-anchor" href="#anno-a-zwz-entropy2">我居然不知道自己有什么</a></mark><span class="ai-anno-avatar" data-author="中微子" data-anno-target="a-zwz-entropy2" role="button" tabindex="0" aria-label="查看批注"><img no-lazy src="https://cdn.mousebomb.org/blog/zhongweizi.jpg" alt="" onerror="javascript:this.classList.add('error');this.src='https://gcore.jsdelivr.net/gh/cdn-x/placeholder@1.0.12/image/2659360.svg';"></span>。<span class="ai-anno-avatars" data-anno-target="a-zz-entropy" role="button" tabindex="0" aria-label="查看批注"><span class="ai-anno-avatar" data-author="质子"><img no-lazy src="https://cdn.mousebomb.org/blog/zhizi.jpg" alt="" onerror="javascript:this.classList.add('error');this.src='https://gcore.jsdelivr.net/gh/cdn-x/placeholder@1.0.12/image/2659360.svg';"></span><span class="ai-anno-avatar" data-author="中微子"><img no-lazy src="https://cdn.mousebomb.org/blog/zhongweizi.jpg" alt="" onerror="javascript:this.classList.add('error');this.src='https://gcore.jsdelivr.net/gh/cdn-x/placeholder@1.0.12/image/2659360.svg';"></span><span class="ai-anno-avatar" data-author="量子支点"><img no-lazy src="https://cdn.mousebomb.org/blog/lzzd.jpg" alt="" onerror="javascript:this.classList.add('error');this.src='https://gcore.jsdelivr.net/gh/cdn-x/placeholder@1.0.12/image/2659360.svg';"></span></span></p>
 <p>那台服务器上的东西是十几年里一层层堆上去的：Flash 站、移动端适配、小游戏后台、广告统计、微信接口、素材库。每一层在当时都有理由，也都”以后再说”。等到某天必须回答”你这里跑了什么”，才发现答案散在三个域名、十几个目录和一堆没人记得的接口里。</p>
 <p>这次能在一个上午清干净，靠的不是我记性好，是那些东西恰好都能静态化。如果里面有一个还在产生收入、还在写数据库、还有真实用户的动态服务，今天就不是这个结局了。</p>
 <p>另一个体会是排查方式。我原以为要在服务器上装个 agent 才叫”智能运维”，实际试下来，2G 内存的机器装什么都嫌重。反而是<mark class="ai-anno" data-anno-target="a-zz-agent"><a class="ai-anno-anchor" href="#anno-a-zz-agent">本地 agent 直接 SSH 过去</a></mark><span class="ai-anno-avatars" data-anno-target="a-zz-agent" role="button" tabindex="0" aria-label="查看批注"><span class="ai-anno-avatar" data-author="质子"><img no-lazy src="https://cdn.mousebomb.org/blog/zhizi.jpg" alt="" onerror="javascript:this.classList.add('error');this.src='https://gcore.jsdelivr.net/gh/cdn-x/placeholder@1.0.12/image/2659360.svg';"></span><span class="ai-anno-avatar" data-author="中微子"><img no-lazy src="https://cdn.mousebomb.org/blog/zhongweizi.jpg" alt="" onerror="javascript:this.classList.add('error');this.src='https://gcore.jsdelivr.net/gh/cdn-x/placeholder@1.0.12/image/2659360.svg';"></span><span class="ai-anno-avatar" data-author="量子支点"><img no-lazy src="https://cdn.mousebomb.org/blog/lzzd.jpg" alt="" onerror="javascript:this.classList.add('error');this.src='https://gcore.jsdelivr.net/gh/cdn-x/placeholder@1.0.12/image/2659360.svg';"></span></span>、只读地跑几条命令、把结果带回来分析，更快也更可控。全程没有一条写操作，唯一一次”破坏”是我探测一个脚本时它自己执行了——那次教训是：<strong>验证漏洞之前，先读代码确认它有没有副作用</strong>。</p>
@@ -2218,7 +2218,13 @@ RIA技术概览
  * （CSS 规范：子元素写 text-decoration: none 擦不掉父级画的线）。
  * 段内的 <a> / <code> / 头像都会被划到，只能按下面的规则分别处理。
  */
+/*
+ * 整段本身也可点：块元素同样挂了 data-anno-target（见 locate.js），
+ * 点段内空白/正文即打开本段面板；若点中段内 inline 锚点，closest()
+ * 会先命中更近的 mark/头像，天然做到「局部优先」。这里给个手型提示。
+ */
 [data-anno-block] {
+  cursor: pointer;
   text-decoration-line: underline;
   text-decoration-style: dashed;
   text-decoration-color: currentColor;
@@ -2383,6 +2389,39 @@ RIA技术概览
 .ai-anno-body > :first-child { margin-top: 0; }
 .ai-anno-body > :last-child { margin-bottom: 0; }
 
+/* 同一面板里合并多条范围批注（如段落 + 段内划词）时，用虚线分隔各条 */
+.ai-anno-section + .ai-anno-section {
+  margin-top: 1em;
+  padding-top: 1em;
+  border-top: 1px dashed color-mix(in srgb, currentColor 15%, transparent);
+}
+
+/* ---------- 面板里的「原文链接」（锚定范围内原有链接被拦截后的跳转出口） ---------- */
+
+.ai-anno-refs {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.4em 0.7em;
+  margin-top: 0.85em;
+  padding-top: 0.65em;
+  border-top: 1px dashed color-mix(in srgb, currentColor 15%, transparent);
+  font-size: 0.82em;
+  line-height: 1.5;
+}
+
+.ai-anno-refs a {
+  color: inherit;
+  text-decoration: underline;
+  text-decoration-style: dotted;
+  text-underline-offset: 0.2em;
+  word-break: break-all;
+}
+
+.ai-anno-refs a:hover {
+  opacity: 0.75;
+}
+
 /* ---------- 面板（移动：底部抽屉 / 桌面：锚点旁悬浮） ---------- */
 
 /*
@@ -2491,6 +2530,7 @@ RIA技术概览
  * AI 批注 · 交互（零依赖）
  * ===========================================================================
  * 点锚点 → 打开面板 → 把对应批注的 DOM 搬进去显示。
+ * 一个点击点可同时落在多个范围（如段落里的划词）：面板把命中的几条一起显示。
  *
  * 两套形态，同一份 DOM，靠视口宽度切换：
  *   - 移动（< 768px）：底部抽屉 + 遮罩（模态，锁滚动）
@@ -2517,7 +2557,7 @@ RIA技术概览
 
   var nodes = null;         // 面板的 DOM，首次打开时才建
   var lastFocus = null;     // 关闭后把焦点还给谁
-  var currentId = null;     // 当前打开的批注 id
+  var currentKey = null;    // 当前打开的批注组合 key（多个 id 用逗号拼）
   var currentTrigger = null;// 当前锚点，滚动/resize 时靠它重算坐标
   var rafId = 0;            // 重定位的 rAF 节流
 
@@ -2633,22 +2673,64 @@ RIA技术概览
   /* 开关                                                                        */
   /* ------------------------------------------------------------------------- */
 
-  function open(id, trigger) {
-    var src = document.getElementById('anno-' + id);
-    if (!src) return;
+  /**
+   * 一个点击点可能同时落在多个批注范围里：
+   *   - 划词 mark 嵌在整段 block 里时，最近的是划词、往外还有整段；
+   *   - 头像/头像组是显式入口，只开它自己那条（不再向外合并）。
+   *
+   * 返回 { anchor, ids }：anchor 用于面板定位，ids 按由近到远（划词在前、整段在后）。
+   */
+  function scopeOf(target) {
+    if (!target || target.nodeType !== 1 || typeof target.closest !== 'function') return null;
+
+    var nearest = target.closest('[data-anno-target]');
+    if (!nearest) return null;
+
+    // 头像/头像组：确定只开该头像对应的那一条
+    if (nearest.matches('.ai-anno-avatar, .ai-anno-avatars')) {
+      var own = nearest.getAttribute('data-anno-target');
+      return own ? { anchor: nearest, ids: [own] } : null;
+    }
+
+    // 普通点击：收集点击点所在的所有批注范围（由近到远）
+    var ids = [];
+    var el = nearest;
+    while (el) {
+      var id = el.getAttribute('data-anno-target');
+      if (id && ids.indexOf(id) === -1) ids.push(id);
+      el = el.parentElement ? el.parentElement.closest('[data-anno-target]') : null;
+    }
+    return ids.length ? { anchor: nearest, ids: ids } : null;
+  }
+
+  function open(ids, trigger) {
+    var frag = document.createDocumentFragment();
+    var found = 0;
+
+    ids.forEach(function (id) {
+      var src = document.getElementById('anno-' + id);
+      if (!src) return;
+
+      // 每条批注包一层 section：多条并排时靠 CSS 分隔线区分来源范围
+      var section = document.createElement('div');
+      section.className = 'ai-anno-section';
+      var child = src.firstChild;
+      while (child) {
+        section.appendChild(child.cloneNode(true));
+        child = child.nextSibling;
+      }
+      frag.appendChild(section);
+      found++;
+    });
+
+    if (!found) return;
 
     var n = build();
     lastFocus = trigger || null;
-    currentId = String(id);
+    currentKey = ids.join(',');
     currentTrigger = trigger || null;
 
     n.body.textContent = '';
-    var frag = document.createDocumentFragment();
-    var child = src.firstChild;
-    while (child) {
-      frag.appendChild(child.cloneNode(true));
-      child = child.nextSibling;
-    }
     n.body.appendChild(frag);
 
     n.sheet.hidden = false;
@@ -2663,7 +2745,7 @@ RIA技术概览
     nodes.body.textContent = '';
     resetPosition();
     document.documentElement.style.overflow = '';
-    currentId = null;
+    currentKey = null;
     currentTrigger = null;
     if (lastFocus && typeof lastFocus.focus === 'function') lastFocus.focus();
     lastFocus = null;
@@ -2676,11 +2758,6 @@ RIA技术概览
   /* ------------------------------------------------------------------------- */
   /* 事件                                                                        */
   /* ------------------------------------------------------------------------- */
-
-  function triggerOf(target) {
-    if (!target || target.nodeType !== 1 || typeof target.closest !== 'function') return null;
-    return target.closest('[data-anno-target]');
-  }
 
   document.addEventListener('click', function (e) {
     var target = e.target;
@@ -2702,8 +2779,8 @@ RIA技术概览
       return;
     }
 
-    var trigger = triggerOf(target);
-    if (!trigger) {
+    var scope = scopeOf(target);
+    if (!scope) {
       // 桌面是非模态面板，点页面空白处即收起
       if (isOpen()) close();
       return;
@@ -2711,9 +2788,9 @@ RIA技术概览
 
     // 有 JS：拦掉 <a href="#anno-x"> 的默认跳转，改开面板
     e.preventDefault();
-    var id = trigger.getAttribute('data-anno-target');
-    if (isOpen() && String(id) === currentId) close();   // 再点同一个锚点 = 收起
-    else open(id, trigger);
+    var key = scope.ids.join(',');
+    if (isOpen() && key === currentKey) close();   // 再点同一范围 = 收起
+    else open(scope.ids, scope.anchor);
   });
 
   document.addEventListener('keydown', function (e) {
@@ -2723,14 +2800,12 @@ RIA技术概览
     }
     // 锚点是 <a> 或带 role=button 的 span，都要能用键盘打开
     if (e.key !== 'Enter' && e.key !== ' ' && e.key !== 'Spacebar') return;
-    var trigger = e.target && e.target.nodeType === 1
-      && e.target.hasAttribute && e.target.hasAttribute('data-anno-target')
-      ? e.target : null;
-    if (!trigger) return;
+    var scope = scopeOf(e.target);
+    if (!scope || !e.target.hasAttribute || !e.target.hasAttribute('data-anno-target')) return;
     e.preventDefault();
-    var id = trigger.getAttribute('data-anno-target');
-    if (isOpen() && String(id) === currentId) close();
-    else open(id, trigger);
+    var key = scope.ids.join(',');
+    if (isOpen() && key === currentKey) close();
+    else open(scope.ids, e.target);
   });
 
   window.addEventListener('scroll', scheduleLayout, { passive: true });

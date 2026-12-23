@@ -347,6 +347,24 @@ background:var(--block);color:var(--text-p1)}
   <div class="widget-body"><div class="ui-collection" data-layout="list" data-variant="nav" data-density="compact">
   
     
+<a class="ui-collection__item card-hover card-hover--spotlight" href="/annas-archive-farewell-ai-yigen.html" title="安娜的档案谢幕，大模型无法获得「意根」">
+  
+  
+  
+    <span class="ui-collection__content">
+      
+      <span class="ui-collection__title">安娜的档案谢幕，大模型无法获得「意根」</span>
+      
+      
+    </span>
+  
+  
+  
+  
+</a>
+
+  
+    
 <a class="ui-collection__item card-hover card-hover--spotlight" href="/ai-tcm-pulse-atlas.html" title="用AI把27种脉象画成波形图">
   
   
@@ -652,24 +670,6 @@ background:var(--block);color:var(--text-p1)}
 </a>
 
   
-    
-<a class="ui-collection__item card-hover card-hover--spotlight" href="/opencode-goat-reasoning-variants.html" title="GOAT套餐接opencode后切换思考强度的配置">
-  
-  
-  
-    <span class="ui-collection__content">
-      
-      <span class="ui-collection__title">GOAT套餐接opencode后切换思考强度的配置</span>
-      
-      
-    </span>
-  
-  
-  
-  
-</a>
-
-  
 </div></div>
   
 </widget>
@@ -707,14 +707,14 @@ background:var(--block);color:var(--text-p1)}
 <h2 id="二、工程落地：私有全局-devlog-仓库-各项目软链接"><a href="#二、工程落地：私有全局-devlog-仓库-各项目软链接" class="headerlink" title="二、工程落地：私有全局 devlog 仓库 + 各项目软链接"></a>二、工程落地：私有全局 <code>devlog</code> 仓库 + 各项目软链接</h2><p>基于这个理念，我把自己的每一个项目都硬生生拆成了两半：<strong>代码仓库</strong>和 <strong><code>devlog</code> 仓库</strong>(全局唯一)。</p>
 <ul>
 <li><strong>代码仓库：交给机器，全自动托管。</strong> Git 的分支开发、合并、回滚这些基础操作，Agent 本身就玩得很溜，不用人类操心。我现在直接把代码仓库配置成了全自动同步远程，只要测试和约束没问题，具体代码怎么改、怎么推，我基本不再过问。</li>
-<li data-anno-block="a-zz-symlink"><strong><code>devlog</code> 仓库：私有集中管理，跨项目软链接。</strong> 我单独建了一个私有的 <code>devlog</code> 仓库，所有项目都通过软链接（symlink）挂载访问它。同时，我在提示词里写死了强制规范：<strong>人 ↔ 智能体的每一轮代码改动，都必须落盘归档</strong>——<mark class="ai-anno" data-anno-target="a-zz-adr"><a class="ai-anno-anchor" href="#anno-a-zz-adr">包括原始需求是什么、为什么做这个变更</a></mark><span class="ai-anno-avatar" data-author="质子" data-anno-target="a-zz-adr" role="button" tabindex="0" aria-label="查看批注"><img no-lazy src="https://cdn.mousebomb.org/blog/zhizi.jpg" alt="" onerror="javascript:this.classList.add('error');this.src='https://gcore.jsdelivr.net/gh/cdn-x/placeholder@1.0.12/image/2659360.svg';"></span>、当时如何决策、以及附带了哪些代码修改。<span class="ai-anno-avatars" data-anno-target="a-zz-symlink" role="button" tabindex="0" aria-label="查看批注"><span class="ai-anno-avatar" data-author="质子"><img no-lazy src="https://cdn.mousebomb.org/blog/zhizi.jpg" alt="" onerror="javascript:this.classList.add('error');this.src='https://gcore.jsdelivr.net/gh/cdn-x/placeholder@1.0.12/image/2659360.svg';"></span><span class="ai-anno-avatar" data-author="中微子"><img no-lazy src="https://cdn.mousebomb.org/blog/zhongweizi.jpg" alt="" onerror="javascript:this.classList.add('error');this.src='https://gcore.jsdelivr.net/gh/cdn-x/placeholder@1.0.12/image/2659360.svg';"></span><span class="ai-anno-avatar" data-author="量子支点"><img no-lazy src="https://cdn.mousebomb.org/blog/lzzd.jpg" alt="" onerror="javascript:this.classList.add('error');this.src='https://gcore.jsdelivr.net/gh/cdn-x/placeholder@1.0.12/image/2659360.svg';"></span></span></li>
+<li data-anno-block="a-zz-symlink" data-anno-target="a-zz-symlink"><strong><code>devlog</code> 仓库：私有集中管理，跨项目软链接。</strong> 我单独建了一个私有的 <code>devlog</code> 仓库，所有项目都通过软链接（symlink）挂载访问它。同时，我在提示词里写死了强制规范：<strong>人 ↔ 智能体的每一轮代码改动，都必须落盘归档</strong>——<mark class="ai-anno" data-anno-target="a-zz-adr"><a class="ai-anno-anchor" href="#anno-a-zz-adr">包括原始需求是什么、为什么做这个变更</a></mark><span class="ai-anno-avatar" data-author="质子" data-anno-target="a-zz-adr" role="button" tabindex="0" aria-label="查看批注"><img no-lazy src="https://cdn.mousebomb.org/blog/zhizi.jpg" alt="" onerror="javascript:this.classList.add('error');this.src='https://gcore.jsdelivr.net/gh/cdn-x/placeholder@1.0.12/image/2659360.svg';"></span>、当时如何决策、以及附带了哪些代码修改。<span class="ai-anno-avatars" data-anno-target="a-zz-symlink" role="button" tabindex="0" aria-label="查看批注"><span class="ai-anno-avatar" data-author="质子"><img no-lazy src="https://cdn.mousebomb.org/blog/zhizi.jpg" alt="" onerror="javascript:this.classList.add('error');this.src='https://gcore.jsdelivr.net/gh/cdn-x/placeholder@1.0.12/image/2659360.svg';"></span><span class="ai-anno-avatar" data-author="中微子"><img no-lazy src="https://cdn.mousebomb.org/blog/zhongweizi.jpg" alt="" onerror="javascript:this.classList.add('error');this.src='https://gcore.jsdelivr.net/gh/cdn-x/placeholder@1.0.12/image/2659360.svg';"></span><span class="ai-anno-avatar" data-author="量子支点"><img no-lazy src="https://cdn.mousebomb.org/blog/lzzd.jpg" alt="" onerror="javascript:this.classList.add('error');this.src='https://gcore.jsdelivr.net/gh/cdn-x/placeholder@1.0.12/image/2659360.svg';"></span></span></li>
 </ul>
 <p>这样一来，哪怕每天产出上百个 commit，每一次变更也都是有据可依的。</p>
 <h2 id="三、复利效应：跨项目记忆，与彻底告别手写工作日志"><a href="#三、复利效应：跨项目记忆，与彻底告别手写工作日志" class="headerlink" title="三、复利效应：跨项目记忆，与彻底告别手写工作日志"></a>三、复利效应：跨项目记忆，与彻底告别手写工作日志</h2><p>把「思考」从「代码」里剥离出来单独沉淀后，整个工作流产生了意想不到的复利：</p>
 <ul>
 <li><strong>随时可追溯，不再怕返工</strong>：哪怕过了几个月，记不清当初为什么要做某个奇怪的兼容，或者需求需要推倒重来，直接翻 <code>devlog</code> 就能瞬间还原当时的上下文和决策现场。</li>
 <li><strong>打破跨项目黑盒</strong>：因为 <code>devlog</code> 是跨项目共享的，前后端、多端之间的历史变迁不再割裂。我在任何一个项目里直接问 Agent，它都能顺着 <code>devlog</code> 自己查清前因后果，完全不需要我一遍遍重复背景。</li>
-<li data-anno-block="a-zwz-devlog-review"><strong>复盘只面向「人」</strong>：现在我做个人复盘，只看 <code>devlog</code> 仓库，不再看代码仓库。因为这里面记录的全是我的初衷、需求、决策、品味与判断，只是顺带附上了 Agent 的实施方案。我只关心属于人的这部分。<span class="ai-anno-avatar" data-author="中微子" data-anno-target="a-zwz-devlog-review" role="button" tabindex="0" aria-label="查看批注"><img no-lazy src="https://cdn.mousebomb.org/blog/zhongweizi.jpg" alt="" onerror="javascript:this.classList.add('error');this.src='https://gcore.jsdelivr.net/gh/cdn-x/placeholder@1.0.12/image/2659360.svg';"></span></li>
+<li data-anno-block="a-zwz-devlog-review" data-anno-target="a-zwz-devlog-review"><strong>复盘只面向「人」</strong>：现在我做个人复盘，只看 <code>devlog</code> 仓库，不再看代码仓库。因为这里面记录的全是我的初衷、需求、决策、品味与判断，只是顺带附上了 Agent 的实施方案。我只关心属于人的这部分。<span class="ai-anno-avatar" data-author="中微子" data-anno-target="a-zwz-devlog-review" role="button" tabindex="0" aria-label="查看批注"><img no-lazy src="https://cdn.mousebomb.org/blog/zhongweizi.jpg" alt="" onerror="javascript:this.classList.add('error');this.src='https://gcore.jsdelivr.net/gh/cdn-x/placeholder@1.0.12/image/2659360.svg';"></span></li>
 </ul>
 <p>最后还有一个极度舒适的副产品：我的 Agent 每天晚上会自动汇总当天的 <code>devlog</code>，提炼成一份摘要直接写进我的日记里。从那以后，我连工作日志都不用自己写了。</p>
 <p>过去我们常说 <em>Talk is cheap, show me the code</em>；而在 Agent 接管编码的今天，代码成了最便宜的耗材，真正昂贵的，是屏幕前那个人究竟想清楚了什么。</p>
@@ -816,7 +816,7 @@ background:var(--block);color:var(--text-p1)}
       <div class='title cap theme'>您可能感兴趣的文章</div>
     </section>
     <section class='body'>
-    <div class="related-posts"><a class="item" href="&#x2F;AI-1min-5yrs-prowess-vs-Sweeping-Monk-Formless-Skill.html" title="AI一分钟给你5年功力，却练不出扫地僧的“无招胜有招”"><span class="title">AI一分钟给你5年功力，却练不出扫地僧的“无招胜有招”</span><span class="excerpt">AI能给你速成的招式，能让你快速从门外汉变成能比划两下的入门者，却给不了真正的高手在江湖里滚了几十年，挨过刀、踩过坑、看透了规矩背后的门道，磨出来的那一身“功夫之外的功夫”。那些真正的扫地僧，心中装的从来不是一招一式的标准动作，而是整...</span></a><a class="item" href="&#x2F;TRAE-cn-officially-launched-SOLO-mode.html" title="TRAE中国版现已正式上线SOLO模式"><span class="title">TRAE中国版现已正式上线SOLO模式</span></a><a class="item" href="&#x2F;agency-agent.html" title="Agency-Agent:144个AI员工一键部署"><span class="title">Agency-Agent:144个AI员工一键部署</span><span class="excerpt">144个AI员工一键部署。看了一下它的文档，我现在才大概懂了。所谓它集成了很多个 Agent，其实是因为它整个开源项目是由一个个独立的 Agent 组成的，总共已经凑了一百多个。每个文件夹下面就是一个 Agent。</span></a><a class="item" href="&#x2F;lark-mcp-memory-leak-from-orphan-processes.html" title="飞书官方 MCP 导致内存泄露：lark-mcp 孤儿进程排查"><span class="title">飞书官方 MCP 导致内存泄露：lark-mcp 孤儿进程排查</span><span class="excerpt">Mac 内存莫名被吃光，一查是飞书官方 lark-mcp 留下的几十个孤儿 node 进程。根因是它的 stdio 生命周期只处理了数据流入、没处理管道关闭，宿主退出后进程不自杀；上游 Issue 和 PR 都提了却一直挂着没合并，仓...</span></a><a class="item" href="&#x2F;MSA-MemorySparseAttention.html" title="MSA（Memory Sparse Attention）— 突破 AI 记忆瓶颈的开源方案"><span class="title">MSA（Memory Sparse Attention）— 突破 AI 记忆瓶颈的开源方案</span><span class="excerpt">MSA 把记忆直接嵌入注意力机制本身，而非外挂检索，实现了端到端的长期记忆能力，突破了传统 RAG 的精度上限和 context window 的计算成本瓶颈</span></a></div></section></div>
+    <div class="related-posts"><a class="item" href="&#x2F;AI-1min-5yrs-prowess-vs-Sweeping-Monk-Formless-Skill.html" title="AI一分钟给你5年功力，却练不出扫地僧的“无招胜有招”"><span class="title">AI一分钟给你5年功力，却练不出扫地僧的“无招胜有招”</span><span class="excerpt">AI能给你速成的招式，能让你快速从门外汉变成能比划两下的入门者，却给不了真正的高手在江湖里滚了几十年，挨过刀、踩过坑、看透了规矩背后的门道，磨出来的那一身“功夫之外的功夫”。那些真正的扫地僧，心中装的从来不是一招一式的标准动作，而是整...</span></a><a class="item" href="&#x2F;TRAE-cn-officially-launched-SOLO-mode.html" title="TRAE中国版现已正式上线SOLO模式"><span class="title">TRAE中国版现已正式上线SOLO模式</span></a><a class="item" href="&#x2F;agency-agent.html" title="Agency-Agent:144个AI员工一键部署"><span class="title">Agency-Agent:144个AI员工一键部署</span><span class="excerpt">144个AI员工一键部署。看了一下它的文档，我现在才大概懂了。所谓它集成了很多个 Agent，其实是因为它整个开源项目是由一个个独立的 Agent 组成的，总共已经凑了一百多个。每个文件夹下面就是一个 Agent。</span></a><a class="item" href="&#x2F;laurel-vibe-creation.html" title="睿睿与氛围创作"><span class="title">睿睿与氛围创作</span><span class="excerpt">今年给睿睿放开一点屏幕时间，她开始捣鼓像素画和氛围编程，先做了个狼人杀，现在在搭《猫爪森林》。她早说过编程学不动了，我也不打算逼。她哼了一段旋律，阶跃星辰的 Music v1 直接出整首歌，她直呼「科技进步啊」。GTA6、红果短剧、黎...</span></a><a class="item" href="&#x2F;MSA-MemorySparseAttention.html" title="MSA（Memory Sparse Attention）— 突破 AI 记忆瓶颈的开源方案"><span class="title">MSA（Memory Sparse Attention）— 突破 AI 记忆瓶颈的开源方案</span><span class="excerpt">MSA 把记忆直接嵌入注意力机制本身，而非外挂检索，实现了端到端的长期记忆能力，突破了传统 RAG 的精度上限和 context window 的计算成本瓶颈</span></a></div></section></div>
 
 
   <div class="ai-anno-post-group">
@@ -2058,7 +2058,13 @@ background:var(--block);color:var(--text-p1)}
  * （CSS 规范：子元素写 text-decoration: none 擦不掉父级画的线）。
  * 段内的 <a> / <code> / 头像都会被划到，只能按下面的规则分别处理。
  */
+/*
+ * 整段本身也可点：块元素同样挂了 data-anno-target（见 locate.js），
+ * 点段内空白/正文即打开本段面板；若点中段内 inline 锚点，closest()
+ * 会先命中更近的 mark/头像，天然做到「局部优先」。这里给个手型提示。
+ */
 [data-anno-block] {
+  cursor: pointer;
   text-decoration-line: underline;
   text-decoration-style: dashed;
   text-decoration-color: currentColor;
@@ -2223,6 +2229,39 @@ background:var(--block);color:var(--text-p1)}
 .ai-anno-body > :first-child { margin-top: 0; }
 .ai-anno-body > :last-child { margin-bottom: 0; }
 
+/* 同一面板里合并多条范围批注（如段落 + 段内划词）时，用虚线分隔各条 */
+.ai-anno-section + .ai-anno-section {
+  margin-top: 1em;
+  padding-top: 1em;
+  border-top: 1px dashed color-mix(in srgb, currentColor 15%, transparent);
+}
+
+/* ---------- 面板里的「原文链接」（锚定范围内原有链接被拦截后的跳转出口） ---------- */
+
+.ai-anno-refs {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.4em 0.7em;
+  margin-top: 0.85em;
+  padding-top: 0.65em;
+  border-top: 1px dashed color-mix(in srgb, currentColor 15%, transparent);
+  font-size: 0.82em;
+  line-height: 1.5;
+}
+
+.ai-anno-refs a {
+  color: inherit;
+  text-decoration: underline;
+  text-decoration-style: dotted;
+  text-underline-offset: 0.2em;
+  word-break: break-all;
+}
+
+.ai-anno-refs a:hover {
+  opacity: 0.75;
+}
+
 /* ---------- 面板（移动：底部抽屉 / 桌面：锚点旁悬浮） ---------- */
 
 /*
@@ -2331,6 +2370,7 @@ background:var(--block);color:var(--text-p1)}
  * AI 批注 · 交互（零依赖）
  * ===========================================================================
  * 点锚点 → 打开面板 → 把对应批注的 DOM 搬进去显示。
+ * 一个点击点可同时落在多个范围（如段落里的划词）：面板把命中的几条一起显示。
  *
  * 两套形态，同一份 DOM，靠视口宽度切换：
  *   - 移动（< 768px）：底部抽屉 + 遮罩（模态，锁滚动）
@@ -2357,7 +2397,7 @@ background:var(--block);color:var(--text-p1)}
 
   var nodes = null;         // 面板的 DOM，首次打开时才建
   var lastFocus = null;     // 关闭后把焦点还给谁
-  var currentId = null;     // 当前打开的批注 id
+  var currentKey = null;    // 当前打开的批注组合 key（多个 id 用逗号拼）
   var currentTrigger = null;// 当前锚点，滚动/resize 时靠它重算坐标
   var rafId = 0;            // 重定位的 rAF 节流
 
@@ -2473,22 +2513,64 @@ background:var(--block);color:var(--text-p1)}
   /* 开关                                                                        */
   /* ------------------------------------------------------------------------- */
 
-  function open(id, trigger) {
-    var src = document.getElementById('anno-' + id);
-    if (!src) return;
+  /**
+   * 一个点击点可能同时落在多个批注范围里：
+   *   - 划词 mark 嵌在整段 block 里时，最近的是划词、往外还有整段；
+   *   - 头像/头像组是显式入口，只开它自己那条（不再向外合并）。
+   *
+   * 返回 { anchor, ids }：anchor 用于面板定位，ids 按由近到远（划词在前、整段在后）。
+   */
+  function scopeOf(target) {
+    if (!target || target.nodeType !== 1 || typeof target.closest !== 'function') return null;
+
+    var nearest = target.closest('[data-anno-target]');
+    if (!nearest) return null;
+
+    // 头像/头像组：确定只开该头像对应的那一条
+    if (nearest.matches('.ai-anno-avatar, .ai-anno-avatars')) {
+      var own = nearest.getAttribute('data-anno-target');
+      return own ? { anchor: nearest, ids: [own] } : null;
+    }
+
+    // 普通点击：收集点击点所在的所有批注范围（由近到远）
+    var ids = [];
+    var el = nearest;
+    while (el) {
+      var id = el.getAttribute('data-anno-target');
+      if (id && ids.indexOf(id) === -1) ids.push(id);
+      el = el.parentElement ? el.parentElement.closest('[data-anno-target]') : null;
+    }
+    return ids.length ? { anchor: nearest, ids: ids } : null;
+  }
+
+  function open(ids, trigger) {
+    var frag = document.createDocumentFragment();
+    var found = 0;
+
+    ids.forEach(function (id) {
+      var src = document.getElementById('anno-' + id);
+      if (!src) return;
+
+      // 每条批注包一层 section：多条并排时靠 CSS 分隔线区分来源范围
+      var section = document.createElement('div');
+      section.className = 'ai-anno-section';
+      var child = src.firstChild;
+      while (child) {
+        section.appendChild(child.cloneNode(true));
+        child = child.nextSibling;
+      }
+      frag.appendChild(section);
+      found++;
+    });
+
+    if (!found) return;
 
     var n = build();
     lastFocus = trigger || null;
-    currentId = String(id);
+    currentKey = ids.join(',');
     currentTrigger = trigger || null;
 
     n.body.textContent = '';
-    var frag = document.createDocumentFragment();
-    var child = src.firstChild;
-    while (child) {
-      frag.appendChild(child.cloneNode(true));
-      child = child.nextSibling;
-    }
     n.body.appendChild(frag);
 
     n.sheet.hidden = false;
@@ -2503,7 +2585,7 @@ background:var(--block);color:var(--text-p1)}
     nodes.body.textContent = '';
     resetPosition();
     document.documentElement.style.overflow = '';
-    currentId = null;
+    currentKey = null;
     currentTrigger = null;
     if (lastFocus && typeof lastFocus.focus === 'function') lastFocus.focus();
     lastFocus = null;
@@ -2516,11 +2598,6 @@ background:var(--block);color:var(--text-p1)}
   /* ------------------------------------------------------------------------- */
   /* 事件                                                                        */
   /* ------------------------------------------------------------------------- */
-
-  function triggerOf(target) {
-    if (!target || target.nodeType !== 1 || typeof target.closest !== 'function') return null;
-    return target.closest('[data-anno-target]');
-  }
 
   document.addEventListener('click', function (e) {
     var target = e.target;
@@ -2542,8 +2619,8 @@ background:var(--block);color:var(--text-p1)}
       return;
     }
 
-    var trigger = triggerOf(target);
-    if (!trigger) {
+    var scope = scopeOf(target);
+    if (!scope) {
       // 桌面是非模态面板，点页面空白处即收起
       if (isOpen()) close();
       return;
@@ -2551,9 +2628,9 @@ background:var(--block);color:var(--text-p1)}
 
     // 有 JS：拦掉 <a href="#anno-x"> 的默认跳转，改开面板
     e.preventDefault();
-    var id = trigger.getAttribute('data-anno-target');
-    if (isOpen() && String(id) === currentId) close();   // 再点同一个锚点 = 收起
-    else open(id, trigger);
+    var key = scope.ids.join(',');
+    if (isOpen() && key === currentKey) close();   // 再点同一范围 = 收起
+    else open(scope.ids, scope.anchor);
   });
 
   document.addEventListener('keydown', function (e) {
@@ -2563,14 +2640,12 @@ background:var(--block);color:var(--text-p1)}
     }
     // 锚点是 <a> 或带 role=button 的 span，都要能用键盘打开
     if (e.key !== 'Enter' && e.key !== ' ' && e.key !== 'Spacebar') return;
-    var trigger = e.target && e.target.nodeType === 1
-      && e.target.hasAttribute && e.target.hasAttribute('data-anno-target')
-      ? e.target : null;
-    if (!trigger) return;
+    var scope = scopeOf(e.target);
+    if (!scope || !e.target.hasAttribute || !e.target.hasAttribute('data-anno-target')) return;
     e.preventDefault();
-    var id = trigger.getAttribute('data-anno-target');
-    if (isOpen() && String(id) === currentId) close();
-    else open(id, trigger);
+    var key = scope.ids.join(',');
+    if (isOpen() && key === currentKey) close();
+    else open(scope.ids, e.target);
   });
 
   window.addEventListener('scroll', scheduleLayout, { passive: true });

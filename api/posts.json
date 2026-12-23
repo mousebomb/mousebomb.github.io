@@ -1,9 +1,44 @@
 {
-  "generated": "2026-12-18T11:35:55.245Z",
+  "generated": "2026-12-23T10:39:02.430Z",
   "lang": "zh-CN",
   "count": 20,
-  "total": 603,
+  "total": 604,
   "posts": [
+    {
+      "slug": "annas-archive-farewell-ai-yigen",
+      "title": "安娜的档案谢幕，大模型无法获得「意根」",
+      "url": "https://flashj.cn/annas-archive-farewell-ai-yigen.html",
+      "date": "2026-12-23T10:06:00.000Z",
+      "updated": "2026-12-23T10:20:17.020Z",
+      "cover": "https://cdn.mousebomb.org/blog/auto/annas-archive-ai-yigen-cover.webp",
+      "excerpt": "安娜的档案宣布大概率终结运营：影子图书馆被 Anthropic 批量下载，另一边它又买书、拆脊、扫描成私有语料。AI 吞下了人类几千年的文字，却仍没有获得《黑神话》说的「意根」。",
+      "tags": [
+        "学校",
+        "游戏",
+        "AI",
+        "大模型",
+        "LLM",
+        "开源",
+        "书",
+        "教育",
+        "Anthropic",
+        "Claude",
+        "影子图书馆",
+        "版权",
+        "影之刃零",
+        "黑神话悟空",
+        "电子游戏",
+        "单机游戏",
+        "动作游戏",
+        "武侠",
+        "写作",
+        "创造力",
+        "灵魂"
+      ],
+      "categories": [
+        "AI"
+      ]
+    },
     {
       "slug": "ai-tcm-pulse-atlas",
       "title": "用AI把27种脉象画成波形图",
@@ -13,8 +48,8 @@
       "cover": "https://cdn.mousebomb.org/blog/auto/pulse-atlas-cover-v2.webp",
       "excerpt": "延续前年在学习养生知识时想起一个有趣的问题，“把脉”这个学中医专业的朋友也是说要经历过很多年很多的病人才能有体会有经验，所以我就在想，一个现代跨界学习中医的人，利用互联网和AI可以如何快速从理性角度建模呢？用 AI 把《脉经》《濒湖脉学》里…",
       "tags": [
-        "AI",
         "中医",
+        "AI",
         "LLM",
         "脉象",
         "开源",
@@ -81,8 +116,8 @@
         "AI",
         "大模型",
         "教育",
-        "学习",
         "儿童",
+        "学习",
         "深圳",
         "生命感悟",
         "育儿",
@@ -107,9 +142,9 @@
         "游戏",
         "AI",
         "vibecoding",
-        "DeepSeek",
         "教育",
         "字节跳动",
+        "DeepSeek",
         "生命感悟",
         "GTA",
         "育儿"
@@ -129,8 +164,8 @@
       "tags": [
         "游戏",
         "AI",
-        "DeepSeek",
         "教育",
+        "DeepSeek",
         "育儿"
       ],
       "categories": [
@@ -234,8 +269,8 @@
         "ClaudeCode",
         "工具",
         "字节跳动",
-        "OpenCode",
-        "Claude"
+        "Claude",
+        "OpenCode"
       ],
       "categories": [
         "工具软件"
@@ -274,9 +309,9 @@
       "tags": [
         "AI",
         "教育",
+        "写作",
         "生命感悟",
-        "育儿",
-        "写作"
+        "育儿"
       ],
       "categories": [
         "生命感悟"
@@ -336,8 +371,8 @@
         "AI",
         "大模型",
         "教育",
-        "生命感悟",
         "创造力",
+        "生命感悟",
         "数学"
       ],
       "categories": [
@@ -399,29 +434,6 @@
         "Paseo",
         "工具软件",
         "Solarized"
-      ],
-      "categories": [
-        "工具软件"
-      ]
-    },
-    {
-      "slug": "opencode-goat-commandcode-config",
-      "title": "把 CommandCode goat 套餐接进 opencode：两步配置 + zdr 自定义请求头",
-      "url": "https://flashj.cn/opencode-goat-commandcode-config.html",
-      "date": "2026-08-31T14:13:00.000Z",
-      "updated": "2026-10-22T09:21:44.008Z",
-      "cover": "https://cdn.mousebomb.org/blog/auto/CommandCodeGOAT.webp",
-      "excerpt": "买了 CommandCode 的 goat 套餐，想把它当 opencode 的主套餐用。整个接入就两步：先 /connect 存 API Key，再在 opencode.json 里声明 provider。其中 goat 套餐要求每个请求…",
-      "tags": [
-        "AI",
-        "LLM",
-        "agent",
-        "Paseo",
-        "OpenCode",
-        "配置",
-        "token",
-        "CommandCode",
-        "goat"
       ],
       "categories": [
         "工具软件"

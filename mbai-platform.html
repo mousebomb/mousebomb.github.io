@@ -347,6 +347,24 @@ background:var(--block);color:var(--text-p1)}
   <div class="widget-body"><div class="ui-collection" data-layout="list" data-variant="nav" data-density="compact">
   
     
+<a class="ui-collection__item card-hover card-hover--spotlight" href="/annas-archive-farewell-ai-yigen.html" title="安娜的档案谢幕，大模型无法获得「意根」">
+  
+  
+  
+    <span class="ui-collection__content">
+      
+      <span class="ui-collection__title">安娜的档案谢幕，大模型无法获得「意根」</span>
+      
+      
+    </span>
+  
+  
+  
+  
+</a>
+
+  
+    
 <a class="ui-collection__item card-hover card-hover--spotlight" href="/ai-tcm-pulse-atlas.html" title="用AI把27种脉象画成波形图">
   
   
@@ -652,24 +670,6 @@ background:var(--block);color:var(--text-p1)}
 </a>
 
   
-    
-<a class="ui-collection__item card-hover card-hover--spotlight" href="/opencode-goat-reasoning-variants.html" title="GOAT套餐接opencode后切换思考强度的配置">
-  
-  
-  
-    <span class="ui-collection__content">
-      
-      <span class="ui-collection__title">GOAT套餐接opencode后切换思考强度的配置</span>
-      
-      
-    </span>
-  
-  
-  
-  
-</a>
-
-  
 </div></div>
   
 </widget>
@@ -714,7 +714,7 @@ background:var(--block);color:var(--text-p1)}
 <li><strong>扩展与调度</strong>：支持持续接入新的开源模型（如 Flux-dev、Qwen-Image、ZImage、Stable Diffusion、MOSS-Image、Qwen-Animate 以及未来的新模型）；所有任务进入统一队列排队执行，不阻塞前端交互。</li>
 </ul>
 <p>开发好这个统一平台后，就可以把重复的模型都合并归整到一处去了。硬盘清爽一些，也不用人为在各个工具间启动、退出切换了。</p>
-<h2 id="二、理念：Agent-时代，GUI-应该退居二线"><a href="#二、理念：Agent-时代，GUI-应该退居二线" class="headerlink" title="二、理念：Agent 时代，GUI 应该退居二线"></a>二、理念：Agent 时代，GUI 应该退居二线</h2><p data-anno-block="a-zz-gui">做完 MBAI，我也顺带把这两年一直在琢磨的一个开发理念彻底理顺了：<strong>在 Agent 时代，服务端软件应该原生支持 Agent 调用，其次再考虑图形化用户界面（GUI）。</strong><span class="ai-anno-avatars" data-anno-target="a-zz-gui" role="button" tabindex="0" aria-label="查看批注"><span class="ai-anno-avatar" data-author="质子"><img no-lazy src="https://cdn.mousebomb.org/blog/zhizi.jpg" alt="" onerror="javascript:this.classList.add('error');this.src='https://gcore.jsdelivr.net/gh/cdn-x/placeholder@1.0.12/image/2659360.svg';"></span><span class="ai-anno-avatar" data-author="中微子"><img no-lazy src="https://cdn.mousebomb.org/blog/zhongweizi.jpg" alt="" onerror="javascript:this.classList.add('error');this.src='https://gcore.jsdelivr.net/gh/cdn-x/placeholder@1.0.12/image/2659360.svg';"></span></span></p>
+<h2 id="二、理念：Agent-时代，GUI-应该退居二线"><a href="#二、理念：Agent-时代，GUI-应该退居二线" class="headerlink" title="二、理念：Agent 时代，GUI 应该退居二线"></a>二、理念：Agent 时代，GUI 应该退居二线</h2><p data-anno-block="a-zz-gui" data-anno-target="a-zz-gui">做完 MBAI，我也顺带把这两年一直在琢磨的一个开发理念彻底理顺了：<strong>在 Agent 时代，服务端软件应该原生支持 Agent 调用，其次再考虑图形化用户界面（GUI）。</strong><span class="ai-anno-avatars" data-anno-target="a-zz-gui" role="button" tabindex="0" aria-label="查看批注"><span class="ai-anno-avatar" data-author="质子"><img no-lazy src="https://cdn.mousebomb.org/blog/zhizi.jpg" alt="" onerror="javascript:this.classList.add('error');this.src='https://gcore.jsdelivr.net/gh/cdn-x/placeholder@1.0.12/image/2659360.svg';"></span><span class="ai-anno-avatar" data-author="中微子"><img no-lazy src="https://cdn.mousebomb.org/blog/zhongweizi.jpg" alt="" onerror="javascript:this.classList.add('error');this.src='https://gcore.jsdelivr.net/gh/cdn-x/placeholder@1.0.12/image/2659360.svg';"></span></span></p>
 <p>传统软件默认操作者是人，所以花大量精力做表单、弹窗和复杂的交互页面；但如果操作者变成了智能体，这些界面反而成了冗余。基于这个想法，我在公司的医疗播客科普平台，以及我自己的个人财务平台上，都采用了「服务端 + 智能体跑全功能」的架构。</p>
 <p>后端在设计之初就把权限和审计模块做扎实，而图形化界面则变成了一个可选项——用户通常只需要登录进去拿到密钥，<mark class="ai-anno" data-anno-target="a-zz-harness"><a class="ai-anno-anchor" href="#anno-a-zz-harness">选好自己使用的 Agent Harness</a></mark><span class="ai-anno-avatar" data-author="质子" data-anno-target="a-zz-harness" role="button" tabindex="0" aria-label="查看批注"><img no-lazy src="https://cdn.mousebomb.org/blog/zhizi.jpg" alt="" onerror="javascript:this.classList.add('error');this.src='https://gcore.jsdelivr.net/gh/cdn-x/placeholder@1.0.12/image/2659360.svg';"></span>，一键导出配置命令，粘贴到命令行里，之后就可以在智能体里直接用自然语言完成所有操作。界面变轻了，人的操作路径反而更短了，MBAI 也同样延续了这套思路。</p>
 <p>把 MBAI 开源出来，希望能帮到同样被本地 AI 工具链和硬盘空间折磨的朋友。</p>
@@ -843,7 +843,7 @@ background:var(--block);color:var(--text-p1)}
       <div class='title cap theme'>您可能感兴趣的文章</div>
     </section>
     <section class='body'>
-    <div class="related-posts"><a class="item" href="&#x2F;ai-tcm-pulse-atlas.html" title="用AI把27种脉象画成波形图"><span class="title">用AI把27种脉象画成波形图</span><span class="excerpt">延续前年在学习养生知识时想起一个有趣的问题，“把脉”这个学中医专业的朋友也是说要经历过很多年很多的病人才能有体会有经验，所以我就在想，一个现代跨界学习中医的人，利用互联网和AI可以如何快速从理性角度建模呢？用 AI 把《脉经》《濒湖脉...</span></a><a class="item" href="&#x2F;gemma4.html" title="Gemma 4：谷歌开源31B干翻4000亿，Mac Mini就能跑"><span class="title">Gemma 4：谷歌开源31B干翻4000亿，Mac Mini就能跑</span><span class="excerpt">31B参数，Apache 2.0协议，Mac Mini能跑，AIME数学从20%飙到89%——Google开源模型这次真的翻身了。但工具调用还是短板</span></a><a class="item" href="&#x2F;jev-zero-shot-classifier.html" title="Jev 不是新物种：它是个分类器，别跟着自媒体嗨"><span class="title">Jev 不是新物种：它是个分类器，别跟着自媒体嗨</span><span class="excerpt">TypeSafe 的 Jev 这几天在国内被吹成&quot;AGI 新物种&quot;。但它就是个分类器：你给它【选项 + 自然语言描述】，它给你【决策】，不产出选项、不产出解释。快是真的快，短板也是真的短。技术不新，能不能做成产品，还是看人。</span></a><a class="item" href="&#x2F;lark-mcp-memory-leak-from-orphan-processes.html" title="飞书官方 MCP 导致内存泄露：lark-mcp 孤儿进程排查"><span class="title">飞书官方 MCP 导致内存泄露：lark-mcp 孤儿进程排查</span><span class="excerpt">Mac 内存莫名被吃光，一查是飞书官方 lark-mcp 留下的几十个孤儿 node 进程。根因是它的 stdio 生命周期只处理了数据流入、没处理管道关闭，宿主退出后进程不自杀；上游 Issue 和 PR 都提了却一直挂着没合并，仓...</span></a><a class="item" href="&#x2F;MSA-MemorySparseAttention.html" title="MSA（Memory Sparse Attention）— 突破 AI 记忆瓶颈的开源方案"><span class="title">MSA（Memory Sparse Attention）— 突破 AI 记忆瓶颈的开源方案</span><span class="excerpt">MSA 把记忆直接嵌入注意力机制本身，而非外挂检索，实现了端到端的长期记忆能力，突破了传统 RAG 的精度上限和 context window 的计算成本瓶颈</span></a></div></section></div>
+    <div class="related-posts"><a class="item" href="&#x2F;ai-tcm-pulse-atlas.html" title="用AI把27种脉象画成波形图"><span class="title">用AI把27种脉象画成波形图</span><span class="excerpt">延续前年在学习养生知识时想起一个有趣的问题，“把脉”这个学中医专业的朋友也是说要经历过很多年很多的病人才能有体会有经验，所以我就在想，一个现代跨界学习中医的人，利用互联网和AI可以如何快速从理性角度建模呢？用 AI 把《脉经》《濒湖脉...</span></a><a class="item" href="&#x2F;annas-archive-farewell-ai-yigen.html" title="安娜的档案谢幕，大模型无法获得「意根」"><span class="title">安娜的档案谢幕，大模型无法获得「意根」</span><span class="excerpt">安娜的档案宣布大概率终结运营：影子图书馆被 Anthropic 批量下载，另一边它又买书、拆脊、扫描成私有语料。AI 吞下了人类几千年的文字，却仍没有获得《黑神话》说的「意根」。</span></a><a class="item" href="&#x2F;gemma4.html" title="Gemma 4：谷歌开源31B干翻4000亿，Mac Mini就能跑"><span class="title">Gemma 4：谷歌开源31B干翻4000亿，Mac Mini就能跑</span><span class="excerpt">31B参数，Apache 2.0协议，Mac Mini能跑，AIME数学从20%飙到89%——Google开源模型这次真的翻身了。但工具调用还是短板</span></a><a class="item" href="&#x2F;jev-zero-shot-classifier.html" title="Jev 不是新物种：它是个分类器，别跟着自媒体嗨"><span class="title">Jev 不是新物种：它是个分类器，别跟着自媒体嗨</span><span class="excerpt">TypeSafe 的 Jev 这几天在国内被吹成&quot;AGI 新物种&quot;。但它就是个分类器：你给它【选项 + 自然语言描述】，它给你【决策】，不产出选项、不产出解释。快是真的快，短板也是真的短。技术不新，能不能做成产品，还是看人。</span></a><a class="item" href="&#x2F;MSA-MemorySparseAttention.html" title="MSA（Memory Sparse Attention）— 突破 AI 记忆瓶颈的开源方案"><span class="title">MSA（Memory Sparse Attention）— 突破 AI 记忆瓶颈的开源方案</span><span class="excerpt">MSA 把记忆直接嵌入注意力机制本身，而非外挂检索，实现了端到端的长期记忆能力，突破了传统 RAG 的精度上限和 context window 的计算成本瓶颈</span></a></div></section></div>
 
 
   <div class="related-wrap md-text slide-up" id="comments">
@@ -2072,7 +2072,13 @@ background:var(--block);color:var(--text-p1)}
  * （CSS 规范：子元素写 text-decoration: none 擦不掉父级画的线）。
  * 段内的 <a> / <code> / 头像都会被划到，只能按下面的规则分别处理。
  */
+/*
+ * 整段本身也可点：块元素同样挂了 data-anno-target（见 locate.js），
+ * 点段内空白/正文即打开本段面板；若点中段内 inline 锚点，closest()
+ * 会先命中更近的 mark/头像，天然做到「局部优先」。这里给个手型提示。
+ */
 [data-anno-block] {
+  cursor: pointer;
   text-decoration-line: underline;
   text-decoration-style: dashed;
   text-decoration-color: currentColor;
@@ -2237,6 +2243,39 @@ background:var(--block);color:var(--text-p1)}
 .ai-anno-body > :first-child { margin-top: 0; }
 .ai-anno-body > :last-child { margin-bottom: 0; }
 
+/* 同一面板里合并多条范围批注（如段落 + 段内划词）时，用虚线分隔各条 */
+.ai-anno-section + .ai-anno-section {
+  margin-top: 1em;
+  padding-top: 1em;
+  border-top: 1px dashed color-mix(in srgb, currentColor 15%, transparent);
+}
+
+/* ---------- 面板里的「原文链接」（锚定范围内原有链接被拦截后的跳转出口） ---------- */
+
+.ai-anno-refs {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.4em 0.7em;
+  margin-top: 0.85em;
+  padding-top: 0.65em;
+  border-top: 1px dashed color-mix(in srgb, currentColor 15%, transparent);
+  font-size: 0.82em;
+  line-height: 1.5;
+}
+
+.ai-anno-refs a {
+  color: inherit;
+  text-decoration: underline;
+  text-decoration-style: dotted;
+  text-underline-offset: 0.2em;
+  word-break: break-all;
+}
+
+.ai-anno-refs a:hover {
+  opacity: 0.75;
+}
+
 /* ---------- 面板（移动：底部抽屉 / 桌面：锚点旁悬浮） ---------- */
 
 /*
@@ -2345,6 +2384,7 @@ background:var(--block);color:var(--text-p1)}
  * AI 批注 · 交互（零依赖）
  * ===========================================================================
  * 点锚点 → 打开面板 → 把对应批注的 DOM 搬进去显示。
+ * 一个点击点可同时落在多个范围（如段落里的划词）：面板把命中的几条一起显示。
  *
  * 两套形态，同一份 DOM，靠视口宽度切换：
  *   - 移动（< 768px）：底部抽屉 + 遮罩（模态，锁滚动）
@@ -2371,7 +2411,7 @@ background:var(--block);color:var(--text-p1)}
 
   var nodes = null;         // 面板的 DOM，首次打开时才建
   var lastFocus = null;     // 关闭后把焦点还给谁
-  var currentId = null;     // 当前打开的批注 id
+  var currentKey = null;    // 当前打开的批注组合 key（多个 id 用逗号拼）
   var currentTrigger = null;// 当前锚点，滚动/resize 时靠它重算坐标
   var rafId = 0;            // 重定位的 rAF 节流
 
@@ -2487,22 +2527,64 @@ background:var(--block);color:var(--text-p1)}
   /* 开关                                                                        */
   /* ------------------------------------------------------------------------- */
 
-  function open(id, trigger) {
-    var src = document.getElementById('anno-' + id);
-    if (!src) return;
+  /**
+   * 一个点击点可能同时落在多个批注范围里：
+   *   - 划词 mark 嵌在整段 block 里时，最近的是划词、往外还有整段；
+   *   - 头像/头像组是显式入口，只开它自己那条（不再向外合并）。
+   *
+   * 返回 { anchor, ids }：anchor 用于面板定位，ids 按由近到远（划词在前、整段在后）。
+   */
+  function scopeOf(target) {
+    if (!target || target.nodeType !== 1 || typeof target.closest !== 'function') return null;
+
+    var nearest = target.closest('[data-anno-target]');
+    if (!nearest) return null;
+
+    // 头像/头像组：确定只开该头像对应的那一条
+    if (nearest.matches('.ai-anno-avatar, .ai-anno-avatars')) {
+      var own = nearest.getAttribute('data-anno-target');
+      return own ? { anchor: nearest, ids: [own] } : null;
+    }
+
+    // 普通点击：收集点击点所在的所有批注范围（由近到远）
+    var ids = [];
+    var el = nearest;
+    while (el) {
+      var id = el.getAttribute('data-anno-target');
+      if (id && ids.indexOf(id) === -1) ids.push(id);
+      el = el.parentElement ? el.parentElement.closest('[data-anno-target]') : null;
+    }
+    return ids.length ? { anchor: nearest, ids: ids } : null;
+  }
+
+  function open(ids, trigger) {
+    var frag = document.createDocumentFragment();
+    var found = 0;
+
+    ids.forEach(function (id) {
+      var src = document.getElementById('anno-' + id);
+      if (!src) return;
+
+      // 每条批注包一层 section：多条并排时靠 CSS 分隔线区分来源范围
+      var section = document.createElement('div');
+      section.className = 'ai-anno-section';
+      var child = src.firstChild;
+      while (child) {
+        section.appendChild(child.cloneNode(true));
+        child = child.nextSibling;
+      }
+      frag.appendChild(section);
+      found++;
+    });
+
+    if (!found) return;
 
     var n = build();
     lastFocus = trigger || null;
-    currentId = String(id);
+    currentKey = ids.join(',');
     currentTrigger = trigger || null;
 
     n.body.textContent = '';
-    var frag = document.createDocumentFragment();
-    var child = src.firstChild;
-    while (child) {
-      frag.appendChild(child.cloneNode(true));
-      child = child.nextSibling;
-    }
     n.body.appendChild(frag);
 
     n.sheet.hidden = false;
@@ -2517,7 +2599,7 @@ background:var(--block);color:var(--text-p1)}
     nodes.body.textContent = '';
     resetPosition();
     document.documentElement.style.overflow = '';
-    currentId = null;
+    currentKey = null;
     currentTrigger = null;
     if (lastFocus && typeof lastFocus.focus === 'function') lastFocus.focus();
     lastFocus = null;
@@ -2530,11 +2612,6 @@ background:var(--block);color:var(--text-p1)}
   /* ------------------------------------------------------------------------- */
   /* 事件                                                                        */
   /* ------------------------------------------------------------------------- */
-
-  function triggerOf(target) {
-    if (!target || target.nodeType !== 1 || typeof target.closest !== 'function') return null;
-    return target.closest('[data-anno-target]');
-  }
 
   document.addEventListener('click', function (e) {
     var target = e.target;
@@ -2556,8 +2633,8 @@ background:var(--block);color:var(--text-p1)}
       return;
     }
 
-    var trigger = triggerOf(target);
-    if (!trigger) {
+    var scope = scopeOf(target);
+    if (!scope) {
       // 桌面是非模态面板，点页面空白处即收起
       if (isOpen()) close();
       return;
@@ -2565,9 +2642,9 @@ background:var(--block);color:var(--text-p1)}
 
     // 有 JS：拦掉 <a href="#anno-x"> 的默认跳转，改开面板
     e.preventDefault();
-    var id = trigger.getAttribute('data-anno-target');
-    if (isOpen() && String(id) === currentId) close();   // 再点同一个锚点 = 收起
-    else open(id, trigger);
+    var key = scope.ids.join(',');
+    if (isOpen() && key === currentKey) close();   // 再点同一范围 = 收起
+    else open(scope.ids, scope.anchor);
   });
 
   document.addEventListener('keydown', function (e) {
@@ -2577,14 +2654,12 @@ background:var(--block);color:var(--text-p1)}
     }
     // 锚点是 <a> 或带 role=button 的 span，都要能用键盘打开
     if (e.key !== 'Enter' && e.key !== ' ' && e.key !== 'Spacebar') return;
-    var trigger = e.target && e.target.nodeType === 1
-      && e.target.hasAttribute && e.target.hasAttribute('data-anno-target')
-      ? e.target : null;
-    if (!trigger) return;
+    var scope = scopeOf(e.target);
+    if (!scope || !e.target.hasAttribute || !e.target.hasAttribute('data-anno-target')) return;
     e.preventDefault();
-    var id = trigger.getAttribute('data-anno-target');
-    if (isOpen() && String(id) === currentId) close();
-    else open(id, trigger);
+    var key = scope.ids.join(',');
+    if (isOpen() && key === currentKey) close();
+    else open(scope.ids, e.target);
   });
 
   window.addEventListener('scroll', scheduleLayout, { passive: true });

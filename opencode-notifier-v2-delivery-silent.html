@@ -346,6 +346,24 @@ background:var(--block);color:var(--text-p1)}
   <div class="widget-body"><div class="ui-collection" data-layout="list" data-variant="nav" data-density="compact">
   
     
+<a class="ui-collection__item card-hover card-hover--spotlight" href="/annas-archive-farewell-ai-yigen.html" title="安娜的档案谢幕，大模型无法获得「意根」">
+  
+  
+  
+    <span class="ui-collection__content">
+      
+      <span class="ui-collection__title">安娜的档案谢幕，大模型无法获得「意根」</span>
+      
+      
+    </span>
+  
+  
+  
+  
+</a>
+
+  
+    
 <a class="ui-collection__item card-hover card-hover--spotlight" href="/ai-tcm-pulse-atlas.html" title="用AI把27种脉象画成波形图">
   
   
@@ -651,24 +669,6 @@ background:var(--block);color:var(--text-p1)}
 </a>
 
   
-    
-<a class="ui-collection__item card-hover card-hover--spotlight" href="/opencode-goat-reasoning-variants.html" title="GOAT套餐接opencode后切换思考强度的配置">
-  
-  
-  
-    <span class="ui-collection__content">
-      
-      <span class="ui-collection__title">GOAT套餐接opencode后切换思考强度的配置</span>
-      
-      
-    </span>
-  
-  
-  
-  
-</a>
-
-  
 </div></div>
   
 </widget>
@@ -707,7 +707,7 @@ background:var(--block);color:var(--text-p1)}
 <article class="md-text content slide-up"><p>我用 <code>@mohak34/opencode-notifier</code> 挺久了。它干的事很朴素：权限询问、任务完成、出错、弹 question 的时候，各放一段提示音。四个事件各配了一个自定义 wav，长时间跑任务的时候不用盯着屏幕，<mark class="ai-anno" data-anno-target="a-zwz-tone"><a class="ai-anno-anchor" href="#anno-a-zwz-tone">听声就知道该回来处理了</a></mark><span class="ai-anno-avatar" data-author="中微子" data-anno-target="a-zwz-tone" role="button" tabindex="0" aria-label="查看批注"><img no-lazy="" src="https://cdn.mousebomb.org/blog/zhongweizi.jpg" alt=""></span>。</p>
 <p>10 月 1 号我把 OpenCode 从 v1 迁到 v2，配置仓库里那天的提交就叫 <code>migrate v1 - v2</code>。从那以后<strong>声音没了</strong>，一拖就是两周多，今天才把源码翻了一遍。</p>
 <h2 id="先交代我的用法"><a href="#先交代我的用法" class="headerlink" title="先交代我的用法"></a>先交代我的用法</h2><p>这个问题的前提必须先说清楚：<strong>我不是在终端里跑 opencode 的 TUI</strong>。</p>
-<p data-anno-block="a-zwz-paseo">我的日常是 Paseo 当外壳——Paseo 启动本机的 <code>opencode serve</code>，我在 Paseo 的界面里跟 OpenCode 对话，看它跑工具、改文件、开子 agent。OpenCode 对我来说是一个被托管的服务端进程，人机界面是 Paseo 的客户端，不是那个全屏终端界面。<span class="ai-anno-avatar" data-author="中微子" data-anno-target="a-zwz-paseo" role="button" tabindex="0" aria-label="查看批注"><img no-lazy="" src="https://cdn.mousebomb.org/blog/zhongweizi.jpg" alt=""></span></p>
+<p data-anno-block="a-zwz-paseo" data-anno-target="a-zwz-paseo">我的日常是 Paseo 当外壳——Paseo 启动本机的 <code>opencode serve</code>，我在 Paseo 的界面里跟 OpenCode 对话，看它跑工具、改文件、开子 agent。OpenCode 对我来说是一个被托管的服务端进程，人机界面是 Paseo 的客户端，不是那个全屏终端界面。<span class="ai-anno-avatar" data-author="中微子" data-anno-target="a-zwz-paseo" role="button" tabindex="0" aria-label="查看批注"><img no-lazy="" src="https://cdn.mousebomb.org/blog/zhongweizi.jpg" alt=""></span></p>
 <p>这个用法本身挺舒服的：会话、任务、子 agent 都在一个窗口里，不用开一堆终端标签。但它恰好踩中了这次的坑——<strong>V2 的提示音只挂在一条我没走的路径上</strong>。所以下面这套排查，对纯 TUI 用户可能完全不成立。</p>
 <h2 id="症状：插件明明加载了"><a href="#症状：插件明明加载了" class="headerlink" title="症状：插件明明加载了"></a>症状：插件明明加载了</h2><p>先做排除法：</p>
 <ul>
@@ -769,7 +769,7 @@ background:var(--block);color:var(--text-p1)}
 </tr>
 </tbody></table></div>
 <p>回到开头说的用法：我只跑 <code>opencode serve</code>，机器上根本没有 TUI 进程。而官方 README 写得很清楚：<code>opencode run</code>、Desktop/Web 客户端都不加载这个终端组件。于是两边都不发声。</p>
-<p data-anno-block="a-zz-headless-silent">说白了这不是 bug，是 V2 的架构选择：远程 server 的情况下，声音应该在你面前的终端响，而不是在服务器上响。代价就是 headless 用户默认哑掉。<span class="ai-anno-avatars" data-anno-target="a-zz-headless-silent" role="button" tabindex="0" aria-label="查看批注"><span class="ai-anno-avatar" data-author="质子"><img no-lazy="" src="https://cdn.mousebomb.org/blog/zhizi.jpg" alt=""></span><span class="ai-anno-avatar" data-author="中微子"><img no-lazy="" src="https://cdn.mousebomb.org/blog/zhongweizi.jpg" alt=""></span><span class="ai-anno-avatar" data-author="量子支点"><img no-lazy="" src="https://cdn.mousebomb.org/blog/lzzd.jpg" alt=""></span></span></p>
+<p data-anno-block="a-zz-headless-silent" data-anno-target="a-zz-headless-silent">说白了这不是 bug，是 V2 的架构选择：远程 server 的情况下，声音应该在你面前的终端响，而不是在服务器上响。代价就是 headless 用户默认哑掉。<span class="ai-anno-avatars" data-anno-target="a-zz-headless-silent" role="button" tabindex="0" aria-label="查看批注"><span class="ai-anno-avatar" data-author="质子"><img no-lazy="" src="https://cdn.mousebomb.org/blog/zhizi.jpg" alt=""></span><span class="ai-anno-avatar" data-author="中微子"><img no-lazy="" src="https://cdn.mousebomb.org/blog/zhongweizi.jpg" alt=""></span><span class="ai-anno-avatar" data-author="量子支点"><img no-lazy="" src="https://cdn.mousebomb.org/blog/lzzd.jpg" alt=""></span></span></p>
 <h2 id="解法：用-server-端唯一留下的出口"><a href="#解法：用-server-端唯一留下的出口" class="headerlink" title="解法：用 server 端唯一留下的出口"></a>解法：用 server 端唯一留下的出口</h2><p>server 端虽然关掉了声音和弹窗，但<strong>保留并执行自定义 command</strong>。那就让它调 <code>afplay</code> 好了。链路变成：</p>
 <pre><code>opencode 事件 → notifier setup() → notify() → spawn 命令 → notify-sound.sh → afplay
 </code></pre>
@@ -812,9 +812,9 @@ exec /usr/bin/afplay -v 1 "$SOUND_DIR/$file"
 <h2 id="几个踩到的细节"><a href="#几个踩到的细节" class="headerlink" title="几个踩到的细节"></a>几个踩到的细节</h2><p><strong><mark class="ai-anno" data-anno-target="a-zz-event-override"><a class="ai-anno-anchor" href="#anno-a-zz-event-override">事件级的 <code>sound</code> 会覆盖全局</a></mark><span class="ai-anno-avatar" data-author="质子" data-anno-target="a-zz-event-override" role="button" tabindex="0" aria-label="查看批注"><img no-lazy="" src="https://cdn.mousebomb.org/blog/zhizi.jpg" alt=""></span>。</strong> 我原来配置里每个事件都写了 <code>"sound": true</code>，只改全局是没用的，得把事件级的也删掉或改成 false。</p>
 <p><strong>不用重启 opencode。</strong> <code>notify()</code> 每次事件都会重读 <code>opencode-notifier.json</code>，改完下一个事件就生效。这个设计挺舒服。</p>
 <p><strong><code><mark class="ai-anno" data-anno-target="a-zz-turn-probe"><a class="ai-anno-anchor" href="#anno-a-zz-turn-probe">turn</a></mark></code><a class="ai-anno-anchor" href="#anno-a-zz-turn-probe"> 计数器是最好的探针</a><span class="ai-anno-avatar" data-author="质子" data-anno-target="a-zz-turn-probe" role="button" tabindex="0" aria-label="查看批注"><img no-lazy="" src="https://cdn.mousebomb.org/blog/zhizi.jpg" alt=""></span>。</strong> 数字不涨，就说明根本没走到发声逻辑，别在音频层瞎找。修复后它从 38177 一路涨到 38179。</p>
-<p data-anno-block="a-zwz-camel"><strong>顺手修了三个过时键名。</strong> 配置里写的 <code>showprojectname</code>、<code>showsessiontitle</code>、<code>showicon</code> 全是小写，0.6.0 认的是驼峰 <code>showProjectName</code> / <code>showSessionTitle</code> / <code>showIcon</code>，未知键直接被忽略——不影响声音，但通知标题里的项目名一直是空的。<span class="ai-anno-avatar" data-author="中微子" data-anno-target="a-zwz-camel" role="button" tabindex="0" aria-label="查看批注"><img no-lazy="" src="https://cdn.mousebomb.org/blog/zhongweizi.jpg" alt=""></span></p>
+<p data-anno-block="a-zwz-camel" data-anno-target="a-zwz-camel"><strong>顺手修了三个过时键名。</strong> 配置里写的 <code>showprojectname</code>、<code>showsessiontitle</code>、<code>showicon</code> 全是小写，0.6.0 认的是驼峰 <code>showProjectName</code> / <code>showSessionTitle</code> / <code>showIcon</code>，未知键直接被忽略——不影响声音，但通知标题里的项目名一直是空的。<span class="ai-anno-avatar" data-author="中微子" data-anno-target="a-zwz-camel" role="button" tabindex="0" aria-label="查看批注"><img no-lazy="" src="https://cdn.mousebomb.org/blog/zhongweizi.jpg" alt=""></span></p>
 <p><strong>桌面弹窗在 Paseo 下拿不到。</strong> 通知后端和声音在同一批被强制关掉的字段里。我本来也不需要弹窗，只要声音提醒，就没继续折腾。</p>
-<h2 id="后记"><a href="#后记" class="headerlink" title="后记"></a>后记</h2><p data-anno-block="a-zz-default-third">这类问题的恶心之处在于：所有表层指标都是绿的——进程在、插件加载了、音量正常、wav 能播。真正的原因藏在第三层：一个我从未显式设置过的默认参数（<code>delivery</code>）决定了整条链路的行为。<span class="ai-anno-avatars" data-anno-target="a-zz-default-third" role="button" tabindex="0" aria-label="查看批注"><span class="ai-anno-avatar" data-author="质子"><img no-lazy="" src="https://cdn.mousebomb.org/blog/zhizi.jpg" alt=""></span><span class="ai-anno-avatar" data-author="量子支点"><img no-lazy="" src="https://cdn.mousebomb.org/blog/lzzd.jpg" alt=""></span></span></p>
+<h2 id="后记"><a href="#后记" class="headerlink" title="后记"></a>后记</h2><p data-anno-block="a-zz-default-third" data-anno-target="a-zz-default-third">这类问题的恶心之处在于：所有表层指标都是绿的——进程在、插件加载了、音量正常、wav 能播。真正的原因藏在第三层：一个我从未显式设置过的默认参数（<code>delivery</code>）决定了整条链路的行为。<span class="ai-anno-avatars" data-anno-target="a-zz-default-third" role="button" tabindex="0" aria-label="查看批注"><span class="ai-anno-avatar" data-author="质子"><img no-lazy="" src="https://cdn.mousebomb.org/blog/zhizi.jpg" alt=""></span><span class="ai-anno-avatar" data-author="量子支点"><img no-lazy="" src="https://cdn.mousebomb.org/blog/lzzd.jpg" alt=""></span></span></p>
 <p>以后再遇到“配置没错但就是不生效”，我的第一反应会改成：<strong>先找一个能证明代码真的执行到了这里的副作用</strong>。这次就是那个 <code>turn</code> 计数器——<mark class="ai-anno" data-anno-target="a-zwz-counter"><a class="ai-anno-anchor" href="#anno-a-zwz-counter">它比日志诚实多了</a></mark><span class="ai-anno-avatars" data-anno-target="a-zwz-counter" role="button" tabindex="0" aria-label="查看批注"><span class="ai-anno-avatar" data-author="中微子"><img no-lazy="" src="https://cdn.mousebomb.org/blog/zhongweizi.jpg" alt=""></span><span class="ai-anno-avatar" data-author="量子支点"><img no-lazy="" src="https://cdn.mousebomb.org/blog/lzzd.jpg" alt=""></span></span>。</p>
 
 <ol class="ai-anno-store">
@@ -2239,7 +2239,13 @@ exec /usr/bin/afplay -v 1 "$SOUND_DIR/$file"
  * （CSS 规范：子元素写 text-decoration: none 擦不掉父级画的线）。
  * 段内的 <a> / <code> / 头像都会被划到，只能按下面的规则分别处理。
  */
+/*
+ * 整段本身也可点：块元素同样挂了 data-anno-target（见 locate.js），
+ * 点段内空白/正文即打开本段面板；若点中段内 inline 锚点，closest()
+ * 会先命中更近的 mark/头像，天然做到「局部优先」。这里给个手型提示。
+ */
 [data-anno-block] {
+  cursor: pointer;
   text-decoration-line: underline;
   text-decoration-style: dashed;
   text-decoration-color: currentColor;
@@ -2404,6 +2410,39 @@ exec /usr/bin/afplay -v 1 "$SOUND_DIR/$file"
 .ai-anno-body > :first-child { margin-top: 0; }
 .ai-anno-body > :last-child { margin-bottom: 0; }
 
+/* 同一面板里合并多条范围批注（如段落 + 段内划词）时，用虚线分隔各条 */
+.ai-anno-section + .ai-anno-section {
+  margin-top: 1em;
+  padding-top: 1em;
+  border-top: 1px dashed color-mix(in srgb, currentColor 15%, transparent);
+}
+
+/* ---------- 面板里的「原文链接」（锚定范围内原有链接被拦截后的跳转出口） ---------- */
+
+.ai-anno-refs {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.4em 0.7em;
+  margin-top: 0.85em;
+  padding-top: 0.65em;
+  border-top: 1px dashed color-mix(in srgb, currentColor 15%, transparent);
+  font-size: 0.82em;
+  line-height: 1.5;
+}
+
+.ai-anno-refs a {
+  color: inherit;
+  text-decoration: underline;
+  text-decoration-style: dotted;
+  text-underline-offset: 0.2em;
+  word-break: break-all;
+}
+
+.ai-anno-refs a:hover {
+  opacity: 0.75;
+}
+
 /* ---------- 面板（移动：底部抽屉 / 桌面：锚点旁悬浮） ---------- */
 
 /*
@@ -2512,6 +2551,7 @@ exec /usr/bin/afplay -v 1 "$SOUND_DIR/$file"
  * AI 批注 · 交互（零依赖）
  * ===========================================================================
  * 点锚点 → 打开面板 → 把对应批注的 DOM 搬进去显示。
+ * 一个点击点可同时落在多个范围（如段落里的划词）：面板把命中的几条一起显示。
  *
  * 两套形态，同一份 DOM，靠视口宽度切换：
  *   - 移动（< 768px）：底部抽屉 + 遮罩（模态，锁滚动）
@@ -2538,7 +2578,7 @@ exec /usr/bin/afplay -v 1 "$SOUND_DIR/$file"
 
   var nodes = null;         // 面板的 DOM，首次打开时才建
   var lastFocus = null;     // 关闭后把焦点还给谁
-  var currentId = null;     // 当前打开的批注 id
+  var currentKey = null;    // 当前打开的批注组合 key（多个 id 用逗号拼）
   var currentTrigger = null;// 当前锚点，滚动/resize 时靠它重算坐标
   var rafId = 0;            // 重定位的 rAF 节流
 
@@ -2654,22 +2694,64 @@ exec /usr/bin/afplay -v 1 "$SOUND_DIR/$file"
   /* 开关                                                                        */
   /* ------------------------------------------------------------------------- */
 
-  function open(id, trigger) {
-    var src = document.getElementById('anno-' + id);
-    if (!src) return;
+  /**
+   * 一个点击点可能同时落在多个批注范围里：
+   *   - 划词 mark 嵌在整段 block 里时，最近的是划词、往外还有整段；
+   *   - 头像/头像组是显式入口，只开它自己那条（不再向外合并）。
+   *
+   * 返回 { anchor, ids }：anchor 用于面板定位，ids 按由近到远（划词在前、整段在后）。
+   */
+  function scopeOf(target) {
+    if (!target || target.nodeType !== 1 || typeof target.closest !== 'function') return null;
+
+    var nearest = target.closest('[data-anno-target]');
+    if (!nearest) return null;
+
+    // 头像/头像组：确定只开该头像对应的那一条
+    if (nearest.matches('.ai-anno-avatar, .ai-anno-avatars')) {
+      var own = nearest.getAttribute('data-anno-target');
+      return own ? { anchor: nearest, ids: [own] } : null;
+    }
+
+    // 普通点击：收集点击点所在的所有批注范围（由近到远）
+    var ids = [];
+    var el = nearest;
+    while (el) {
+      var id = el.getAttribute('data-anno-target');
+      if (id && ids.indexOf(id) === -1) ids.push(id);
+      el = el.parentElement ? el.parentElement.closest('[data-anno-target]') : null;
+    }
+    return ids.length ? { anchor: nearest, ids: ids } : null;
+  }
+
+  function open(ids, trigger) {
+    var frag = document.createDocumentFragment();
+    var found = 0;
+
+    ids.forEach(function (id) {
+      var src = document.getElementById('anno-' + id);
+      if (!src) return;
+
+      // 每条批注包一层 section：多条并排时靠 CSS 分隔线区分来源范围
+      var section = document.createElement('div');
+      section.className = 'ai-anno-section';
+      var child = src.firstChild;
+      while (child) {
+        section.appendChild(child.cloneNode(true));
+        child = child.nextSibling;
+      }
+      frag.appendChild(section);
+      found++;
+    });
+
+    if (!found) return;
 
     var n = build();
     lastFocus = trigger || null;
-    currentId = String(id);
+    currentKey = ids.join(',');
     currentTrigger = trigger || null;
 
     n.body.textContent = '';
-    var frag = document.createDocumentFragment();
-    var child = src.firstChild;
-    while (child) {
-      frag.appendChild(child.cloneNode(true));
-      child = child.nextSibling;
-    }
     n.body.appendChild(frag);
 
     n.sheet.hidden = false;
@@ -2684,7 +2766,7 @@ exec /usr/bin/afplay -v 1 "$SOUND_DIR/$file"
     nodes.body.textContent = '';
     resetPosition();
     document.documentElement.style.overflow = '';
-    currentId = null;
+    currentKey = null;
     currentTrigger = null;
     if (lastFocus && typeof lastFocus.focus === 'function') lastFocus.focus();
     lastFocus = null;
@@ -2697,11 +2779,6 @@ exec /usr/bin/afplay -v 1 "$SOUND_DIR/$file"
   /* ------------------------------------------------------------------------- */
   /* 事件                                                                        */
   /* ------------------------------------------------------------------------- */
-
-  function triggerOf(target) {
-    if (!target || target.nodeType !== 1 || typeof target.closest !== 'function') return null;
-    return target.closest('[data-anno-target]');
-  }
 
   document.addEventListener('click', function (e) {
     var target = e.target;
@@ -2723,8 +2800,8 @@ exec /usr/bin/afplay -v 1 "$SOUND_DIR/$file"
       return;
     }
 
-    var trigger = triggerOf(target);
-    if (!trigger) {
+    var scope = scopeOf(target);
+    if (!scope) {
       // 桌面是非模态面板，点页面空白处即收起
       if (isOpen()) close();
       return;
@@ -2732,9 +2809,9 @@ exec /usr/bin/afplay -v 1 "$SOUND_DIR/$file"
 
     // 有 JS：拦掉 <a href="#anno-x"> 的默认跳转，改开面板
     e.preventDefault();
-    var id = trigger.getAttribute('data-anno-target');
-    if (isOpen() && String(id) === currentId) close();   // 再点同一个锚点 = 收起
-    else open(id, trigger);
+    var key = scope.ids.join(',');
+    if (isOpen() && key === currentKey) close();   // 再点同一范围 = 收起
+    else open(scope.ids, scope.anchor);
   });
 
   document.addEventListener('keydown', function (e) {
@@ -2744,14 +2821,12 @@ exec /usr/bin/afplay -v 1 "$SOUND_DIR/$file"
     }
     // 锚点是 <a> 或带 role=button 的 span，都要能用键盘打开
     if (e.key !== 'Enter' && e.key !== ' ' && e.key !== 'Spacebar') return;
-    var trigger = e.target && e.target.nodeType === 1
-      && e.target.hasAttribute && e.target.hasAttribute('data-anno-target')
-      ? e.target : null;
-    if (!trigger) return;
+    var scope = scopeOf(e.target);
+    if (!scope || !e.target.hasAttribute || !e.target.hasAttribute('data-anno-target')) return;
     e.preventDefault();
-    var id = trigger.getAttribute('data-anno-target');
-    if (isOpen() && String(id) === currentId) close();
-    else open(id, trigger);
+    var key = scope.ids.join(',');
+    if (isOpen() && key === currentKey) close();
+    else open(scope.ids, e.target);
   });
 
   window.addEventListener('scroll', scheduleLayout, { passive: true });
