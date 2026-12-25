@@ -58,13 +58,19 @@
 
 
   
-    <link rel="shortcut icon" href="https://flashj.cn/favicon.ico">
-  
 
   
 
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","author":{"@type":"Person","name":"Mousebomb","sameAs":[],"image":"https://cdn.mousebomb.org/blog/avatar.png"},"dateCreated":"2026-10-19T18:10:00+08:00","dateModified":"2026-10-19T18:10:00+08:00","datePublished":"2026-10-19T18:10:00+08:00","description":"我的用法是 Paseo 当外壳、连本机的 opencode serve，不在终端里跑 TUI。10 月 1 号把 OpenCode 从 v1 迁到 v2 之后，opencode-notifier 就再也不响了：插件日志里加载成功，系统音量也正常。翻了 0.6.0 的源码才明白——V2 的 server 端把 delivery 硬编码成 \"command\"，声音弹窗全被强制关掉，只留一个自定义命令的出口，而声音被挪去了我根本不加载的 TUI 组件。","headline":"升级到 OpenCode V2 后提示音没了：opencode-notifier 的 delivery 陷阱","mainEntityOfPage":{"@type":"WebPage","@id":"https://flashj.cn/opencode-notifier-v2-delivery-silent.html"},"publisher":{"@type":"Organization","name":"Mousebomb","sameAs":[],"image":"https://cdn.mousebomb.org/blog/avatar.png","logo":{"@type":"ImageObject","url":"https://cdn.mousebomb.org/blog/avatar.png"}},"url":"https://flashj.cn/opencode-notifier-v2-delivery-silent.html","keywords":"Paseo, 工具软件, OpenCode, 插件, 配置","thumbnailUrl":"https://cdn.mousebomb.org/blog/auto/opencode.webp","image":["https://cdn.mousebomb.org/blog/auto/opencode.webp"]}</script>
-  <script>
+  <link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png">
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
+<link rel="icon" type="image/png" sizes="48x48" href="/favicon-48x48.png">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<link rel="icon" type="image/png" sizes="192x192" href="/favicon-192x192.png">
+<link rel="icon" type="image/png" sizes="512x512" href="/favicon-512x512.png">
+<link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+<script>
 (function () {
   try {
     var t = localStorage.getItem('Stellar.theme');

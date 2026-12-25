@@ -58,13 +58,19 @@
 
 
   
-    <link rel="shortcut icon" href="https://flashj.cn/favicon.ico">
-  
 
   
 
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","author":{"@type":"Person","name":"Mousebomb","sameAs":[],"image":"https://cdn.mousebomb.org/blog/avatar.png"},"dateCreated":"2013-09-01T15:36:00+08:00","dateModified":"2013-09-01T15:36:00+08:00","datePublished":"2013-09-01T15:36:00+08:00","description":"我之前是一个ASer，去年开始搞oc，今年接触cocos2d，学习的过程中有些体会，回顾一下，分享出来，也为更多从flash开发想转到cocos2d的同学做一个汇报和参考。学习cocos2d是一个愉快的过程，因为从starling转换过来觉得无比方便，就像当年从PureMVC转到Robotlegs，相见恨晚的感觉。\n这篇文章记录学习cocos2d中Action的一点小结。\ncocos2d的Action，类似flash中的动作补间动画，但它更为强大。\nFlash中，你可以用动作补间做的所有事情，包括位置、旋转、缩放、颜色、不透明度，Cocos2D里的Action都可以做。 而我们在Flash的开发中，仅仅依靠位置、旋转、缩放、颜色、不透明度的变化是不够做出一款有趣的游戏的——这些仅仅是动画，更全面的动作，是令各项数值产生变化，且分为瞬间变化和随时间变化两种。\nFlash中，我一般使用GTween来控制各项数值的变化。有个例子来阐述：比如做星际争霸中资源量显示的文本，当你消耗或采集到一些资源后，资源量显示文字不会直接变化，而是随时间跳动。那么我通常会创建一个自定义的TextField，实现一对getter和setter，GTween来更改他们的值，加入缓动效果。很多效果都可以透过这样来实现。甚至按照一定规则缓动换贴图。","headline":"从AS到cocos2d-Action","mainEntityOfPage":{"@type":"WebPage","@id":"https://flashj.cn/as-to-cocos2d-action.html"},"publisher":{"@type":"Organization","name":"Mousebomb","sameAs":[],"image":"https://cdn.mousebomb.org/blog/avatar.png","logo":{"@type":"ImageObject","url":"https://cdn.mousebomb.org/blog/avatar.png"}},"url":"https://flashj.cn/as-to-cocos2d-action.html","keywords":"as, action, cocos2d, ios, objective-c","thumbnailUrl":"https://cdn.mousebomb.org/blog/auto/cover-A-tech-azure.webp","image":["https://cdn.mousebomb.org/blog/auto/cover-A-tech-azure.webp"]}</script>
-  <script>
+  <link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png">
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
+<link rel="icon" type="image/png" sizes="48x48" href="/favicon-48x48.png">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<link rel="icon" type="image/png" sizes="192x192" href="/favicon-192x192.png">
+<link rel="icon" type="image/png" sizes="512x512" href="/favicon-512x512.png">
+<link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+<script>
 (function () {
   try {
     var t = localStorage.getItem('Stellar.theme');

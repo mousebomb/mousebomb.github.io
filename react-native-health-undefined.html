@@ -57,13 +57,19 @@
 
 
   
-    <link rel="shortcut icon" href="https://flashj.cn/favicon.ico">
-  
 
   
 
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","author":{"@type":"Person","name":"Mousebomb","sameAs":[],"image":"https://cdn.mousebomb.org/blog/avatar.png"},"dateCreated":"2025-01-20T16:22:22+08:00","dateModified":"2025-01-20T16:22:22+08:00","datePublished":"2025-01-20T16:22:22+08:00","description":"我遇到了React Native HealthKit初始化报错“_reactNativeHealth.default.initHealthKit is not a function (it is undefined)”的问题，发现是因为RN新版本的模块懒加载机制导致NativeModules为空对象。我通过手动获取所需函数并赋值给Kit对象，临时解决了问题，以便继续开发。","headline":"_reactNativeHealth.default.initHealthKit is not a function (it is undefined) 报错","mainEntityOfPage":{"@type":"WebPage","@id":"https://flashj.cn/react-native-health-undefined.html"},"publisher":{"@type":"Organization","name":"Mousebomb","sameAs":[],"image":"https://cdn.mousebomb.org/blog/avatar.png","logo":{"@type":"ImageObject","url":"https://cdn.mousebomb.org/blog/avatar.png"}},"url":"https://flashj.cn/react-native-health-undefined.html","keywords":"App, react-native, 报错, healthkit","thumbnailUrl":"https://cdn.mousebomb.org/blog/auto/202501201621935.png","image":["https://cdn.mousebomb.org/blog/auto/202501201621935.png"]}</script>
-  <script>
+  <link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png">
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
+<link rel="icon" type="image/png" sizes="48x48" href="/favicon-48x48.png">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<link rel="icon" type="image/png" sizes="192x192" href="/favicon-192x192.png">
+<link rel="icon" type="image/png" sizes="512x512" href="/favicon-512x512.png">
+<link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+<script>
 (function () {
   try {
     var t = localStorage.getItem('Stellar.theme');

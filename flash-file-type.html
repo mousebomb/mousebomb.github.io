@@ -56,13 +56,19 @@
 
 
   
-    <link rel="shortcut icon" href="https://flashj.cn/favicon.ico">
-  
 
   
 
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","author":{"@type":"Person","name":"Mousebomb","sameAs":[],"image":"https://cdn.mousebomb.org/blog/avatar.png"},"dateCreated":"2008-04-01T13:17:43+08:00","dateModified":"2008-04-01T13:17:43+08:00","datePublished":"2008-04-01T13:17:43+08:00","description":"SWF文件头\n字段\n类型\n备注\n标识\n8位\n标识字节:\nF代表未压缩\nC代表已压缩(SWF6以后的版本特有)\n标识\n8位\n代表W\n标识\n8位\n代表S\n版本号\n8位\n代表SWF文件的版本，比如0x06代表SWF6\n文件长度\n32位\n整个文件的所占的字节数\n帧大小\nRECT结构\nSWF场景的大小，单位为1twip（1&#x2F;20像素）\n帧速度\n16位\n帧数\n16位\n影片总的帧数目\n\n文件头以三个标识符开始，他们不是0x46, 0x57, 0x53 (“FWS”)就是0x46,0x57, 0x43 (“CWS”)．一个FWS标识表示该文件是未压缩文件．CWS标识表示整个文件，在前八个字节，也就是文件长度字段之后所有的内容，都是开放标准 ZLIB压缩过的．用ZLIB库的数据格式，在Request for Comments (RFCs) 1950到1952文档中有所描述．CWS仅在SWF6以后才允许使用．\n\n在标识符之后的一个字节是版本号．这个版本号不是一个ASCII字符，而是一个8位的数字．例如，SWF4文件的版本号是0x04，不是ASCII字符”4”(0x35)．\n\n","headline":"Flash文件格式说明","mainEntityOfPage":{"@type":"WebPage","@id":"https://flashj.cn/flash-file-type.html"},"publisher":{"@type":"Organization","name":"Mousebomb","sameAs":[],"image":"https://cdn.mousebomb.org/blog/avatar.png","logo":{"@type":"ImageObject","url":"https://cdn.mousebomb.org/blog/avatar.png"}},"url":"https://flashj.cn/flash-file-type.html","keywords":"flash, 文件格式, swf","thumbnailUrl":"https://cdn.mousebomb.org/blog/auto/cover-A-tech-azure.webp","image":["https://cdn.mousebomb.org/blog/auto/cover-A-tech-azure.webp"]}</script>
-  <script>
+  <link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png">
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
+<link rel="icon" type="image/png" sizes="48x48" href="/favicon-48x48.png">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<link rel="icon" type="image/png" sizes="192x192" href="/favicon-192x192.png">
+<link rel="icon" type="image/png" sizes="512x512" href="/favicon-512x512.png">
+<link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+<script>
 (function () {
   try {
     var t = localStorage.getItem('Stellar.theme');

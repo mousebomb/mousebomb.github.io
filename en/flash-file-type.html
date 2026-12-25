@@ -56,13 +56,19 @@
 
 
   
-    <link rel="shortcut icon" href="https://flashj.cn/favicon.ico">
-  
 
   
 
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","author":{"@type":"Person","name":"Mousebomb","sameAs":[],"image":"https://cdn.mousebomb.org/blog/avatar.png"},"dateCreated":"2008-04-01T13:17:43+08:00","dateModified":"2008-04-01T13:17:43+08:00","datePublished":"2008-04-01T13:17:43+08:00","description":"SWF File Header\nField\nType\nComment\nSignature\n8 bits\nSignature byte:\nF indicates uncompressed\nC indicates compressed (specific to SWF6 and later)\nSignature\n8 bits\nRepresents W\nSignature\n8 bits\nRepresents S\nVersion\n8 bits\nRepresents the SWF file version, e.g. 0x06 represents SWF6\nFile Length\n32 bits\nThe total number of bytes occupied by the entire file\nFrame Size\nRECT structure\nThe size of the SWF stage, in units of 1 twip (1&#x2F;20 pixel)\nFrame Rate\n16 bits\nFrame Count\n16 bits\nThe total number of frames in the movie\n\nThe file header begins with three signature bytes, which are either 0x46, 0x57, 0x53 (“FWS”) or 0x46, 0x57, 0x43 (“CWS”). An FWS signature indicates that the file is uncompressed. A CWS signature indicates that the entire file, after the first eight bytes — that is, after the file length field — is compressed using the open standard ZLIB. It uses the ZLIB library data format, which is described in the Request for Comments (RFCs) 1950 through 1952 documents. CWS is only permitted in SWF6 and later.\n\nThe byte following the signature is the version number. This version number is not an ASCII character, but an 8-bit number. For example, the version number of an SWF4 file is 0x04, not the ASCII character “4” (0x35).\n\n","headline":"Flash File Format Description","mainEntityOfPage":{"@type":"WebPage","@id":"https://flashj.cn/en/flash-file-type.html"},"publisher":{"@type":"Organization","name":"Mousebomb","sameAs":[],"image":"https://cdn.mousebomb.org/blog/avatar.png","logo":{"@type":"ImageObject","url":"https://cdn.mousebomb.org/blog/avatar.png"}},"url":"https://flashj.cn/en/flash-file-type.html","keywords":"flash, File Format, swf","thumbnailUrl":"https://cdn.mousebomb.org/blog/auto/cover-A-tech-azure.webp","image":["https://cdn.mousebomb.org/blog/auto/cover-A-tech-azure.webp"]}</script>
-  <script>
+  <link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png">
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
+<link rel="icon" type="image/png" sizes="48x48" href="/favicon-48x48.png">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<link rel="icon" type="image/png" sizes="192x192" href="/favicon-192x192.png">
+<link rel="icon" type="image/png" sizes="512x512" href="/favicon-512x512.png">
+<link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+<script>
 (function () {
   try {
     var t = localStorage.getItem('Stellar.theme');
@@ -865,9 +871,8 @@ background:var(--block);color:var(--text-p1)}
     </section>
     <section class='body'>
     <div class="related-posts"><a class="item" href="&#x2F;en&#x2F;air-file-relation.html" title="AIR manages file associations"><span class="title">AIR manages file associations</span><span class="excerpt">For file association management, the flash.desktop.NativeApplication class in AIR provides 4 methods:
-isSetAsDefaultA...</span></a><a class="item" href="&#x2F;en&#x2F;Ruffle-Flash-Emulator.html" title="Rediscovering the old Flash days: how to run Flash in 2025"><span class="title">Rediscovering the old Flash days: how to run Flash in 2025</span><span class="excerpt">We all know that Flash hit the self-destruct button years ago — the moment Jobs wrote &quot;Thoughts on Flash&quot; — and began...</span></a><a class="item" href="&#x2F;en&#x2F;addeventlistener-with-arg.html" title="Passing parameters to addEventListener event listeners"><span class="title">Passing parameters to addEventListener event listeners</span><span class="excerpt">In AS3, an addEventListener listener automatically passes an event object argument to the handler function, but it ca...</span></a><a class="item" href="&#x2F;en&#x2F;adobe-air-15-cookbook.html" title="Adobe AIR 1.5 Cookbook!"><span class="title">Adobe AIR 1.5 Cookbook!</span><span class="excerpt">The Adobe AIR 1.5 Cookbook is out.
-
-In addition to AIR 1.5 being released today, the Adobe AIR 1.5 Cookbook is also b...</span></a><a class="item" href="&#x2F;en&#x2F;2011-3-27天地行北京站.html" title="2011.3.27 Tiandixing Beijing Stop"><span class="title">2011.3.27 Tiandixing Beijing Stop</span><span class="excerpt">Latest Events2011 RIA Tian Di Xing Beijing City Elite Forum
+isSetAsDefaultA...</span></a><a class="item" href="&#x2F;en&#x2F;Ruffle-Flash-Emulator.html" title="Rediscovering the old Flash days: how to run Flash in 2025"><span class="title">Rediscovering the old Flash days: how to run Flash in 2025</span><span class="excerpt">We all know that Flash hit the self-destruct button years ago — the moment Jobs wrote &quot;Thoughts on Flash&quot; — and began...</span></a><a class="item" href="&#x2F;en&#x2F;actionscript-for-multiplayer-games-and-virtual-worlds.html" title="ActionScript for Multiplayer Games and Virtual Worlds[Download]"><span class="title">ActionScript for Multiplayer Games and Virtual Worlds[Download]</span><span class="excerpt">ActionScript for Multiplayer Games and Virtual Worlds Book Overview
+The demand for multiplayer games and virtual worl...</span></a><a class="item" href="&#x2F;en&#x2F;addeventlistener-with-arg.html" title="Passing parameters to addEventListener event listeners"><span class="title">Passing parameters to addEventListener event listeners</span><span class="excerpt">In AS3, an addEventListener listener automatically passes an event object argument to the handler function, but it ca...</span></a><a class="item" href="&#x2F;en&#x2F;2011-3-27天地行北京站.html" title="2011.3.27 Tiandixing Beijing Stop"><span class="title">2011.3.27 Tiandixing Beijing Stop</span><span class="excerpt">Latest Events2011 RIA Tian Di Xing Beijing City Elite Forum
 Event Time: 2011.3.27
 Registration Period: 2011.3.7-2011....</span></a></div></section></div>
 

@@ -60,13 +60,19 @@
 
 
   
-    <link rel="shortcut icon" href="https://flashj.cn/favicon.ico">
-  
 
   
 
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","author":{"@type":"Person","name":"Mousebomb","sameAs":[],"image":"https://cdn.mousebomb.org/blog/avatar.png"},"dateCreated":"2026-09-20T09:53:00+08:00","dateModified":"2026-09-20T09:53:00+08:00","datePublished":"2026-09-20T09:53:00+08:00","description":"Mac 内存莫名被吃光，一查是飞书官方 lark-mcp 留下的几十个孤儿 node 进程。根因是它的 stdio 生命周期只处理了数据流入、没处理管道关闭，宿主退出后进程不自杀；上游 Issue 和 PR 都提了却一直挂着没合并，仓库已停更一年多。","headline":"飞书官方 MCP 导致内存泄露：lark-mcp 孤儿进程排查","mainEntityOfPage":{"@type":"WebPage","@id":"https://flashj.cn/lark-mcp-memory-leak-from-orphan-processes.html"},"publisher":{"@type":"Organization","name":"Mousebomb","sameAs":[],"image":"https://cdn.mousebomb.org/blog/avatar.png","logo":{"@type":"ImageObject","url":"https://cdn.mousebomb.org/blog/avatar.png"}},"url":"https://flashj.cn/lark-mcp-memory-leak-from-orphan-processes.html","keywords":"AI, Trae, agent, MCP, 内存泄露, 飞书, nodejs","thumbnailUrl":"https://cdn.mousebomb.org/blog/auto/feishu-hightech.webp","image":["https://cdn.mousebomb.org/blog/auto/feishu-hightech.webp"]}</script>
-  <script>
+  <link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png">
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
+<link rel="icon" type="image/png" sizes="48x48" href="/favicon-48x48.png">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<link rel="icon" type="image/png" sizes="192x192" href="/favicon-192x192.png">
+<link rel="icon" type="image/png" sizes="512x512" href="/favicon-512x512.png">
+<link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+<script>
 (function () {
   try {
     var t = localStorage.getItem('Stellar.theme');

@@ -58,13 +58,19 @@
 
 
   
-    <link rel="shortcut icon" href="https://flashj.cn/favicon.ico">
-  
 
   
 
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","author":{"@type":"Person","name":"Mousebomb","sameAs":[],"image":"https://cdn.mousebomb.org/blog/avatar.png"},"dateCreated":"2009-09-16T18:00:59+08:00","dateModified":"2009-09-16T18:00:59+08:00","datePublished":"2009-09-16T18:00:59+08:00","description":"问题描述：下午遇到个麻烦：IE7和IE8会拦截flash中navigateToURL(‘xxx’,’_blank’); as2下的getURL一样被拦截。 貌似曾经遇到过这情况，但并不是经常出现，所以一直没去研究被拦截的条件。今天又出现了，正好找找原因。\n搜索一番，发现很多去年的讨论。 有人指出：\n\nIE7和Firefox（我使用的版本是2.0.0.11）会阻止用navigateToURL方法打开新窗口，而AS2中的getURL方法则不会，让人很不爽。既然项目选择了AS3开发，就只能想办法来解决。\n首先当然想到的是ExternalInterface了，测试发现还是会被blocked。后来想添加wmode会不会有所帮助，于是在页面中添加wmode属性为opaque，果然OK了。\n","headline":"getURL或navigateToURL弹出窗口被IE拦截","mainEntityOfPage":{"@type":"WebPage","@id":"https://flashj.cn/geturl-navigatetourl-ie-block.html"},"publisher":{"@type":"Organization","name":"Mousebomb","sameAs":[],"image":"https://cdn.mousebomb.org/blog/avatar.png","logo":{"@type":"ImageObject","url":"https://cdn.mousebomb.org/blog/avatar.png"}},"url":"https://flashj.cn/geturl-navigatetourl-ie-block.html","keywords":"flash, wmode, IE, navigateToURL, 拦截","thumbnailUrl":"https://cdn.mousebomb.org/blog/auto/cover-A-tech-azure.webp","image":["https://cdn.mousebomb.org/blog/auto/cover-A-tech-azure.webp"]}</script>
-  <script>
+  <link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png">
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
+<link rel="icon" type="image/png" sizes="48x48" href="/favicon-48x48.png">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<link rel="icon" type="image/png" sizes="192x192" href="/favicon-192x192.png">
+<link rel="icon" type="image/png" sizes="512x512" href="/favicon-512x512.png">
+<link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+<script>
 (function () {
   try {
     var t = localStorage.getItem('Stellar.theme');

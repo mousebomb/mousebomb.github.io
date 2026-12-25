@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-25T03:22:36.830Z",
+  "generated": "2026-12-25T04:03:10.824Z",
   "lang": "zh-CN",
   "count": 20,
   "total": 604,
@@ -48,8 +48,8 @@
       "cover": "https://cdn.mousebomb.org/blog/auto/pulse-atlas-cover-v2.webp",
       "excerpt": "延续前年在学习养生知识时想起一个有趣的问题，“把脉”这个学中医专业的朋友也是说要经历过很多年很多的病人才能有体会有经验，所以我就在想，一个现代跨界学习中医的人，利用互联网和AI可以如何快速从理性角度建模呢？用 AI 把《脉经》《濒湖脉学》里…",
       "tags": [
-        "AI",
         "中医",
+        "AI",
         "LLM",
         "脉象",
         "开源",
@@ -142,9 +142,9 @@
         "游戏",
         "AI",
         "vibecoding",
-        "DeepSeek",
         "教育",
         "字节跳动",
+        "DeepSeek",
         "生命感悟",
         "GTA",
         "育儿"
@@ -164,8 +164,8 @@
       "tags": [
         "游戏",
         "AI",
-        "DeepSeek",
         "教育",
+        "DeepSeek",
         "育儿"
       ],
       "categories": [

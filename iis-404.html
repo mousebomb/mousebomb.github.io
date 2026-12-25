@@ -55,13 +55,19 @@
 
 
   
-    <link rel="shortcut icon" href="https://flashj.cn/favicon.ico">
-  
 
   
 
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","author":{"@type":"Person","name":"Mousebomb","sameAs":[],"image":"https://cdn.mousebomb.org/blog/avatar.png"},"dateCreated":"2009-09-02T19:13:45+08:00","dateModified":"2009-09-02T19:13:45+08:00","datePublished":"2009-09-02T19:13:45+08:00","description":"刚刚在测试网站，做到flash加载图片的问题，发现加载一个不存在的文件时flash居然还有进度信息，并且到100%后不显示。 丈二和尚摸不着头脑啊，后来用firebug测了一下发现load的那个图居然返回http头是200status，而且还有文件！ 这才想起来是我设置过IIS里的404错误页导致的。\n这里有一个注意点：IIS里设置404错误页有两种方式指定。一种是相对URL，一种是本地文件...","headline":"IIS下404错误页一个注意点","mainEntityOfPage":{"@type":"WebPage","@id":"https://flashj.cn/iis-404.html"},"publisher":{"@type":"Organization","name":"Mousebomb","sameAs":[],"image":"https://cdn.mousebomb.org/blog/avatar.png","logo":{"@type":"ImageObject","url":"https://cdn.mousebomb.org/blog/avatar.png"}},"url":"https://flashj.cn/iis-404.html","keywords":"404, iis","thumbnailUrl":"https://cdn.mousebomb.org/blog/auto/cover-B-deep-ink.webp","image":["https://cdn.mousebomb.org/blog/auto/cover-B-deep-ink.webp"]}</script>
-  <script>
+  <link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png">
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
+<link rel="icon" type="image/png" sizes="48x48" href="/favicon-48x48.png">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<link rel="icon" type="image/png" sizes="192x192" href="/favicon-192x192.png">
+<link rel="icon" type="image/png" sizes="512x512" href="/favicon-512x512.png">
+<link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+<script>
 (function () {
   try {
     var t = localStorage.getItem('Stellar.theme');
