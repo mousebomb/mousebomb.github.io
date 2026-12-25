@@ -863,7 +863,8 @@ if is_global_question(question):
 <h2 id="7-Summary"><a href="#7-Summary" class="headerlink" title="7. Summary"></a>7. Summary</h2><p><code>SummaryIndex</code> is a powerful tool in LlamaIndex for handling global questions. Its core mechanism is to <strong>pass the complete document to the LLM as context and rely on the LLM’s comprehension ability to generate a global summary or answer</strong>. With sensible parameter configuration and a well-optimized flow, you can get high-quality global answers.</p>
 <p>In practice, it’s worth combining <code>VectorStoreIndex</code> and <code>SummaryIndex</code> and automatically selecting the right query engine based on question type, so users get more comprehensive and accurate answers.</p>
 <p>This dual-engine architecture makes the most of both index types: it can handle specific local questions as well as questions that require reading the whole document to answer, providing solid support for building a high-quality question-answering system.</p>
-</article>
+
+<div class="mb-ideas-root" hidden data-post-key="llamaIndex-summaryindex-mechanism" data-post-title="How LlamaIndex&#39;s SummaryIndex Works" data-lang="en" data-api-base="https://mousebomb.org/api"></div></article>
 
 <div class="article-tags slide-up"><a class="tag" href="/en/tags/AI/"><svg class="icon" data-icon="default:hashtag" aria-hidden="true"></svg>AI</a><a class="tag" href="/en/tags/LLM/"><svg class="icon" data-icon="default:hashtag" aria-hidden="true"></svg>LLM</a><a class="tag" href="/en/tags/agent/"><svg class="icon" data-icon="default:hashtag" aria-hidden="true"></svg>agent</a><a class="tag" href="/en/tags/AI-Notes/"><svg class="icon" data-icon="default:hashtag" aria-hidden="true"></svg>AI Notes</a><a class="tag" href="/en/tags/LlamaIndex/"><svg class="icon" data-icon="default:hashtag" aria-hidden="true"></svg>LlamaIndex</a><a class="tag" href="/en/tags/Vectorization/"><svg class="icon" data-icon="default:hashtag" aria-hidden="true"></svg>Vectorization</a></div>
 
@@ -1962,4 +1963,7 @@ if is_global_question(question):
 })();
 </script>
 
-</div></body></html>
+</div>
+<link rel="stylesheet" href="/css/mb-ideas.css?v=2026122507" data-mb-ideas="css">
+<script defer src="/js/mb-ideas.js?v=2026122507" data-mb-ideas="js"></script>
+</body></html>

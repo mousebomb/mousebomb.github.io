@@ -36,15 +36,15 @@
 <meta property="article:tag" content="air">
 <meta property="article:tag" content="flex">
 <meta property="article:tag" content="file">
+<meta property="article:tag" content="fileStream">
 <meta property="article:tag" content="File Operations">
 <meta property="article:tag" content="File System">
-<meta property="article:tag" content="fileStream">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="https://cdn.mousebomb.org/blog/auto/cover-A-tech-azure.webp">
 <meta name="twitter:creator" content="@mousebomb"><meta name="twitter:title" content="AIR File Operations (Part 1): AIR File Basics">
   
   
-  <meta name="keywords" content="as3,ria,flash,air,flex,file,File Operations,File System,fileStream">
+  <meta name="keywords" content="as3,ria,flash,air,flex,file,fileStream,File Operations,File System">
 
   <!-- feed -->
   
@@ -65,7 +65,7 @@
 
   
 
-  <script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","author":{"@type":"Person","name":"Mousebomb","sameAs":[],"image":"https://cdn.mousebomb.org/blog/avatar.png"},"dateCreated":"2008-05-31T01:10:40+08:00","dateModified":"2008-05-31T01:10:40+08:00","datePublished":"2008-05-31T01:10:40+08:00","description":"AIR lets us build applications that work with the file system. Using the classes provided by the Adobe® AIR™ file system API, you can access the host’s file system — reading, managing, creating, and deleting directories and files, writing data to files, and more. I’ve broken working with the file system down into three parts of AIR file operations:\n\nAIR file basics (below)\nUsing the File object to work with files and directories\nUsing the FileStream object to read and write files\n\nLanguage reference for the relevant classes\n\nflash.filesystem.File\nflash.filesystem.FileStream\nflash.filesystem.FileMode\n","headline":"AIR File Operations (Part 1): AIR File Basics","mainEntityOfPage":{"@type":"WebPage","@id":"https://flashj.cn/en/air-file-operation1.html"},"publisher":{"@type":"Organization","name":"Mousebomb","sameAs":[],"image":"https://cdn.mousebomb.org/blog/avatar.png","logo":{"@type":"ImageObject","url":"https://cdn.mousebomb.org/blog/avatar.png"}},"url":"https://flashj.cn/en/air-file-operation1.html","keywords":"as3, ria, flash, air, flex, file, File Operations, File System, fileStream","thumbnailUrl":"https://cdn.mousebomb.org/blog/auto/cover-A-tech-azure.webp","image":["https://cdn.mousebomb.org/blog/auto/cover-A-tech-azure.webp"]}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","author":{"@type":"Person","name":"Mousebomb","sameAs":[],"image":"https://cdn.mousebomb.org/blog/avatar.png"},"dateCreated":"2008-05-31T01:10:40+08:00","dateModified":"2008-05-31T01:10:40+08:00","datePublished":"2008-05-31T01:10:40+08:00","description":"AIR lets us build applications that work with the file system. Using the classes provided by the Adobe® AIR™ file system API, you can access the host’s file system — reading, managing, creating, and deleting directories and files, writing data to files, and more. I’ve broken working with the file system down into three parts of AIR file operations:\n\nAIR file basics (below)\nUsing the File object to work with files and directories\nUsing the FileStream object to read and write files\n\nLanguage reference for the relevant classes\n\nflash.filesystem.File\nflash.filesystem.FileStream\nflash.filesystem.FileMode\n","headline":"AIR File Operations (Part 1): AIR File Basics","mainEntityOfPage":{"@type":"WebPage","@id":"https://flashj.cn/en/air-file-operation1.html"},"publisher":{"@type":"Organization","name":"Mousebomb","sameAs":[],"image":"https://cdn.mousebomb.org/blog/avatar.png","logo":{"@type":"ImageObject","url":"https://cdn.mousebomb.org/blog/avatar.png"}},"url":"https://flashj.cn/en/air-file-operation1.html","keywords":"as3, ria, flash, air, flex, file, fileStream, File Operations, File System","thumbnailUrl":"https://cdn.mousebomb.org/blog/auto/cover-A-tech-azure.webp","image":["https://cdn.mousebomb.org/blog/auto/cover-A-tech-azure.webp"]}</script>
   <link rel="icon" href="/favicon.ico" sizes="any">
 <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png">
 <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
@@ -750,9 +750,10 @@ background:var(--block);color:var(--text-p1)}
 <p>An asynchronous operation runs in the background and fires the corresponding event when it finishes or throws an error. Other code can run while these asynchronous operations are working away in the background. To use the asynchronous versions, you have to set up event listeners, calling the appropriate function with the addEventListener() method of the File or FileStream object.</p>
 <p>The synchronous versions let you write straightforward code without bothering with event listeners. However, no other code can run while a synchronous method is executing, so important processes — display object rendering and animation playback, for instance — may be paused.</p>
 <p>References: <a target="_blank" rel="noopener" href="http://livedocs.adobe.com/air/1/devappsflash/help.html?content=dg_part_6_1.html">http://livedocs.adobe.com/air/1/devappsflash/help.html?content=dg_part_6_1.html(Files and data)</a></p>
-</article>
 
-<div class="article-tags slide-up"><a class="tag" href="/en/tags/as3/"><svg class="icon" data-icon="default:hashtag" aria-hidden="true"></svg>as3</a><a class="tag" href="/en/tags/ria/"><svg class="icon" data-icon="default:hashtag" aria-hidden="true"></svg>ria</a><a class="tag" href="/en/tags/flash/"><svg class="icon" data-icon="default:hashtag" aria-hidden="true"></svg>flash</a><a class="tag" href="/en/tags/air/"><svg class="icon" data-icon="default:hashtag" aria-hidden="true"></svg>air</a><a class="tag" href="/en/tags/flex/"><svg class="icon" data-icon="default:hashtag" aria-hidden="true"></svg>flex</a><a class="tag" href="/en/tags/file/"><svg class="icon" data-icon="default:hashtag" aria-hidden="true"></svg>file</a><a class="tag" href="/en/tags/File-Operations/"><svg class="icon" data-icon="default:hashtag" aria-hidden="true"></svg>File Operations</a><a class="tag" href="/en/tags/File-System/"><svg class="icon" data-icon="default:hashtag" aria-hidden="true"></svg>File System</a><a class="tag" href="/en/tags/fileStream/"><svg class="icon" data-icon="default:hashtag" aria-hidden="true"></svg>fileStream</a></div>
+<div class="mb-ideas-root" hidden data-post-key="air-file-operation1" data-post-title="AIR File Operations (Part 1): AIR File Basics" data-lang="en" data-api-base="https://mousebomb.org/api"></div></article>
+
+<div class="article-tags slide-up"><a class="tag" href="/en/tags/as3/"><svg class="icon" data-icon="default:hashtag" aria-hidden="true"></svg>as3</a><a class="tag" href="/en/tags/ria/"><svg class="icon" data-icon="default:hashtag" aria-hidden="true"></svg>ria</a><a class="tag" href="/en/tags/flash/"><svg class="icon" data-icon="default:hashtag" aria-hidden="true"></svg>flash</a><a class="tag" href="/en/tags/air/"><svg class="icon" data-icon="default:hashtag" aria-hidden="true"></svg>air</a><a class="tag" href="/en/tags/flex/"><svg class="icon" data-icon="default:hashtag" aria-hidden="true"></svg>flex</a><a class="tag" href="/en/tags/file/"><svg class="icon" data-icon="default:hashtag" aria-hidden="true"></svg>file</a><a class="tag" href="/en/tags/fileStream/"><svg class="icon" data-icon="default:hashtag" aria-hidden="true"></svg>fileStream</a><a class="tag" href="/en/tags/File-Operations/"><svg class="icon" data-icon="default:hashtag" aria-hidden="true"></svg>File Operations</a><a class="tag" href="/en/tags/File-System/"><svg class="icon" data-icon="default:hashtag" aria-hidden="true"></svg>File System</a></div>
 
 <div class="article-footer slide-up">
     <section id="license">
@@ -1851,4 +1852,7 @@ Registration Period: 2011.3.7-2011....</span></a></div></section></div>
 })();
 </script>
 
-</div></body></html>
+</div>
+<link rel="stylesheet" href="/css/mb-ideas.css?v=2026122507" data-mb-ideas="css">
+<script defer src="/js/mb-ideas.js?v=2026122507" data-mb-ideas="js"></script>
+</body></html>

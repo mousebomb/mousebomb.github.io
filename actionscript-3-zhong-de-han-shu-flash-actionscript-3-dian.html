@@ -712,7 +712,8 @@ background:var(--block);color:var(--text-p1)}
 <p><strong>传值或传引用</strong><br>按值传入，那么参数对象会复制一份副本供函数内部操作，参数对象本身不会受影响；按引用传入，则不复制副本，函数内操作参数对象的引用，那么会改变参数对象的状态。在ActionScript 3中，所有的参数都是按引用传入的。只不过，基元数据类型式不变对象，传引用和传值的效果一样。所以，如果参数式基元数据类型，那么可以看成是传值；如果不是基元数据类型，就是传引用。</p>
 <p><strong>访问参数信息</strong><br>在ActionScript 2中可以无视一个函数的定义，传入任意多个参数。但是在ActionScript 3中，要严格遵守函数定义，否则就是非法的。为了提供这种传入任意多参数的灵活性，ActionScript 3提供了一个新的关键字…(rest)。只要在参数中定义了…(rest)，那么就可以接受任意多的参数。这些参数，一数组形式保存在rest中。rest只是推荐的命名，可以改成其他名字。</p>
 <p><strong>函数的本质</strong><br>函数一旦执行，一个特殊的对象就建立了。我们称它为“Active Object”，它含有自己的属性和本地变量。函数的本质是这种特殊的Active Object。这个对象我们是不可访问的，属于内建的机制。同时，每个函数都有一个内置的范围链，这是也将被建立，以使Flash Player来检查所有的声明。函数可以层层嵌套，范围链也是如此。最大的范围链当然使全局的范围链了，包括所有的全局变量和函数。<br>函数表达式定义的函数是动态的，因此给我们带来极大的便利，而函数语句定义的相反。</p>
-</article>
+
+<div class="mb-ideas-root" hidden data-post-key="actionscript-3-zhong-de-han-shu-flash-actionscript-3-dian" data-post-title="ActionScript 3中的函数—《Flash ActionScript 3殿堂之路》学习笔记" data-lang="zh" data-api-base="https://mousebomb.org/api"></div></article>
 
 <div class="article-tags slide-up"><a class="tag" href="/tags/flash/"><svg class="icon" data-icon="default:hashtag" aria-hidden="true"></svg>flash</a><a class="tag" href="/tags/as/"><svg class="icon" data-icon="default:hashtag" aria-hidden="true"></svg>as</a><a class="tag" href="/tags/%E5%AD%A6%E4%B9%A0%E7%AC%94%E8%AE%B0/"><svg class="icon" data-icon="default:hashtag" aria-hidden="true"></svg>学习笔记</a></div>
 
@@ -1811,4 +1812,7 @@ For…in&#x2F;for each…in可枚举属性一般就是动态属性For…in和for
 })();
 </script>
 
-</div></body></html>
+</div>
+<link rel="stylesheet" href="/css/mb-ideas.css?v=2026122507" data-mb-ideas="css">
+<script defer src="/js/mb-ideas.js?v=2026122507" data-mb-ideas="js"></script>
+</body></html>

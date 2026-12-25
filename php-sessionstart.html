@@ -740,7 +740,8 @@ background:var(--block);color:var(--text-p1)}
 <p>function checkdir($basedir){<br>if ($dh &#x3D; opendir($basedir)) {<br>   while (($file &#x3D; readdir($dh)) !&#x3D;&#x3D; false) {<br>    if ($file !&#x3D; ‘.’ &amp;&amp; $file !&#x3D; ‘..’){<br>     if (!is_dir($basedir.”&#x2F;“.$file)) {<br>      echo “filename: $basedir&#x2F;<br>$file “.checkBOM(“$basedir&#x2F;$file”).”<br>“;<br>     }else{<br>      $dirname &#x3D; $basedir.”&#x2F;“.<br>$file;<br>      checkdir($dirname);<br>     }<br>    }<br>   }<br>closedir($dh);<br>}<br>}</p>
 <p>function checkBOM ($filename) {<br>global $auto;<br>$contents &#x3D; file_get_contents($filename);<br>$charset[1] &#x3D; substr($contents, 0, 1);<br>$charset[2] &#x3D; substr($contents, 1, 1);<br>$charset[3] &#x3D; substr($contents, 2, 1);<br>if (ord($charset[1]) &#x3D;&#x3D; 239 &amp;&amp; ord($charset[2]) &#x3D;&#x3D; 187 &amp;&amp;<br>ord($charset[3]) &#x3D;&#x3D; 191) {<br>   if ($auto &#x3D;&#x3D; 1) {<br>    $rest &#x3D; substr($contents, 3);<br>    rewrite ($filename, $rest);<br>    return (“BOM found,<br>automatically removed.”);<br>   } else {<br>    return (“BOM found. “);<br>   }<br>}<br>else return (“BOM Not Found.”);<br>}</p>
 <p>function rewrite ($filename, $data) {<br>$filenum &#x3D; fopen($filename, “w”);<br>flock($filenum, LOCK_EX);<br>fwrite($filenum, $data);<br>fclose($filenum);<br>}<br>?&gt;</p>
-</article>
+
+<div class="mb-ideas-root" hidden data-post-key="php-sessionstart" data-post-title="Php中session_start()出错解决方法" data-lang="zh" data-api-base="https://mousebomb.org/api"></div></article>
 
 <div class="article-tags slide-up"><a class="tag" href="/tags/%E9%94%99%E8%AF%AF/"><svg class="icon" data-icon="default:hashtag" aria-hidden="true"></svg>错误</a><a class="tag" href="/tags/PHP/"><svg class="icon" data-icon="default:hashtag" aria-hidden="true"></svg>PHP</a><a class="tag" href="/tags/MYSQL/"><svg class="icon" data-icon="default:hashtag" aria-hidden="true"></svg>MYSQL</a><a class="tag" href="/tags/session/"><svg class="icon" data-icon="default:hashtag" aria-hidden="true"></svg>session</a></div>
 
@@ -1839,4 +1840,7 @@ Warning: require_once(.&#x2F;libraries&#x2F;common.in...</span></a><a class="ite
 })();
 </script>
 
-</div></body></html>
+</div>
+<link rel="stylesheet" href="/css/mb-ideas.css?v=2026122507" data-mb-ideas="css">
+<script defer src="/js/mb-ideas.js?v=2026122507" data-mb-ideas="js"></script>
+</body></html>

@@ -735,7 +735,8 @@ background:var(--block);color:var(--text-p1)}
 <h3 id="5-Use-closeCursor-to-release-resources"><a href="#5-Use-closeCursor-to-release-resources" class="headerlink" title="5. Use closeCursor() to release resources"></a>5. Use closeCursor() to release resources</h3><p>Before querying, if you have already executed query(), you need to run PDOStatement::closeCursor() to release the database resource connection. So I changed it to:</p>
 <p>###Transaction function transaction($sqlQueue) { &#x2F;&#x2F;$this-&gt;connection(); if(count($sqlQueue)&gt;0) { &#x2F;* * Manual says: * If you do not fetch all of the data in a result set before issuing your next call to PDO::query(), your call may fail. Call PDOStatement::closeCursor() to release the database resources associated with the PDOStatement object before issuing your next call to PDO::query(). * *&#x2F; $this-&gt;result-&gt;closeCursor(); if($this-&gt;charset !&#x3D;&#x3D; NULL) { $this-&gt;db-&gt;exec(“SET NAMES “.$this-&gt;charset); }else{ $this-&gt;db-&gt;exec(“SET NAMES utf8”); } try { $this-&gt;db-&gt;setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION); $this-&gt;db-&gt;setAttribute(PDO::MYSQL_ATTR_USE_BUFFERED_QUERY, true); $this-&gt;db-&gt;beginTransaction(); foreach ($sqlQueue as $sql) { $this-&gt;db-&gt;exec($sql); } $this-&gt;db-&gt;commit(); return true; } catch (Exception $e) { $this-&gt;logWriter-&gt;writeLog(“事务处理出错:”.$e-&gt;getMessage().”\nSQL语句:”.Utils::arrToString($sqlQueue)); $this-&gt;db-&gt;rollBack(); return false; } }else{ return false; } }</p>
 <p>Problem solved. (In fact this solution is the same as #2.)</p>
-</article>
+
+<div class="mb-ideas-root" hidden data-post-key="pdo-transaction-err-in-php" data-post-title="PDO transaction error?" data-lang="en" data-api-base="https://mousebomb.org/api"></div></article>
 
 <div class="article-tags slide-up"><a class="tag" href="/en/tags/Error/"><svg class="icon" data-icon="default:hashtag" aria-hidden="true"></svg>Error</a><a class="tag" href="/en/tags/PHP/"><svg class="icon" data-icon="default:hashtag" aria-hidden="true"></svg>PHP</a><a class="tag" href="/en/tags/MYSQL/"><svg class="icon" data-icon="default:hashtag" aria-hidden="true"></svg>MYSQL</a><a class="tag" href="/en/tags/pdo/"><svg class="icon" data-icon="default:hashtag" aria-hidden="true"></svg>pdo</a><a class="tag" href="/en/tags/transaction/"><svg class="icon" data-icon="default:hashtag" aria-hidden="true"></svg>transaction</a></div>
 
@@ -1834,4 +1835,7 @@ background:var(--block);color:var(--text-p1)}
 })();
 </script>
 
-</div></body></html>
+</div>
+<link rel="stylesheet" href="/css/mb-ideas.css?v=2026122507" data-mb-ideas="css">
+<script defer src="/js/mb-ideas.js?v=2026122507" data-mb-ideas="js"></script>
+</body></html>

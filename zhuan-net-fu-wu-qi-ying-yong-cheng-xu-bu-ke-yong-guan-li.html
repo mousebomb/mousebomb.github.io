@@ -728,7 +728,8 @@ background:var(--block);color:var(--text-p1)}
 <p>如果是”开始执行(不调试)”，就在浏览器里显示：服务器应用程序不可用<br>您试图在此 Web 服务器上访问的 Web 应用程序当前不可用。请点击 Web 浏览器中的“刷新”按钮重试您的请求。 管理员注意事项: 详述此特定请求失败原因的错误信息可在 Web 服务器的系统事件日志中找到。请检查此日志项以查明导致该错误发生的原因。查过日志，显示是：aspnet_wp.exe (PID: 1576)意外停止。实在无懒，郁闷的很，看过msdn的帮助，也在网上找了些资料，添加修改过用户，修改过machine.config里的相应配置，如标签的userName,password，标签debug等，未果，没办法，最后一个杀手锏，csdn上不是有很多牛人吗，开帖求助(<a target="_blank" rel="noopener" href="http://community.csdn.net/Expert">http://community.csdn.net/Expert</a> … 吹揭桓鯢ramework1.1 SP1 安全更新程序会引起这个现象，我又好像没有装这个(但又不能确定自己倒底是装了还是没装，因为以前用windows update更新过一些包)，应该不会是这个原因吧，在”添加&#x2F;删除程序”里也没有找到安装过Framework sp1的痕迹，后来想想既然不能确定是不是装了，那不如先装个，然后卸载，反正是没戏了，死马当活马医，在microsoft的网站上也找了些资料，可以确定我的机子没有装Framework SP1(<a target="_blank" rel="noopener" href="http://support.microsoft.com/kb/">http://support.microsoft.com/kb/</a> ..</p>
 <p>上面的问题解决了，又冒出来一个新问题，真的是一波刚平，一波又起，在vs2003里不能调试，用菜单里的：调试—-启动 就出错：试图运行项目时出错: 无法在 Web 服务器上启动调试。灾难性故障,如果不调试：调试—-开始执行(不调试) 没问题，现象正常，可以在IE里浏览，虽然将就着可以用，但想到这东西就是不顺眼，还是要想办法解决掉才能安心睡觉呀，问了同事，他说他们一般用”开始执行(不调试)”，在他们的机子上我也试了，也存在这个现象。看了MSDN帮助，看得我都糊了。最后试了下，把项目属性里”调试”–”启用asp.net调试”的值由true设为false，这样行是行，去掉了那个弹出的”无法在Web服务器上启动调试”的窗口，但这样做跟那个”开始执行(不调试)”不是一样的效果吗，换汤不换药，最后把我添加的用户及aspnet用户加到Debugger Users组，重启了次电脑，新建项目，ok，问题就这样解决了，想不到天空是如此的蓝！</p>
 </blockquote>
-</article>
+
+<div class="mb-ideas-root" hidden data-post-key="zhuan-net-fu-wu-qi-ying-yong-cheng-xu-bu-ke-yong-guan-li" data-post-title="[转].net服务器应用程序不可用 管理员注意事项: 详述此特定请求失败原因的错误信息" data-lang="zh" data-api-base="https://mousebomb.org/api"></div></article>
 
 <div class="article-tags slide-up"><a class="tag" href="/tags/web/"><svg class="icon" data-icon="default:hashtag" aria-hidden="true"></svg>web</a><a class="tag" href="/tags/NET/"><svg class="icon" data-icon="default:hashtag" aria-hidden="true"></svg>.NET</a></div>
 
@@ -1829,4 +1830,7 @@ background:var(--block);color:var(--text-p1)}
 })();
 </script>
 
-</div></body></html>
+</div>
+<link rel="stylesheet" href="/css/mb-ideas.css?v=2026122507" data-mb-ideas="css">
+<script defer src="/js/mb-ideas.js?v=2026122507" data-mb-ideas="js"></script>
+</body></html>

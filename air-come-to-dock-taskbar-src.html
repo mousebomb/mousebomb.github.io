@@ -713,7 +713,8 @@ background:var(--block);color:var(--text-p1)}
 <article class="md-text content slide-up"><p><a target="_blank" rel="noopener" href="http://www.flashj.cn/wp/?p=60">饭否1.7发布</a>了,增加的最小化到系统托盘的功能部分代码分享:</p>
 <span id="more"></span>
 <p>&#x2F;**关闭&amp;最小化到托盘按钮点击事件处理*&#x2F; public function clickWindowHandler(e:Event):void { if (e.target &#x3D;&#x3D; minBtn) { createIcon(); stage.nativeWindow.visible&#x3D;false; } if (e.target &#x3D;&#x3D; closeBtn) { NativeApplication.nativeApplication.exit(); } } &#x2F;**从后台再现窗体*&#x2F; public function reappear(e:ScreenMouseEvent&#x3D;null):void{ stage.nativeWindow.visible&#x3D;true; removeIcon(); } &#x2F;**创建托盘图标*&#x2F; public function createIcon():void { NativeApplication.nativeApplication.autoExit &#x3D; false; var icon:Loader &#x3D; new Loader(); var iconMenu:NativeMenu &#x3D; new NativeMenu(); var exitCommand:NativeMenuItem &#x3D; iconMenu.addItem(new NativeMenuItem(“退出”)); exitCommand.addEventListener(Event.SELECT, function(event:Event):void { NativeApplication.nativeApplication.icon.bitmaps &#x3D; []; NativeApplication.nativeApplication.exit(); } ); if (NativeApplication.supportsSystemTrayIcon) { NativeApplication.nativeApplication.autoExit &#x3D; false; icon.contentLoaderInfo.addEventListener(Event.COMPLETE, iconLoadComplete); icon.load(new URLRequest(“resource&#x2F;icons&#x2F;i16.png”)); var systray:SystemTrayIcon&#x3D;NativeApplication.nativeApplication.icon as SystemTrayIcon; systray.tooltip &#x3D; “饭否AIR客户端”; systray.menu &#x3D; iconMenu; systray.addEventListener(MouseEvent.CLICK,reappear); } if (NativeApplication.supportsDockIcon) { icon.contentLoaderInfo.addEventListener(Event.COMPLETE,iconLoadComplete); icon.load(new URLRequest(“resource&#x2F;icons&#x2F;i128.png”)); var dock:DockIcon &#x3D; NativeApplication.nativeApplication.icon as DockIcon; dock.menu &#x3D; iconMenu; dock.addEventListener(MouseEvent.CLICK,reappear);&#x2F;&#x2F;这种情况我没法测试 也不知道会不会有问题,所以先Alpha一下 } } &#x2F;**移除托盘图标*&#x2F; public function removeIcon():void { NativeApplication.nativeApplication.icon.bitmaps &#x3D; []; } private function iconLoadComplete(event:Event):void { NativeApplication.nativeApplication.icon.bitmaps &#x3D; [event.target.content.bitmapData]; }</p>
-</article>
+
+<div class="mb-ideas-root" hidden data-post-key="air-come-to-dock-taskbar-src" data-post-title="AIR应用程序最小化到托盘(Windows)实战代码分享" data-lang="zh" data-api-base="https://mousebomb.org/api"></div></article>
 
 <div class="article-tags slide-up"><a class="tag" href="/tags/flash/"><svg class="icon" data-icon="default:hashtag" aria-hidden="true"></svg>flash</a><a class="tag" href="/tags/as3/"><svg class="icon" data-icon="default:hashtag" aria-hidden="true"></svg>as3</a><a class="tag" href="/tags/ria/"><svg class="icon" data-icon="default:hashtag" aria-hidden="true"></svg>ria</a><a class="tag" href="/tags/air/"><svg class="icon" data-icon="default:hashtag" aria-hidden="true"></svg>air</a><a class="tag" href="/tags/%E9%A5%AD%E5%90%A6/"><svg class="icon" data-icon="default:hashtag" aria-hidden="true"></svg>饭否</a></div>
 
@@ -1814,4 +1815,7 @@ background:var(--block);color:var(--text-p1)}
 })();
 </script>
 
-</div></body></html>
+</div>
+<link rel="stylesheet" href="/css/mb-ideas.css?v=2026122507" data-mb-ideas="css">
+<script defer src="/js/mb-ideas.js?v=2026122507" data-mb-ideas="js"></script>
+</body></html>

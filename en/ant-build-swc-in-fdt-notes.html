@@ -712,7 +712,8 @@ background:var(--block);color:var(--text-p1)}
 <article class="md-text content slide-up"><p>This afternoon I ran into an issue where Chinese output from Ant in the console was fine, but the Chinese output from mxmlc was garbled. The cause was that flexTasks was using <code>$&#123;FLEX\_HOME&#125;/ant/lib/flexTasks.jar</code> from a different version of the SDK — switching to the matching one fixed it.</p>
 <p>For the mxmlc parameter documentation of the Ant tasks provided by the FLEX SDK, see <a target="_blank" rel="noopener" href="http://livedocs.adobe.com/flex/3/html/help.html?content=compilers_13.html">http://livedocs.adobe.com/flex/3/html/help.html?content=compilers_13.html</a></p>
 <p>If you run Ant tasks in FDT and hit “Java heap space” while mxmlc is compiling a swf, the reason is that some of the swc files used as libraries are too large, or there are too many of them, so memory runs out and you need to give it more: in FDT go to window-&gt;preferences-&gt;java-&gt;installed jres-&gt; select the current entry and click edit, then set the default vm arguments, for example -Xms64m -Xmx512m.</p>
-</article>
+
+<div class="mb-ideas-root" hidden data-post-key="ant-build-swc-in-fdt-notes" data-post-title="Notes on compiling SWF with ant in FDT" data-lang="en" data-api-base="https://mousebomb.org/api"></div></article>
 
 <div class="article-tags slide-up"><a class="tag" href="/en/tags/as3/"><svg class="icon" data-icon="default:hashtag" aria-hidden="true"></svg>as3</a><a class="tag" href="/en/tags/ant/"><svg class="icon" data-icon="default:hashtag" aria-hidden="true"></svg>ant</a><a class="tag" href="/en/tags/fdt/"><svg class="icon" data-icon="default:hashtag" aria-hidden="true"></svg>fdt</a><a class="tag" href="/en/tags/mxmlc/"><svg class="icon" data-icon="default:hashtag" aria-hidden="true"></svg>mxmlc</a></div>
 
@@ -1809,4 +1810,7 @@ The demand for multiplayer games and virtual worl...</span></a><a class="item" h
 })();
 </script>
 
-</div></body></html>
+</div>
+<link rel="stylesheet" href="/css/mb-ideas.css?v=2026122507" data-mb-ideas="css">
+<script defer src="/js/mb-ideas.js?v=2026122507" data-mb-ideas="js"></script>
+</body></html>

@@ -730,7 +730,8 @@ background:var(--block);color:var(--text-p1)}
 <h2 id="施救方案："><a href="#施救方案：" class="headerlink" title="施救方案："></a>施救方案：</h2><h3 id="方案1："><a href="#方案1：" class="headerlink" title="方案1："></a>方案1：</h3><p><strong>PHP代码:</strong> &#x2F;&#x2F;… $contents &#x3D; base64_encode(file_get_contents(“$文件路径”)); return $contents; <strong>AS代码:</strong> protected function onCallResult(re:String):void { var fileBytes:ByteArray &#x3D; Base64.decodeToByteArray(re); &#x2F;&#x2F;fileBytes已获得. 可以有很多用途,比如,用Loader载入一幅图片… &#x2F;&#x2F;… } 此法将文件以base64的字符串返回，flash中再解码为ByteArray，使用这一招需要import <a target="_blank" rel="noopener" href="http://dynamicflash.com/goodies/base64/">http://dynamicflash.com/goodies/base64/</a> 提供的类<br>如果你懒得去，可以在我<a target="_blank" rel="noopener" href="https://cdn.mousebomb.org/blog/wp/wp-content/uploads/2008/08/comdynamicflash.rar">这里下载</a>。</p>
 <h3 id="方案2："><a href="#方案2：" class="headerlink" title="方案2："></a>方案2：</h3><p>其实关键就是这个，不能以为在Flash中设置了NetConnection.objectEncoding &#x3D; ObjectEncoding.AMF3就行，实际上，更重要的是AMFPHP这边要设置为AMF3编码。 在<strong>PHP代码</strong>中加入 $GLOBALS[‘amfphp’][‘encoding’] &#x3D; ‘amf3’; <strong>AS代码</strong>比如可以这么写 protected function onCallResult(re:ByteArray):void { &#x2F;&#x2F;….直接用re喽 } 问题迎刃而解…… 记录与此，其实这本不成问题……希望本文对你有用，遇到同样情况，不用像我一样走很多弯路。 这个问题从昨天晚上就使我非常困扰，经过20小时多的奋战，搜救行动终于取得了进展，得到两条解决方案。 尽管实现了需要的效果，但依然有困惑：似乎这个问题<strong>只存在于FLASH中</strong>，FLEX是没问题的。<a target="_blank" rel="noopener" href="http://forum.sephiroth.it/showpost.php?p=33014&postcount=13">有人</a>也这么说。 感慨：中文技术总结太少，总搜索不到。这次真是倒霉大了，险些连英文的我都没找到…… 感谢：<a target="_blank" rel="noopener" href="http://www.kingnare.com/auzn/">AuZn</a>、<a target="_blank" rel="noopener" href="http://www.duzengqiang.com/">杜增强</a>、<a target="_blank" rel="noopener" href="http://www.riahome.cn/">Y-boy</a>、<a target="_blank" rel="noopener" href="http://www.huoshan.org/">寂寞火山</a>提供的线索……</p>
 <p>参考资料：<br><a target="_blank" rel="noopener" href="http://forum.sephiroth.it/showthread.php?t=10194">http://forum.sephiroth.it/showthread.php?t=10194</a> 此论坛某仁兄提问“<strong>Blob field not casted to ByteArray upon sending to AS3</strong> ”<br><a target="_blank" rel="noopener" href="http://www.astorm.ch/blog/index.php?post/2008/04/01/Remoting-et-ByteArray-avec-Flash-et-AS3">http://www.astorm.ch/blog/index.php?post/2008/04/01/Remoting-et-ByteArray-avec-Flash-et-AS3</a> <strong>Remoting et ByteArray avec Flash et AS3</strong></p>
-</article>
+
+<div class="mb-ideas-root" hidden data-post-key="flash-amfphp-read-bytearray-err" data-post-title="Flash从amfphp中读ByteArray出错解决" data-lang="zh" data-api-base="https://mousebomb.org/api"></div></article>
 
 <div class="article-tags slide-up"><a class="tag" href="/tags/flash/"><svg class="icon" data-icon="default:hashtag" aria-hidden="true"></svg>flash</a><a class="tag" href="/tags/as3/"><svg class="icon" data-icon="default:hashtag" aria-hidden="true"></svg>as3</a><a class="tag" href="/tags/ByteArray/"><svg class="icon" data-icon="default:hashtag" aria-hidden="true"></svg>ByteArray</a><a class="tag" href="/tags/%E9%94%99%E8%AF%AF/"><svg class="icon" data-icon="default:hashtag" aria-hidden="true"></svg>错误</a><a class="tag" href="/tags/amfphp/"><svg class="icon" data-icon="default:hashtag" aria-hidden="true"></svg>amfphp</a><a class="tag" href="/tags/remote/"><svg class="icon" data-icon="default:hashtag" aria-hidden="true"></svg>remote</a></div>
 
@@ -1835,4 +1836,7 @@ background:var(--block);color:var(--text-p1)}
 })();
 </script>
 
-</div></body></html>
+</div>
+<link rel="stylesheet" href="/css/mb-ideas.css?v=2026122507" data-mb-ideas="css">
+<script defer src="/js/mb-ideas.js?v=2026122507" data-mb-ideas="js"></script>
+</body></html>

@@ -718,7 +718,8 @@ background:var(--block);color:var(--text-p1)}
 <p>前车之鉴后车之戒，这个状况是很好的借鉴，注意：由于AS3中除了基元数据类型（Boolean、int、Number、String、uint）之外都是<strong>引用类型</strong>，Object、Array都是引用类型。所以在3次循环中push过Object后，数组中保存的是对Object的引用，而三次给Object的内容赋值，这样改变的其实是数组中的该Object内存地址内容，所以循环赋值结束，Object一直是指向同一个内存地址的内容，而它最终内容是“无法正常访问网站请联系我公司”。 因此，我们需要三个指向不同内存地址的Object来push，所以每次push的Object应该是独自被new出来的。</p>
 <p>参考资料：《FLASH ACTIONSCRIPT3殿堂之路》第二章</p>
 <p>我曾经做的笔记：<a target="_blank" rel="noopener" href="http://www.flashj.cn/pjblog/article.asp?id=194">http://www.flashj.cn/pjblog/article.asp?id=194</a></p>
-</article>
+
+<div class="mb-ideas-root" hidden data-post-key="array-push-object-ref" data-post-title="Array.push(Object)后数组里只保留最后一项" data-lang="zh" data-api-base="https://mousebomb.org/api"></div></article>
 
 <div class="article-tags slide-up"><a class="tag" href="/tags/flash/"><svg class="icon" data-icon="default:hashtag" aria-hidden="true"></svg>flash</a><a class="tag" href="/tags/as3/"><svg class="icon" data-icon="default:hashtag" aria-hidden="true"></svg>as3</a><a class="tag" href="/tags/Array/"><svg class="icon" data-icon="default:hashtag" aria-hidden="true"></svg>Array</a><a class="tag" href="/tags/object/"><svg class="icon" data-icon="default:hashtag" aria-hidden="true"></svg>object</a></div>
 
@@ -1818,4 +1819,7 @@ The demand for multiplayer games and virtual worlds has exp...</span></a><a clas
 })();
 </script>
 
-</div></body></html>
+</div>
+<link rel="stylesheet" href="/css/mb-ideas.css?v=2026122507" data-mb-ideas="css">
+<script defer src="/js/mb-ideas.js?v=2026122507" data-mb-ideas="js"></script>
+</body></html>

@@ -721,7 +721,8 @@ background:var(--block);color:var(--text-p1)}
 <p>单独测试子影片是没有问题的构造函数执行时trace(stage)为[object Stage]. 这说明子影片在执行构造函数时已经可以访问stage了. 而当子影片被load进主影片时,情况就不同了,构造函数执行时trace(stage)为null. 这说明被load的子影片是先执行构造函数再和”舞台”交涉. 在执行构造函数时他根本不知道stage是个什么玩意(个人观点). 因此,我把子影片中对stage的操作放到了ADDED_TO_STAGE事件里就OK了.</p>
 <p>public function MousebombV9Index() { init(); } private function init():void { &#x2F;&#x2F;***其他语句…. this.addEventListener(Event.ADDED_TO_STAGE,addStageHandler); } private function addStageHandler(e:Event):void { &#x2F;&#x2F;舞台左上对齐 stage.scaleMode &#x3D; StageScaleMode.NO_SCALE; stage.align &#x3D; StageAlign.TOP_LEFT; }</p>
 <p>这样无论是自己独立用还是被load作子影片,都可以了.</p>
-</article>
+
+<div class="mb-ideas-root" hidden data-post-key="as3-typeerror-error-1009" data-post-title="as3载入影片中TypeError:Error #1009:无法访问空对象引用的属性或方法" data-lang="zh" data-api-base="https://mousebomb.org/api"></div></article>
 
 <div class="article-tags slide-up"><a class="tag" href="/tags/flash/"><svg class="icon" data-icon="default:hashtag" aria-hidden="true"></svg>flash</a><a class="tag" href="/tags/as3/"><svg class="icon" data-icon="default:hashtag" aria-hidden="true"></svg>as3</a><a class="tag" href="/tags/1009/"><svg class="icon" data-icon="default:hashtag" aria-hidden="true"></svg>1009</a><a class="tag" href="/tags/%E9%94%99%E8%AF%AF/"><svg class="icon" data-icon="default:hashtag" aria-hidden="true"></svg>错误</a></div>
 
@@ -1822,4 +1823,7 @@ background:var(--block);color:var(--text-p1)}
 })();
 </script>
 
-</div></body></html>
+</div>
+<link rel="stylesheet" href="/css/mb-ideas.css?v=2026122507" data-mb-ideas="css">
+<script defer src="/js/mb-ideas.js?v=2026122507" data-mb-ideas="js"></script>
+</body></html>

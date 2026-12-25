@@ -32,8 +32,8 @@
 <meta property="article:author" content="Mousebomb">
 <meta property="article:tag" content="as3">
 <meta property="article:tag" content="flash">
-<meta property="article:tag" content="ByteArray">
 <meta property="article:tag" content="Error">
+<meta property="article:tag" content="ByteArray">
 <meta property="article:tag" content="amfphp">
 <meta property="article:tag" content="remote">
 <meta name="twitter:card" content="summary_large_image">
@@ -41,7 +41,7 @@
 <meta name="twitter:creator" content="@mousebomb"><meta name="twitter:title" content="Fixing the error when Flash reads a ByteArray from amfphp">
   
   
-  <meta name="keywords" content="as3,flash,ByteArray,Error,amfphp,remote">
+  <meta name="keywords" content="as3,flash,Error,ByteArray,amfphp,remote">
 
   <!-- feed -->
   
@@ -62,7 +62,7 @@
 
   
 
-  <script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","author":{"@type":"Person","name":"Mousebomb","sameAs":[],"image":"https://cdn.mousebomb.org/blog/avatar.png"},"dateCreated":"2008-08-21T17:43:09+08:00","dateModified":"2008-08-21T17:43:09+08:00","datePublished":"2008-08-21T17:43:09+08:00","description":"Who will save me? Error reading ByteArray from amfphp in Flash\nRelated search phrases:\nSending a ByteArray from AMFPHP to Flash fails &#x2F; AMF can’t send a ByteArray to AS3 &#x2F; ByteArray can’t be remoted to Flash\nTypeError: Error #1034: Type Coercion failed: cannot convert Object@******* to flash.utils.ByteArray. &#x2F; TypeError: Error #1034: 强制转换类型失败:无法将 Object@*******转换为 flash.utils.ByteArray\nIt happens with AS3 Flash remoting, not with Flex remoting.\n","headline":"Fixing the error when Flash reads a ByteArray from amfphp","mainEntityOfPage":{"@type":"WebPage","@id":"https://flashj.cn/en/flash-amfphp-read-bytearray-err.html"},"publisher":{"@type":"Organization","name":"Mousebomb","sameAs":[],"image":"https://cdn.mousebomb.org/blog/avatar.png","logo":{"@type":"ImageObject","url":"https://cdn.mousebomb.org/blog/avatar.png"}},"url":"https://flashj.cn/en/flash-amfphp-read-bytearray-err.html","keywords":"as3, flash, ByteArray, Error, amfphp, remote","thumbnailUrl":"https://cdn.mousebomb.org/blog/auto/cover-A-tech-azure.webp","image":["https://cdn.mousebomb.org/blog/auto/cover-A-tech-azure.webp"]}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","author":{"@type":"Person","name":"Mousebomb","sameAs":[],"image":"https://cdn.mousebomb.org/blog/avatar.png"},"dateCreated":"2008-08-21T17:43:09+08:00","dateModified":"2008-08-21T17:43:09+08:00","datePublished":"2008-08-21T17:43:09+08:00","description":"Who will save me? Error reading ByteArray from amfphp in Flash\nRelated search phrases:\nSending a ByteArray from AMFPHP to Flash fails &#x2F; AMF can’t send a ByteArray to AS3 &#x2F; ByteArray can’t be remoted to Flash\nTypeError: Error #1034: Type Coercion failed: cannot convert Object@******* to flash.utils.ByteArray. &#x2F; TypeError: Error #1034: 强制转换类型失败:无法将 Object@*******转换为 flash.utils.ByteArray\nIt happens with AS3 Flash remoting, not with Flex remoting.\n","headline":"Fixing the error when Flash reads a ByteArray from amfphp","mainEntityOfPage":{"@type":"WebPage","@id":"https://flashj.cn/en/flash-amfphp-read-bytearray-err.html"},"publisher":{"@type":"Organization","name":"Mousebomb","sameAs":[],"image":"https://cdn.mousebomb.org/blog/avatar.png","logo":{"@type":"ImageObject","url":"https://cdn.mousebomb.org/blog/avatar.png"}},"url":"https://flashj.cn/en/flash-amfphp-read-bytearray-err.html","keywords":"as3, flash, Error, ByteArray, amfphp, remote","thumbnailUrl":"https://cdn.mousebomb.org/blog/auto/cover-A-tech-azure.webp","image":["https://cdn.mousebomb.org/blog/auto/cover-A-tech-azure.webp"]}</script>
   <link rel="icon" href="/favicon.ico" sizes="any">
 <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png">
 <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
@@ -730,9 +730,10 @@ background:var(--block);color:var(--text-p1)}
 <h2 id="Solutions"><a href="#Solutions" class="headerlink" title="Solutions:"></a>Solutions:</h2><h3 id="Solution-1"><a href="#Solution-1" class="headerlink" title="Solution 1:"></a>Solution 1:</h3><p><strong>PHP code:</strong> &#x2F;&#x2F;… $contents &#x3D; base64_encode(file_get_contents(“$文件路径”)); return $contents; <strong>AS code:</strong> protected function onCallResult(re:String):void { var fileBytes:ByteArray &#x3D; Base64.decodeToByteArray(re); &#x2F;&#x2F;fileBytes已获得. 可以有很多用途,比如,用Loader载入一幅图片… &#x2F;&#x2F;… } This approach returns the file as a base64 string and decodes it back into a ByteArray in Flash. To pull this off you need the class provided by import [<a target="_blank" rel="noopener" href="http://dynamicflash.com/goodies/base64/(http://dynamicflash.com/goodies/base64/)">http://dynamicflash.com/goodies/base64/(http://dynamicflash.com/goodies/base64/)</a><br>If you can’t be bothered to go there, you can <a target="_blank" rel="noopener" href="https://cdn.mousebomb.org/blog/wp/wp-content/uploads/2008/08/comdynamicflash.rar">download it here</a>.</p>
 <h3 id="Solution-2"><a href="#Solution-2" class="headerlink" title="Solution 2:"></a>Solution 2:</h3><p>This is the real key, actually. You can’t just assume that setting NetConnection.objectEncoding &#x3D; ObjectEncoding.AMF3 on the Flash side is enough — what matters more is setting AMFPHP itself to AMF3 encoding. Add $GLOBALS[‘amfphp’][‘encoding’] &#x3D; ‘amf3’; to the <strong>PHP code</strong> <strong>AS code</strong>, for example you can write it like this protected function onCallResult(re:ByteArray):void { &#x2F;&#x2F;….直接用re喽 } And the problem solves itself… Writing this down, even though it really shouldn’t have been a problem in the first place… I hope this article is useful to you, so that if you run into the same situation you don’t have to take as many detours as I did. This problem had been bugging me since last night. After more than 20 hours of fighting, the search-and-rescue operation finally made progress, and I ended up with two solutions. Even though I got the effect I needed, I’m still puzzled: it seems this problem <strong>only exists in Flash</strong>, Flex is fine with it. <a target="_blank" rel="noopener" href="http://forum.sephiroth.it/showpost.php?p=33014&postcount=13">Someone</a> says the same. A lament: there’s way too little technical writing in Chinese, so searches keep coming up empty. I had really bad luck this time — I almost couldn’t find it even in English… Thanks to <a target="_blank" rel="noopener" href="http://www.kingnare.com/auzn/">AuZn</a>, <a target="_blank" rel="noopener" href="http://www.duzengqiang.com/">杜增强</a>, <a target="_blank" rel="noopener" href="http://www.riahome.cn/">Y-boy</a>, <a target="_blank" rel="noopener" href="http://www.huoshan.org/">Lonely Volcano</a> for the leads…</p>
 <p>References:<br><a target="_blank" rel="noopener" href="http://forum.sephiroth.it/showthread.php?t=10194">http://forum.sephiroth.it/showthread.php?t=10194</a> A guy on this forum asks “<strong>Blob field not casted to ByteArray upon sending to AS3</strong>“<br><a target="_blank" rel="noopener" href="http://www.astorm.ch/blog/index.php?post/2008/04/01/Remoting-et-ByteArray-avec-Flash-et-AS3">http://www.astorm.ch/blog/index.php?post/2008/04/01/Remoting-et-ByteArray-avec-Flash-et-AS3</a> <strong>Remoting et ByteArray avec Flash et AS3</strong></p>
-</article>
 
-<div class="article-tags slide-up"><a class="tag" href="/en/tags/as3/"><svg class="icon" data-icon="default:hashtag" aria-hidden="true"></svg>as3</a><a class="tag" href="/en/tags/flash/"><svg class="icon" data-icon="default:hashtag" aria-hidden="true"></svg>flash</a><a class="tag" href="/en/tags/ByteArray/"><svg class="icon" data-icon="default:hashtag" aria-hidden="true"></svg>ByteArray</a><a class="tag" href="/en/tags/Error/"><svg class="icon" data-icon="default:hashtag" aria-hidden="true"></svg>Error</a><a class="tag" href="/en/tags/amfphp/"><svg class="icon" data-icon="default:hashtag" aria-hidden="true"></svg>amfphp</a><a class="tag" href="/en/tags/remote/"><svg class="icon" data-icon="default:hashtag" aria-hidden="true"></svg>remote</a></div>
+<div class="mb-ideas-root" hidden data-post-key="flash-amfphp-read-bytearray-err" data-post-title="Fixing the error when Flash reads a ByteArray from amfphp" data-lang="en" data-api-base="https://mousebomb.org/api"></div></article>
+
+<div class="article-tags slide-up"><a class="tag" href="/en/tags/as3/"><svg class="icon" data-icon="default:hashtag" aria-hidden="true"></svg>as3</a><a class="tag" href="/en/tags/flash/"><svg class="icon" data-icon="default:hashtag" aria-hidden="true"></svg>flash</a><a class="tag" href="/en/tags/Error/"><svg class="icon" data-icon="default:hashtag" aria-hidden="true"></svg>Error</a><a class="tag" href="/en/tags/ByteArray/"><svg class="icon" data-icon="default:hashtag" aria-hidden="true"></svg>ByteArray</a><a class="tag" href="/en/tags/amfphp/"><svg class="icon" data-icon="default:hashtag" aria-hidden="true"></svg>amfphp</a><a class="tag" href="/en/tags/remote/"><svg class="icon" data-icon="default:hashtag" aria-hidden="true"></svg>remote</a></div>
 
 <div class="article-footer slide-up">
     <section id="license">
@@ -1832,4 +1833,7 @@ Registration Period: 2011.3.7-2011....</span></a></div></section></div>
 })();
 </script>
 
-</div></body></html>
+</div>
+<link rel="stylesheet" href="/css/mb-ideas.css?v=2026122507" data-mb-ideas="css">
+<script defer src="/js/mb-ideas.js?v=2026122507" data-mb-ideas="js"></script>
+</body></html>

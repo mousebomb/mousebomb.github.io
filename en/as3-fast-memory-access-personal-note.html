@@ -717,7 +717,8 @@ background:var(--block);color:var(--text-p1)}
 <p>Azoth is a small tool built specifically to give you a high-speed memory access API — compact, lightweight, single-purpose. That’s exactly the kind I like. It lets us use a ByteArray as a standalone block of memory. Download <a target="_blank" rel="noopener" href="http://www.buraks.com/azoth/azoth104.zip" title="http:&#x2F;&#x2F;www.buraks.com&#x2F;azoth&#x2F;azoth104.zip">http://www.buraks.com/azoth/azoth104.zip</a>, then use the fastmem class it provides to read and write data. Once you’ve written your code and compiled it to a SWF, run azoth.exe to inject it into the swf, and it becomes the optimized version. Without the injection, it’s obviously slower than the APIs Flash provides.</p>
 <p>Since I’m playing around anyway, I figured I’d go looking for trouble and run an experiment. Spurred on by Xu Can, I had a momentary burst of foolish enthusiasm today and tried using this high-speed memory access to optimize bitmap rendering. The basic idea: store all the BitmapData used for rendering as binary inside a single ByteArray, with each bitmap having a start memory address and a length; manually manage all the internal addresses of that ByteArray and maintain the image layering; in the end, the only thing output to the view is a single BitmapData — all in hopes that fast reads and writes would bring a performance boost.</p>
 <p>After trying it, the results weren’t impressive — even though memory reads and writes are faster, it moves the burden of implementing copypixel onto per-pixel processing. Copying a mere 300*300 image to another image requires computing 90000 * 2 memory addresses; bigger images mean even more address computation, and doing all that math at a high level is very time-consuming. And copypixel between images isn’t just plain value reads and writes — it also has to blend based on alpha, and the color math eats up more time. Flash’s own bitmapData copypixel takes only 4ms to process a 300*300 image 5 times, whereas running 180000 looped additions in Flash takes 7ms on my machine. So there you have it: throughput isn’t the problem — the amount of computation blows up. High-speed memory access isn’t meant for this kind of thing. I really was having a moment of foolish enthusiasm.</p>
-</article>
+
+<div class="mb-ideas-root" hidden data-post-key="as3-fast-memory-access-personal-note" data-post-title="AS3: Notes on Non-Alchemy Fast Memory Access" data-lang="en" data-api-base="https://mousebomb.org/api"></div></article>
 
 <div class="article-tags slide-up"><a class="tag" href="/en/tags/as3/"><svg class="icon" data-icon="default:hashtag" aria-hidden="true"></svg>as3</a><a class="tag" href="/en/tags/alchemy/"><svg class="icon" data-icon="default:hashtag" aria-hidden="true"></svg>alchemy</a><a class="tag" href="/en/tags/ByteArray/"><svg class="icon" data-icon="default:hashtag" aria-hidden="true"></svg>ByteArray</a><a class="tag" href="/en/tags/flashplayer/"><svg class="icon" data-icon="default:hashtag" aria-hidden="true"></svg>flashplayer</a><a class="tag" href="/en/tags/Memory/"><svg class="icon" data-icon="default:hashtag" aria-hidden="true"></svg>Memory</a></div>
 
@@ -1815,4 +1816,7 @@ Registration Period: 2011.3.7-2011....</span></a><a class="item" href="&#x2F;en&
 })();
 </script>
 
-</div></body></html>
+</div>
+<link rel="stylesheet" href="/css/mb-ideas.css?v=2026122507" data-mb-ideas="css">
+<script defer src="/js/mb-ideas.js?v=2026122507" data-mb-ideas="js"></script>
+</body></html>

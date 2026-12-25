@@ -712,7 +712,8 @@ background:var(--block);color:var(--text-p1)}
 </blockquote>
 <p>然后用Safari打开iTunes Connect，发现很多图片无法显示，脚本也无法执行，抓取浏览器请求，发现有个itc.mzstatic.com的证书存在安全问题，疑似伪造。刚开始以为是绑了一些hosts的缘故，之后把DNS恢复成默认的好了，原来是FastApple的DNS会带来这个问题。现在我改用114.114.114.114了。</p>
 <p>BTW, OSX上GameCenter登陆不上服务器也跟DNS有关，之前hosts里绑了127.0.0.1 ocsp.spo1.verisign.com，127.0.0.1 crl.verisign.net，去掉即可。</p>
-</article>
+
+<div class="mb-ideas-root" hidden data-post-key="fastapple-dns-itunes-connect-chongtu" data-post-title="FastApple的DNS跟iTunes Connect冲突" data-lang="zh" data-api-base="https://mousebomb.org/api"></div></article>
 
 <div class="article-tags slide-up"><a class="tag" href="/tags/itunesconnect/"><svg class="icon" data-icon="default:hashtag" aria-hidden="true"></svg>itunesconnect</a></div>
 
@@ -1806,4 +1807,7 @@ background:var(--block);color:var(--text-p1)}
 })();
 </script>
 
-</div></body></html>
+</div>
+<link rel="stylesheet" href="/css/mb-ideas.css?v=2026122507" data-mb-ideas="css">
+<script defer src="/js/mb-ideas.js?v=2026122507" data-mb-ideas="js"></script>
+</body></html>

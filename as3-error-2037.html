@@ -711,7 +711,8 @@ background:var(--block);color:var(--text-p1)}
   </div></div>
 <article class="md-text content slide-up"><p>前天遇到这个错: Error: Error #2037: 函数调用序列不正确，或前面的调用不成功。 at flash.media::Sound&#x2F;_load() at flash.media::Sound&#x2F;load() at org.mousebomb.media.musicPlayerV4::Mp3Container&#x2F;loadMp3() at org.mousebomb.media.musicPlayerV4::Mp3Container&#x2F;nextMp3() at org.mousebomb.media.musicPlayerV4::MusicPlayer&#x2F;aC()</p>
 <p>经过调查,这个错误的原因是:Sound对象只允许被load一个声音流,即使close()了也不能加载另一个声音. 一旦对某个 Sound 对象调用了 load()，就不能再将另一个声音文件加载到该 Sound 对象中。 若要加载另一个声音文件，请创建新的 Sound 对象。</p>
-</article>
+
+<div class="mb-ideas-root" hidden data-post-key="as3-error-2037" data-post-title="as3中Error#2037的原因" data-lang="zh" data-api-base="https://mousebomb.org/api"></div></article>
 
 <div class="article-tags slide-up"><a class="tag" href="/tags/flash/"><svg class="icon" data-icon="default:hashtag" aria-hidden="true"></svg>flash</a><a class="tag" href="/tags/as3/"><svg class="icon" data-icon="default:hashtag" aria-hidden="true"></svg>as3</a><a class="tag" href="/tags/ria/"><svg class="icon" data-icon="default:hashtag" aria-hidden="true"></svg>ria</a><a class="tag" href="/tags/Sound/"><svg class="icon" data-icon="default:hashtag" aria-hidden="true"></svg>Sound</a></div>
 
@@ -1811,4 +1812,7 @@ The demand for multiplayer games and virtual worlds has exp...</span></a><a clas
 })();
 </script>
 
-</div></body></html>
+</div>
+<link rel="stylesheet" href="/css/mb-ideas.css?v=2026122507" data-mb-ideas="css">
+<script defer src="/js/mb-ideas.js?v=2026122507" data-mb-ideas="js"></script>
+</body></html>

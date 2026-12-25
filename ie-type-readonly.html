@@ -717,7 +717,8 @@ background:var(--block);color:var(--text-p1)}
 <h2 id="原因"><a href="#原因" class="headerlink" title="原因:"></a>原因:</h2><p>FF下支持input元素.type [ &#x3D; sType ],IE下input.type属性却是只读的. 官方说法: <strong>在IE中，除了使用createElement方法动态创建的元素，其他情况下，type属性都为只读</strong></p>
 <h2 id="解决方案"><a href="#解决方案" class="headerlink" title="解决方案:"></a>解决方案:</h2><p>改成Style控制显示与否咯… <!-- function $(){ return document.getElementById?document.getElementById(arguments\[0\]):eval(arguments\[0\]); } function safeQSelOnChange() { if($('safeQuestionSel').value==-1) { var safeQuestion = $('safeQuestion'); safeQuestion.style.display = 'block'; safeQuestion.value=""; safeQuestion.focus(); }else{ var safeQuestion = $('safeQuestion'); var safeQuestionSel = $('safeQuestionSel'); safeQuestion.style.display = 'none'; safeQuestion.value=safeQuestionSel.options\[safeQuestionSel.selectedIndex\].innerHTML; } } //--></p>
 <p>你爸爸妈妈都叫你什么小名? 你最要好的朋友叫什么? 你最尊敬的老师是? 自定义问题</p>
-</article>
+
+<div class="mb-ideas-root" hidden data-post-key="ie-type-readonly" data-post-title="IE中input元素的.type为只读!" data-lang="zh" data-api-base="https://mousebomb.org/api"></div></article>
 
 <div class="article-tags slide-up"><a class="tag" href="/tags/%E9%94%99%E8%AF%AF/"><svg class="icon" data-icon="default:hashtag" aria-hidden="true"></svg>错误</a><a class="tag" href="/tags/js/"><svg class="icon" data-icon="default:hashtag" aria-hidden="true"></svg>js</a><a class="tag" href="/tags/IE/"><svg class="icon" data-icon="default:hashtag" aria-hidden="true"></svg>IE</a><a class="tag" href="/tags/input/"><svg class="icon" data-icon="default:hashtag" aria-hidden="true"></svg>input</a><a class="tag" href="/tags/type/"><svg class="icon" data-icon="default:hashtag" aria-hidden="true"></svg>type</a></div>
 
@@ -1820,4 +1821,7 @@ Packaging failed! Packaging error message: Compila...</span></a><a class="item" 
 })();
 </script>
 
-</div></body></html>
+</div>
+<link rel="stylesheet" href="/css/mb-ideas.css?v=2026122507" data-mb-ideas="css">
+<script defer src="/js/mb-ideas.js?v=2026122507" data-mb-ideas="js"></script>
+</body></html>

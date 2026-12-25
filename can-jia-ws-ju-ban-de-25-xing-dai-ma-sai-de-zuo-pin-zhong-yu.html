@@ -705,7 +705,8 @@ background:var(--block);color:var(--text-p1)}
   </div>
   </div></div>
 <article class="md-text content slide-up"><p>参加WS举办的25行代码赛的作品终于想出来了！<br>代码如下：<br>i &#x3D; 1;<br>k &#x3D; 0.2;<br>function createMC(NAME, DEPTH, W, H, BGCOLOR, BGALPHA) {<br>	mc &#x3D; this.createEmptyMovieClip(NAME, DEPTH);<br>	mc.beginFill(BGCOLOR, BGALPHA);<br>	mc.lineTo(W, 0);<br>	mc.lineTo(W, H);<br>	mc.lineTo(0, H);<br>	mc.lineTo(0, 0);<br>	mc._x &#x3D; random(Stage.width);<br>	mc._y &#x3D; Stage.height;<br>	mc.onEnterFrame &#x3D; function() {<br>		this._x +&#x3D; ((Stage.width)&#x2F;2-this._x)*k;<br>		this._y +&#x3D; ((Stage.height)&#x2F;2-this._y)*k;<br>		this._xscale &#x3D; Math.abs((Stage.width)&#x2F;2-this._x)*1+100;<br>		this._alpha &#x3D; Math.abs((Stage.width)&#x2F;2-this._x)*1;<br>		Math.abs((Stage.height)&#x2F;2-this._y)25 ? i&#x3D;1 : i++;<br>}<br>setInterval(creatMove, 30);<br>FPS开24帧效果不错！<br><a target="_blank" rel="noopener" href="https://cdn.mousebomb.org/blog/pjblog/attachments/month_0608/92006814134521.swf">Flash 动画</a><br><a target="_blank" rel="noopener" href="https://cdn.mousebomb.org/blog/pjblog/attachments/month_0608/k200681413452.rar">点击下载此文件</a></p>
-</article>
+
+<div class="mb-ideas-root" hidden data-post-key="can-jia-ws-ju-ban-de-25-xing-dai-ma-sai-de-zuo-pin-zhong-yu" data-post-title="参加WS举办的25行代码赛的作品终于想出来了！" data-lang="zh" data-api-base="https://mousebomb.org/api"></div></article>
 
 <div class="article-tags slide-up"><a class="tag" href="/tags/as/"><svg class="icon" data-icon="default:hashtag" aria-hidden="true"></svg>as</a><a class="tag" href="/tags/%E7%89%B9%E6%95%88/"><svg class="icon" data-icon="default:hashtag" aria-hidden="true"></svg>特效</a></div>
 
@@ -1800,4 +1801,7 @@ For…in&#x2F;for each…in可枚举属性一般就是动态属性For…in和for
 })();
 </script>
 
-</div></body></html>
+</div>
+<link rel="stylesheet" href="/css/mb-ideas.css?v=2026122507" data-mb-ideas="css">
+<script defer src="/js/mb-ideas.js?v=2026122507" data-mb-ideas="js"></script>
+</body></html>

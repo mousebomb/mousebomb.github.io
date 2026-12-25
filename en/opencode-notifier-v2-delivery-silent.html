@@ -822,7 +822,8 @@ exec /usr/bin/afplay -v 1 "$SOUND_DIR/$file"
 <p><strong>Desktop popups don’t work under Paseo.</strong> The notification backend is among the fields force-disabled in the same batch as sound. I never really needed popups anyway — just the sound alert — so I stopped messing with it.</p>
 <h2 id="Postscript"><a href="#Postscript" class="headerlink" title="Postscript"></a>Postscript</h2><p>What makes this kind of problem so nasty is that all the surface indicators are green — the process is there, the plugin is loaded, the volume is normal, the wav plays. The real cause is hidden on the third layer: a default parameter (<code>delivery</code>) that I never explicitly set determines the behavior of the whole chain.</p>
 <p>Next time I hit “the config is right but it just doesn’t take effect,” my first reaction will be: <strong>find a side effect that proves the code actually executed to that point.</strong> This time it was that <code>turn</code> counter — it’s way more honest than the logs.</p>
-</article>
+
+<div class="mb-ideas-root" hidden data-post-key="opencode-notifier-v2-delivery-silent" data-post-title="No more notification sounds after upgrading to OpenCode V2: the opencode-notifier delivery trap" data-lang="en" data-api-base="https://mousebomb.org/api"></div></article>
 
 <div class="article-tags slide-up"><a class="tag" href="/en/tags/Paseo/"><svg class="icon" data-icon="default:hashtag" aria-hidden="true"></svg>Paseo</a><a class="tag" href="/en/tags/Tools/"><svg class="icon" data-icon="default:hashtag" aria-hidden="true"></svg>Tools</a><a class="tag" href="/en/tags/OpenCode/"><svg class="icon" data-icon="default:hashtag" aria-hidden="true"></svg>OpenCode</a><a class="tag" href="/en/tags/Plugin/"><svg class="icon" data-icon="default:hashtag" aria-hidden="true"></svg>Plugin</a><a class="tag" href="/en/tags/Configuration/"><svg class="icon" data-icon="default:hashtag" aria-hidden="true"></svg>Configuration</a></div>
 
@@ -1938,4 +1939,7 @@ exec /usr/bin/afplay -v 1 "$SOUND_DIR/$file"
 })();
 </script>
 
-</div></body></html>
+</div>
+<link rel="stylesheet" href="/css/mb-ideas.css?v=2026122507" data-mb-ideas="css">
+<script defer src="/js/mb-ideas.js?v=2026122507" data-mb-ideas="js"></script>
+</body></html>

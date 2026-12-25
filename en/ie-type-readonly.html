@@ -717,7 +717,8 @@ background:var(--block);color:var(--text-p1)}
 <h2 id="Cause"><a href="#Cause" class="headerlink" title="Cause:"></a>Cause:</h2><p>In FF, <code>input</code> element <code>.type [ = sType ]</code> is supported; in IE the <code>input.type</code> property is read-only. Official statement: <strong>In IE, except for elements created dynamically with the createElement method, the type property is read-only in all other cases</strong></p>
 <h2 id="Solution"><a href="#Solution" class="headerlink" title="Solution:"></a>Solution:</h2><p>Just switch to controlling visibility with Style… <!-- function $(){ return document.getElementById?document.getElementById(arguments\[0\]):eval(arguments\[0\]); } function safeQSelOnChange() { if($('safeQuestionSel').value==-1) { var safeQuestion = $('safeQuestion'); safeQuestion.style.display = 'block'; safeQuestion.value=""; safeQuestion.focus(); }else{ var safeQuestion = $('safeQuestion'); var safeQuestionSel = $('safeQuestionSel'); safeQuestion.style.display = 'none'; safeQuestion.value=safeQuestionSel.options\[safeQuestionSel.selectedIndex\].innerHTML; } } //--></p>
 <p>What nickname do your parents call you? What’s the name of your best friend? Who is the teacher you respect most? Custom question</p>
-</article>
+
+<div class="mb-ideas-root" hidden data-post-key="ie-type-readonly" data-post-title="In IE, the .type of an input element is read-only!" data-lang="en" data-api-base="https://mousebomb.org/api"></div></article>
 
 <div class="article-tags slide-up"><a class="tag" href="/en/tags/Error/"><svg class="icon" data-icon="default:hashtag" aria-hidden="true"></svg>Error</a><a class="tag" href="/en/tags/IE/"><svg class="icon" data-icon="default:hashtag" aria-hidden="true"></svg>IE</a><a class="tag" href="/en/tags/js/"><svg class="icon" data-icon="default:hashtag" aria-hidden="true"></svg>js</a><a class="tag" href="/en/tags/input/"><svg class="icon" data-icon="default:hashtag" aria-hidden="true"></svg>input</a><a class="tag" href="/en/tags/type/"><svg class="icon" data-icon="default:hashtag" aria-hidden="true"></svg>type</a></div>
 
@@ -1820,4 +1821,7 @@ as3gif downlo...</span></a></div></section></div>
 })();
 </script>
 
-</div></body></html>
+</div>
+<link rel="stylesheet" href="/css/mb-ideas.css?v=2026122507" data-mb-ideas="css">
+<script defer src="/js/mb-ideas.js?v=2026122507" data-mb-ideas="js"></script>
+</body></html>

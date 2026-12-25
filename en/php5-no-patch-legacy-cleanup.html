@@ -753,7 +753,8 @@ background:var(--block);color:var(--text-p1)}
 <p>The other takeaway is the auditing method. I thought “smart ops” meant installing an agent on the server, but in practice, on a 2G box, anything you install feels heavy. What actually worked better — faster and more controlled — was a local agent SSH-ing in, running a few read-only commands, and bringing the results back for analysis. Not a single write operation the whole time; the only “damage” was when I was probing a script and it executed itself. The lesson from that: <strong>before verifying a vulnerability, read the code and confirm whether it has side effects</strong>.</p>
 <p>As for PHP 5, after this it’s officially retired here. There’s one last WordPress site to static-ize, and once that’s done I can stop php-fpm.</p>
 <p>An unpatched vulnerability turned into a thorough house-cleaning. Not a bad outcome.</p>
-</article>
+
+<div class="mb-ideas-root" hidden data-post-key="php5-no-patch-legacy-cleanup" data-post-title="Clearing out a decade of accumulated site legacy, and saying goodbye to PHP5.6" data-lang="en" data-api-base="https://mousebomb.org/api"></div></article>
 
 <div class="article-tags slide-up"><a class="tag" href="/en/tags/Security/"><svg class="icon" data-icon="default:hashtag" aria-hidden="true"></svg>Security</a><a class="tag" href="/en/tags/Backend-Server/"><svg class="icon" data-icon="default:hashtag" aria-hidden="true"></svg>Backend Server</a><a class="tag" href="/en/tags/PHP/"><svg class="icon" data-icon="default:hashtag" aria-hidden="true"></svg>PHP</a><a class="tag" href="/en/tags/Website/"><svg class="icon" data-icon="default:hashtag" aria-hidden="true"></svg>Website</a><a class="tag" href="/en/tags/nginx/"><svg class="icon" data-icon="default:hashtag" aria-hidden="true"></svg>nginx</a><a class="tag" href="/en/tags/wordpress/"><svg class="icon" data-icon="default:hashtag" aria-hidden="true"></svg>wordpress</a></div>
 
@@ -1874,4 +1875,7 @@ background:var(--block);color:var(--text-p1)}
 })();
 </script>
 
-</div></body></html>
+</div>
+<link rel="stylesheet" href="/css/mb-ideas.css?v=2026122507" data-mb-ideas="css">
+<script defer src="/js/mb-ideas.js?v=2026122507" data-mb-ideas="js"></script>
+</body></html>

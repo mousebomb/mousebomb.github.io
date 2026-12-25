@@ -711,7 +711,8 @@ background:var(--block);color:var(--text-p1)}
   </div></div>
 <article class="md-text content slide-up"><p>The day before yesterday I ran into this error: Error: Error #2037: Function call sequence is incorrect, or a previous call was unsuccessful. at flash.media::Sound&#x2F;_load() at flash.media::Sound&#x2F;load() at org.mousebomb.media.musicPlayerV4::Mp3Container&#x2F;loadMp3() at org.mousebomb.media.musicPlayerV4::Mp3Container&#x2F;nextMp3() at org.mousebomb.media.musicPlayerV4::MusicPlayer&#x2F;aC()</p>
 <p>After looking into it, the cause of this error is: a Sound object only allows one sound stream to be loaded onto it; even after calling close(), you still can’t load another sound onto it. Once load() has been called on a given Sound object, you cannot load another sound file into that Sound object. To load another sound file, create a new Sound object.</p>
-</article>
+
+<div class="mb-ideas-root" hidden data-post-key="as3-error-2037" data-post-title="Causes of Error#2037 in AS3" data-lang="en" data-api-base="https://mousebomb.org/api"></div></article>
 
 <div class="article-tags slide-up"><a class="tag" href="/en/tags/as3/"><svg class="icon" data-icon="default:hashtag" aria-hidden="true"></svg>as3</a><a class="tag" href="/en/tags/ria/"><svg class="icon" data-icon="default:hashtag" aria-hidden="true"></svg>ria</a><a class="tag" href="/en/tags/flash/"><svg class="icon" data-icon="default:hashtag" aria-hidden="true"></svg>flash</a><a class="tag" href="/en/tags/Sound/"><svg class="icon" data-icon="default:hashtag" aria-hidden="true"></svg>Sound</a></div>
 
@@ -733,7 +734,7 @@ background:var(--block);color:var(--text-p1)}
     </section>
     <section class='body'>
     <div class="related-posts"><a class="item" href="&#x2F;en&#x2F;actionscript-for-multiplayer-games-and-virtual-worlds.html" title="ActionScript for Multiplayer Games and Virtual Worlds[Download]"><span class="title">ActionScript for Multiplayer Games and Virtual Worlds[Download]</span><span class="excerpt">ActionScript for Multiplayer Games and Virtual Worlds Book Overview
-The demand for multiplayer games and virtual worl...</span></a><a class="item" href="&#x2F;en&#x2F;air-dock-taskbar.html" title="AIR apps and the taskbar, system tray, Dock"><span class="title">AIR apps and the taskbar, system tray, Dock</span><span class="excerpt">Reflection: I was too lazy — too lazy to check the official docs for how to minimize to the tray. As it turns out, AI...</span></a><a class="item" href="&#x2F;en&#x2F;air-come-to-dock-taskbar-src.html" title="Sharing Practical Code for Minimizing an AIR App to the System Tray (Windows)"><span class="title">Sharing Practical Code for Minimizing an AIR App to the System Tray (Windows)</span><span class="excerpt">Fanfou 1.7 released, sharing part of the code for the newly added minimize-to-system-tray feature:</span></a><a class="item" href="&#x2F;en&#x2F;air-file-operation2.html" title="AIR File Operations (Part 2): Using File Objects to Manipulate Files and Directories"><span class="title">AIR File Operations (Part 2): Using File Objects to Manipulate Files and Directories</span><span class="excerpt">What is a File object? A File object is a pointer to a file or directory in the file system. For security reasons, it...</span></a><a class="item" href="&#x2F;en&#x2F;2011-3-27天地行北京站.html" title="2011.3.27 Tiandixing Beijing Stop"><span class="title">2011.3.27 Tiandixing Beijing Stop</span><span class="excerpt">Latest Events2011 RIA Tian Di Xing Beijing City Elite Forum
+The demand for multiplayer games and virtual worl...</span></a><a class="item" href="&#x2F;en&#x2F;air-come-to-dock-taskbar-src.html" title="Sharing Practical Code for Minimizing an AIR App to the System Tray (Windows)"><span class="title">Sharing Practical Code for Minimizing an AIR App to the System Tray (Windows)</span><span class="excerpt">Fanfou 1.7 released, sharing part of the code for the newly added minimize-to-system-tray feature:</span></a><a class="item" href="&#x2F;en&#x2F;air-dock-taskbar.html" title="AIR apps and the taskbar, system tray, Dock"><span class="title">AIR apps and the taskbar, system tray, Dock</span><span class="excerpt">Reflection: I was too lazy — too lazy to check the official docs for how to minimize to the tray. As it turns out, AI...</span></a><a class="item" href="&#x2F;en&#x2F;air-file-operation1.html" title="AIR File Operations (Part 1): AIR File Basics"><span class="title">AIR File Operations (Part 1): AIR File Basics</span><span class="excerpt">AIR lets us build applications that work with the file system. Using the classes provided by the Adobe® AIR™ file sys...</span></a><a class="item" href="&#x2F;en&#x2F;2011-3-27天地行北京站.html" title="2011.3.27 Tiandixing Beijing Stop"><span class="title">2011.3.27 Tiandixing Beijing Stop</span><span class="excerpt">Latest Events2011 RIA Tian Di Xing Beijing City Elite Forum
 Event Time: 2011.3.27
 Registration Period: 2011.3.7-2011....</span></a></div></section></div>
 
@@ -1808,4 +1809,7 @@ Registration Period: 2011.3.7-2011....</span></a></div></section></div>
 })();
 </script>
 
-</div></body></html>
+</div>
+<link rel="stylesheet" href="/css/mb-ideas.css?v=2026122507" data-mb-ideas="css">
+<script defer src="/js/mb-ideas.js?v=2026122507" data-mb-ideas="js"></script>
+</body></html>

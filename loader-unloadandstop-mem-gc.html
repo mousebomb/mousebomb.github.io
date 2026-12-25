@@ -715,7 +715,8 @@ background:var(--block);color:var(--text-p1)}
 <h3 id="解决方案："><a href="#解决方案：" class="headerlink" title="解决方案："></a>解决方案：</h3><p>这种情况，我一般让被加载的flash程序实现一个dispose方法，加载它的loader在unloadAndStop()前先try一下dispose(); 外部程序在提供的dispose方法中自行了断。自行了断的步骤各不相同，需要根据自身在存活期间所作所为来有的放矢地消灭自我才行。总体来讲包括：斩断自己所相关的回调、监听，释放内存(声音关闭、视频清除、关闭网络连接、清除位图数据)。</p>
 <p>就像这样，主文件中： private function closeExFlash() : void { try { (exFlashLoader.content as IDispose).dispose(); }catch(e : *) { } try { exFlashLoader.unloadAndStop(); }catch(e : *) { } this.visible &#x3D; false; }</p>
 <p>还有一种方法： 被加载的Flash自己维护。这种方法只适用于文档类直接用来放到舞台的，我并不常这样做（我很多情况下把swf作为runtime sharelib用，加载进去只是需要其中一些类）—— 被加载的Flash自己监听remove_from_stage事件，该事件触发时释放自己内存，上面说的斩断自己所相关的回调、监听，释放内存(声音关闭、视频清除、关闭网络连接、清除位图数据)。同时确保主程序中没有对它的引用。</p>
-</article>
+
+<div class="mb-ideas-root" hidden data-post-key="loader-unloadandstop-mem-gc" data-post-title="Loader的资源不释放" data-lang="zh" data-api-base="https://mousebomb.org/api"></div></article>
 
 <div class="article-tags slide-up"><a class="tag" href="/tags/flash/"><svg class="icon" data-icon="default:hashtag" aria-hidden="true"></svg>flash</a><a class="tag" href="/tags/as3/"><svg class="icon" data-icon="default:hashtag" aria-hidden="true"></svg>as3</a><a class="tag" href="/tags/%E5%86%85%E5%AD%98/"><svg class="icon" data-icon="default:hashtag" aria-hidden="true"></svg>内存</a><a class="tag" href="/tags/loader/"><svg class="icon" data-icon="default:hashtag" aria-hidden="true"></svg>loader</a></div>
 
@@ -1820,4 +1821,7 @@ background:var(--block);color:var(--text-p1)}
 })();
 </script>
 
-</div></body></html>
+</div>
+<link rel="stylesheet" href="/css/mb-ideas.css?v=2026122507" data-mb-ideas="css">
+<script defer src="/js/mb-ideas.js?v=2026122507" data-mb-ideas="js"></script>
+</body></html>

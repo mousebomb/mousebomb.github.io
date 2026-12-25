@@ -713,7 +713,8 @@ background:var(--block);color:var(--text-p1)}
 <article class="md-text content slide-up"><p><a target="_blank" rel="noopener" href="http://www.flashj.cn/wp/?p=60">Fanfou 1.7 released</a>, sharing part of the code for the newly added minimize-to-system-tray feature:</p>
 <span id="more"></span>
 <p>&#x2F;**Handler for close &amp; minimize-to-tray button clicks*&#x2F; public function clickWindowHandler(e:Event):void { if (e.target &#x3D;&#x3D; minBtn) { createIcon(); stage.nativeWindow.visible&#x3D;false; } if (e.target &#x3D;&#x3D; closeBtn) { NativeApplication.nativeApplication.exit(); } } &#x2F;**Bring the window back from the background*&#x2F; public function reappear(e:ScreenMouseEvent&#x3D;null):void{ stage.nativeWindow.visible&#x3D;true; removeIcon(); } &#x2F;**Create the tray icon*&#x2F; public function createIcon():void { NativeApplication.nativeApplication.autoExit &#x3D; false; var icon:Loader &#x3D; new Loader(); var iconMenu:NativeMenu &#x3D; new NativeMenu(); var exitCommand:NativeMenuItem &#x3D; iconMenu.addItem(new NativeMenuItem(“退出”)); exitCommand.addEventListener(Event.SELECT, function(event:Event):void { NativeApplication.nativeApplication.icon.bitmaps &#x3D; []; NativeApplication.nativeApplication.exit(); } ); if (NativeApplication.supportsSystemTrayIcon) { NativeApplication.nativeApplication.autoExit &#x3D; false; icon.contentLoaderInfo.addEventListener(Event.COMPLETE, iconLoadComplete); icon.load(new URLRequest(“resource&#x2F;icons&#x2F;i16.png”)); var systray:SystemTrayIcon&#x3D;NativeApplication.nativeApplication.icon as SystemTrayIcon; systray.tooltip &#x3D; “饭否AIR客户端”; systray.menu &#x3D; iconMenu; systray.addEventListener(MouseEvent.CLICK,reappear); } if (NativeApplication.supportsDockIcon) { icon.contentLoaderInfo.addEventListener(Event.COMPLETE,iconLoadComplete); icon.load(new URLRequest(“resource&#x2F;icons&#x2F;i128.png”)); var dock:DockIcon &#x3D; NativeApplication.nativeApplication.icon as DockIcon; dock.menu &#x3D; iconMenu; dock.addEventListener(MouseEvent.CLICK,reappear);&#x2F;&#x2F;I have no way to test this case, and I don’t know whether it will cause problems, so I’m alpha-ing it for now } } &#x2F;**Remove the tray icon*&#x2F; public function removeIcon():void { NativeApplication.nativeApplication.icon.bitmaps &#x3D; []; } private function iconLoadComplete(event:Event):void { NativeApplication.nativeApplication.icon.bitmaps &#x3D; [event.target.content.bitmapData]; }</p>
-</article>
+
+<div class="mb-ideas-root" hidden data-post-key="air-come-to-dock-taskbar-src" data-post-title="Sharing Practical Code for Minimizing an AIR App to the System Tray (Windows)" data-lang="en" data-api-base="https://mousebomb.org/api"></div></article>
 
 <div class="article-tags slide-up"><a class="tag" href="/en/tags/as3/"><svg class="icon" data-icon="default:hashtag" aria-hidden="true"></svg>as3</a><a class="tag" href="/en/tags/ria/"><svg class="icon" data-icon="default:hashtag" aria-hidden="true"></svg>ria</a><a class="tag" href="/en/tags/flash/"><svg class="icon" data-icon="default:hashtag" aria-hidden="true"></svg>flash</a><a class="tag" href="/en/tags/air/"><svg class="icon" data-icon="default:hashtag" aria-hidden="true"></svg>air</a><a class="tag" href="/en/tags/Fanfou/"><svg class="icon" data-icon="default:hashtag" aria-hidden="true"></svg>Fanfou</a></div>
 
@@ -1809,4 +1810,7 @@ Registration Period: 2011.3.7-2011....</span></a></div></section></div>
 })();
 </script>
 
-</div></body></html>
+</div>
+<link rel="stylesheet" href="/css/mb-ideas.css?v=2026122507" data-mb-ideas="css">
+<script defer src="/js/mb-ideas.js?v=2026122507" data-mb-ideas="js"></script>
+</body></html>

@@ -726,7 +726,8 @@ background:var(--block);color:var(--text-p1)}
 <p>Even though I have a solution, I’m really reluctant to change wmode to window. Looks like I still have to communicate with js and let the js side handle getting around the interception.</p>
 <p>But thinking it over carefully, it’s actually not a big deal, because the situation with domestic netizens is quite amusing. Generally, people using Firefox or IE7+ or Safari or Google Chrome are the trend-chasers, or the ones who’ve played with all kinds of web2.0 products — the more high-end netizens, so to speak. These people all know what blocking means, and well-intentioned features like “block pop-ups” work better for them. These people usually set up whitelists, so there’s no need to worry about them being unable to access content because of browser blocking. And the majority of the remaining users on XP + stock IE6 are largely not all that enthusiastic about the internet — and conveniently, these users’ browsers won’t intercept our flash either, so they don’t have to learn network filtering settings. Heh heh — each stays in its own place, naturally harmonious.</p>
 <h4 id="The-differences-between-the-various-wmode-values"><a href="#The-differences-between-the-various-wmode-values" class="headerlink" title="The differences between the various wmode values"></a>The differences between the various wmode values</h4><p>Eh, while I’m at it, let me list a few differences between the wmode values. Here’s a summary of how the various wmode values differ and what each is suited for: <strong>Window</strong> is the default, window mode, and doesn’t hog the CPU too badly. <strong>Transparent</strong> is transparent, windowless mode. <strong>Opaque</strong> is opaque, windowless mode. The most efficient is window mode. For transparency, use transparent. And when you need dynamic interaction (like js), or when window mode is unstable, use opaque. Window and transparent produce screen tearing when dragged inside an iframe under IE6 — personal experience. One more thing: windowless mode consumes a lot of resources, but it guarantees the frame rate.</p>
-</article>
+
+<div class="mb-ideas-root" hidden data-post-key="geturl-navigatetourl-ie-block" data-post-title="getURL or navigateToURL popup windows are blocked by IE" data-lang="en" data-api-base="https://mousebomb.org/api"></div></article>
 
 <div class="article-tags slide-up"><a class="tag" href="/en/tags/flash/"><svg class="icon" data-icon="default:hashtag" aria-hidden="true"></svg>flash</a><a class="tag" href="/en/tags/wmode/"><svg class="icon" data-icon="default:hashtag" aria-hidden="true"></svg>wmode</a><a class="tag" href="/en/tags/IE/"><svg class="icon" data-icon="default:hashtag" aria-hidden="true"></svg>IE</a><a class="tag" href="/en/tags/navigateToURL/"><svg class="icon" data-icon="default:hashtag" aria-hidden="true"></svg>navigateToURL</a><a class="tag" href="/en/tags/Blocked/"><svg class="icon" data-icon="default:hashtag" aria-hidden="true"></svg>Blocked</a></div>
 
@@ -1830,4 +1831,7 @@ as3gif downlo...</span></a></div></section></div>
 })();
 </script>
 
-</div></body></html>
+</div>
+<link rel="stylesheet" href="/css/mb-ideas.css?v=2026122507" data-mb-ideas="css">
+<script defer src="/js/mb-ideas.js?v=2026122507" data-mb-ideas="js"></script>
+</body></html>

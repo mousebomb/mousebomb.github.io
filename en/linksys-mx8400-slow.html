@@ -782,7 +782,8 @@ Server listening on 5201
 <h2 id="Summary-of-the-cause"><a href="#Summary-of-the-cause" class="headerlink" title="Summary of the cause:"></a>Summary of the cause:</h2><p>At this point, that’s honestly plenty for me. So the root cause is that the Linksys MX8400 has a certain protection mechanism, originally meant to keep the network stable by limiting speed between devices. But that mechanism depends on the measured internet connection speed, and the Linksys speed test itself isn’t accurate, so it reports a speed that’s too low, which in turn heavily restricts the speed allocated to devices at home. That’s what was capping the network speed.</p>
 <p>Put plainly, it trades burst speed for stability.</p>
 <p>So I need to set the internet speed correctly and turn off priority allocation, so that devices on the network can get higher burst speeds.</p>
-</article>
+
+<div class="mb-ideas-root" hidden data-post-key="linksys-mx8400-slow" data-post-title="Slow internet speeds when using the Linksys MX8400" data-lang="en" data-api-base="https://mousebomb.org/api"></div></article>
 
 <div class="article-tags slide-up"><a class="tag" href="/en/tags/mx8400/"><svg class="icon" data-icon="default:hashtag" aria-hidden="true"></svg>mx8400</a><a class="tag" href="/en/tags/Linksys/"><svg class="icon" data-icon="default:hashtag" aria-hidden="true"></svg>Linksys</a><a class="tag" href="/en/tags/Router/"><svg class="icon" data-icon="default:hashtag" aria-hidden="true"></svg>Router</a><a class="tag" href="/en/tags/Network/"><svg class="icon" data-icon="default:hashtag" aria-hidden="true"></svg>Network</a><a class="tag" href="/en/tags/Network-issues/"><svg class="icon" data-icon="default:hashtag" aria-hidden="true"></svg>Network issues</a></div>
 
@@ -1881,4 +1882,7 @@ Server listening on 5201
 })();
 </script>
 
-</div></body></html>
+</div>
+<link rel="stylesheet" href="/css/mb-ideas.css?v=2026122507" data-mb-ideas="css">
+<script defer src="/js/mb-ideas.js?v=2026122507" data-mb-ideas="js"></script>
+</body></html>

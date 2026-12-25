@@ -711,7 +711,8 @@ background:var(--block);color:var(--text-p1)}
 <article class="md-text content slide-up"><p><strong>Problem:</strong> <code>var loader:Loader = new Loader(); loader.loadBytes(byteArr); return loader;</code> After that, <code>trace(loader.width,loader.height)</code> gives <code>(0,0)</code>, and as soon as you change the width and height via <code>loader.width</code> and <code>loader.height</code>, it stops showing up.</p>
 <p><strong>Cause and solution:</strong> Like <code>load</code>, <code>loadBytes</code> is asynchronous. You need to listen for the <code>complete</code> event, and only after <code>complete</code> can you manipulate the content.</p>
 <p>btw: Starting today, whenever a reader asks me a question — simple or complex — as long as I haven’t written about it before, I’ll record it on the blog.</p>
-</article>
+
+<div class="mb-ideas-root" hidden data-post-key="cant-set-loader-size-as3" data-post-title="Can&#39;t set the size of the Loader?" data-lang="en" data-api-base="https://mousebomb.org/api"></div></article>
 
 <div class="article-tags slide-up"><a class="tag" href="/en/tags/as3/"><svg class="icon" data-icon="default:hashtag" aria-hidden="true"></svg>as3</a><a class="tag" href="/en/tags/flash/"><svg class="icon" data-icon="default:hashtag" aria-hidden="true"></svg>flash</a><a class="tag" href="/en/tags/loader/"><svg class="icon" data-icon="default:hashtag" aria-hidden="true"></svg>loader</a></div>
 
@@ -1808,4 +1809,7 @@ Registration Period: 2011.3.7-2011....</span></a></div></section></div>
 })();
 </script>
 
-</div></body></html>
+</div>
+<link rel="stylesheet" href="/css/mb-ideas.css?v=2026122507" data-mb-ideas="css">
+<script defer src="/js/mb-ideas.js?v=2026122507" data-mb-ideas="js"></script>
+</body></html>

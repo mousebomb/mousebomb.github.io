@@ -757,7 +757,8 @@ background:var(--block);color:var(--text-p1)}
 <p>&#x2F;&#x2F;<br>&#x2F;&#x2F; 服务端将要返回的是纯文本数据<br>&#x2F;&#x2F;</p>
 <p>loader.dataFormat &#x3D; URLLoaderDataFormat.TEXT;<br>loader.addEventListener(Event.COMPLETE, loader_complete);<br>loader.addEventListener(Event.OPEN, loader_open);<br>loader.addEventListener(HTTPStatusEvent.HTTP_STATUS, loader_httpStatus);<br>loader.addEventListener(ProgressEvent.PROGRESS, loader_progress);<br>loader.addEventListener(SecurityErrorEvent.SECURITY_ERROR, loader_security);<br>loader.addEventListener(IOErrorEvent.IO_ERROR, loader_ioError);<br>loader.load(request);</p>
 <p>function loader_complete (e:Event):void {<br>trace(“Event.COMPLETE”);<br>trace(“目标文件的原始数据 (纯文本) : \n” + loader.data);<br>}<br>function loader_open (e:Event):void {<br>trace(“Event.OPEN”);<br>trace(“读取了的字节 : “ + loader.bytesLoaded);<br>}<br>function loader_httpStatus (e:HTTPStatusEvent):void {<br>trace(“HTTPStatusEvent.HTTP_STATUS”);<br>trace(“HTTP 状态代码 : “ + e.status);<br>}<br>function loader_progress (e:ProgressEvent):void {<br>trace(“ProgressEvent.PROGRESS”);<br>trace(“读取了的字节 : “ + loader.bytesLoaded);<br>trace(“文件总字节 : “ + loader.bytesTotal);<br>}<br>function loader_security (e:SecurityErrorEvent):void {<br>trace(“SecurityErrorEvent.SECURITY_ERROR”);<br>}<br>function loader_ioError (e:IOErrorEvent):void {<br>trace(“IOErrorEvent.IO_ERROR”);<br>}</p>
-</article>
+
+<div class="mb-ideas-root" hidden data-post-key="as3-zhong-yu-fu-wu-qi-jiao-hu-zhuan" data-post-title="AS3中与服务器交互[转]" data-lang="zh" data-api-base="https://mousebomb.org/api"></div></article>
 
 
 
@@ -1855,4 +1856,7 @@ background:var(--block);color:var(--text-p1)}
 })();
 </script>
 
-</div></body></html>
+</div>
+<link rel="stylesheet" href="/css/mb-ideas.css?v=2026122507" data-mb-ideas="css">
+<script defer src="/js/mb-ideas.js?v=2026122507" data-mb-ideas="js"></script>
+</body></html>

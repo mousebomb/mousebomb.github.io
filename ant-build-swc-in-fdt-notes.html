@@ -712,7 +712,8 @@ background:var(--block);color:var(--text-p1)}
 <article class="md-text content slide-up"><p>下午遇到控制台中ant中输出的中文正常，mxmlc输出的中文乱码。原因为flexTasks用的不是同一个版本SDK的${FLEX_HOME}&#x2F;ant&#x2F;lib&#x2F;flexTasks.jar，换同一套就OK了。</p>
 <p>FLEX SDK提供的ant tasks的mxmlc参数文档可以查<a target="_blank" rel="noopener" href="http://livedocs.adobe.com/flex/3/html/help.html?content=compilers_13.html">http://livedocs.adobe.com/flex/3/html/help.html?content=compilers_13.html</a></p>
 <p>FDT里执行ant任务，在mxmlc编译swf时出现Java heap space的话，原因是某些作为library的swc太大，或者较多，内存不够，需要增加内存： FDT中window-&gt;preferences-&gt;java-&gt;installed jres-&gt;选中当前项点edit，把default vm arguments 的参数设一下，比如-Xms64m -Xmx512m。</p>
-</article>
+
+<div class="mb-ideas-root" hidden data-post-key="ant-build-swc-in-fdt-notes" data-post-title="FDT下ant编译swf杂记" data-lang="zh" data-api-base="https://mousebomb.org/api"></div></article>
 
 <div class="article-tags slide-up"><a class="tag" href="/tags/as3/"><svg class="icon" data-icon="default:hashtag" aria-hidden="true"></svg>as3</a><a class="tag" href="/tags/ant/"><svg class="icon" data-icon="default:hashtag" aria-hidden="true"></svg>ant</a><a class="tag" href="/tags/fdt/"><svg class="icon" data-icon="default:hashtag" aria-hidden="true"></svg>fdt</a><a class="tag" href="/tags/mxmlc/"><svg class="icon" data-icon="default:hashtag" aria-hidden="true"></svg>mxmlc</a></div>
 
@@ -1811,4 +1812,7 @@ background:var(--block);color:var(--text-p1)}
 })();
 </script>
 
-</div></body></html>
+</div>
+<link rel="stylesheet" href="/css/mb-ideas.css?v=2026122507" data-mb-ideas="css">
+<script defer src="/js/mb-ideas.js?v=2026122507" data-mb-ideas="js"></script>
+</body></html>

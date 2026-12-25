@@ -723,7 +723,8 @@ background:var(--block);color:var(--text-p1)}
 </ol>
 <p>In other words, make the encoding declaration match the file’s actual encoding—no false advertising.</p>
 <h3 id="4-The-PHP-source-file-isn’t-UTF-8-encoded—how-do-you-generate-XML-that-lets-FLASH-support-Chinese-characters-This-is-the-case-I-ran-into"><a href="#4-The-PHP-source-file-isn’t-UTF-8-encoded—how-do-you-generate-XML-that-lets-FLASH-support-Chinese-characters-This-is-the-case-I-ran-into" class="headerlink" title="4. The PHP source file isn’t UTF-8 encoded—how do you generate XML that lets FLASH support Chinese characters? This is the case I ran into:"></a>4. The PHP source file isn’t UTF-8 encoded—how do you generate XML that lets FLASH support Chinese characters? This is the case I ran into:</h3><p>The PHP is saved as ANSI, so the XML generated with DOM is naturally ANSI too. If an XML file in this encoding contains Chinese characters, it can’t be read correctly even if the declared encoding is UTF-8. Given this, for FLASH to read the XML correctly without garbled text, you must set encoding to GB2312. Yet PHP’s DOM apparently can’t write Chinese characters with GB2312 (no idea why—gurus, please enlighten me). If you do <code>new DomDocument(&#39;1.0&#39;,&#39;GB2312&#39;);</code>, saving the XML throws an error like: “output conversion failed due to conv error, bytes 0xCE 0xD2 0x5D 0x5D”. That is to say, my ANSI PHP can only generate an XML file that declares UTF-8 but is actually ANSI—and of course FLASH reads that as garbled text (see item 3). <strong>My solution</strong>: after PHP generated the XML with the UTF-8 declaration, I added one extra step: open the XML file, rewrite the header declaration, and replace UTF-8 with GB2312. Hehe—now FLASH, IE, and FF all work without errors!</p>
-</article>
+
+<div class="mb-ideas-root" hidden data-post-key="php-xml-messy-code" data-post-title="The Ultimate Fix for Garbled Text When Flash Fetches PHP-Generated XML" data-lang="en" data-api-base="https://mousebomb.org/api"></div></article>
 
 <div class="article-tags slide-up"><a class="tag" href="/en/tags/flash/"><svg class="icon" data-icon="default:hashtag" aria-hidden="true"></svg>flash</a><a class="tag" href="/en/tags/Garbled-Text/"><svg class="icon" data-icon="default:hashtag" aria-hidden="true"></svg>Garbled Text</a><a class="tag" href="/en/tags/xml/"><svg class="icon" data-icon="default:hashtag" aria-hidden="true"></svg>xml</a><a class="tag" href="/en/tags/PHP/"><svg class="icon" data-icon="default:hashtag" aria-hidden="true"></svg>PHP</a><a class="tag" href="/en/tags/DomDocument/"><svg class="icon" data-icon="default:hashtag" aria-hidden="true"></svg>DomDocument</a><a class="tag" href="/en/tags/useCodepage/"><svg class="icon" data-icon="default:hashtag" aria-hidden="true"></svg>useCodepage</a></div>
 
@@ -1824,4 +1825,7 @@ The demand for multiplayer games and virtual worl...</span></a><a class="item" h
 })();
 </script>
 
-</div></body></html>
+</div>
+<link rel="stylesheet" href="/css/mb-ideas.css?v=2026122507" data-mb-ideas="css">
+<script defer src="/js/mb-ideas.js?v=2026122507" data-mb-ideas="js"></script>
+</body></html>

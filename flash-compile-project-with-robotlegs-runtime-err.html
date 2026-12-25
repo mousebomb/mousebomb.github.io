@@ -713,7 +713,8 @@ background:var(--block);color:var(--text-p1)}
 <p>最终原因是Flash编译时候忽略了[Inject]这个Metadata导致的。</p>
 <p>解决方法 方法1：只要把发布设置里的“发布SWC”打钩，就可以强制Flash编译器让所有Metadata生效。 方法2：增加编译器参数 <code>-keep-as3-metadata+=Inject -keep-as3-metadata+=PostConstruct</code> 。平时用FDT编译之所以不会出这种错误是因为robotlegs的swc已经把参数加进去了。</p>
 <p>我prefer方法1。</p>
-</article>
+
+<div class="mb-ideas-root" hidden data-post-key="flash-compile-project-with-robotlegs-runtime-err" data-post-title="Flash编译Robotlegs的项目导致运行时报错" data-lang="zh" data-api-base="https://mousebomb.org/api"></div></article>
 
 <div class="article-tags slide-up"><a class="tag" href="/tags/flash/"><svg class="icon" data-icon="default:hashtag" aria-hidden="true"></svg>flash</a><a class="tag" href="/tags/as3/"><svg class="icon" data-icon="default:hashtag" aria-hidden="true"></svg>as3</a><a class="tag" href="/tags/%E9%94%99%E8%AF%AF/"><svg class="icon" data-icon="default:hashtag" aria-hidden="true"></svg>错误</a><a class="tag" href="/tags/robotlegs/"><svg class="icon" data-icon="default:hashtag" aria-hidden="true"></svg>robotlegs</a></div>
 
@@ -1815,4 +1816,7 @@ background:var(--block);color:var(--text-p1)}
 })();
 </script>
 
-</div></body></html>
+</div>
+<link rel="stylesheet" href="/css/mb-ideas.css?v=2026122507" data-mb-ideas="css">
+<script defer src="/js/mb-ideas.js?v=2026122507" data-mb-ideas="js"></script>
+</body></html>
