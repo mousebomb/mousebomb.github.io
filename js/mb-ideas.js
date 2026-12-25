@@ -942,6 +942,8 @@
   const LS_NAME = 'mbc:name';
   const LS_EMAIL = 'mbc:email';
   const LS_URL = 'mbc:url';
+  // 站长凭证：与评论共用同一 localStorage 键（书签写入），后端只认请求头 X-Comment-Token
+  const LS_OWNER_TOKEN = 'mb-owner-token';
 
   const ui = el('div', 'mb-ideas-ui');
   const backdropEl = el('div', 'mb-ideas-backdrop');
@@ -1979,9 +1981,14 @@
     showMsg('', false);
 
     try {
+      // 站长凭证在提交时现读：刚用书签写入 token 的话，不用先刷新页面
+      const ownerToken = lsGet(LS_OWNER_TOKEN);
+      const headers = { 'Content-Type': 'application/json', Accept: 'application/json' };
+      if (ownerToken) headers['X-Comment-Token'] = ownerToken;
+
       const res = await fetch(`${apiBase}/ideas`, {
         method: 'POST',
-        headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+        headers,
         body: JSON.stringify({
           postKey,
           postTitle,
@@ -2005,7 +2012,14 @@
       persistField(urlInput, LS_URL);
       contentInput.value = '';
       updateLen();
-      showMsg(T.submitted, false);
+      // 站长凭证命中时后端直接落 approved：关面板重拉列表，显示服务端算好的真实锚点
+      const approved = !!data && data.status === 'approved';
+      if (approved) {
+        closePanel();
+        await loadIdeas();
+      } else {
+        showMsg(T.submitted, false);
+      }
     } catch (err) {
       console.warn('[mb-ideas] 提交失败', err);
       showMsg(T.errNetwork, true);

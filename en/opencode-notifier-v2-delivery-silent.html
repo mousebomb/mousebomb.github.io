@@ -32,15 +32,15 @@
 <meta property="article:author" content="Mousebomb">
 <meta property="article:tag" content="Paseo">
 <meta property="article:tag" content="Tools">
-<meta property="article:tag" content="Plugin">
 <meta property="article:tag" content="OpenCode">
+<meta property="article:tag" content="Plugin">
 <meta property="article:tag" content="Configuration">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="https://cdn.mousebomb.org/blog/auto/opencode.webp">
 <meta name="twitter:creator" content="@mousebomb"><meta name="twitter:title" content="No more notification sounds after upgrading to OpenCode V2: the opencode-notifier delivery trap">
   
   
-  <meta name="keywords" content="Paseo,Tools,Plugin,OpenCode,Configuration">
+  <meta name="keywords" content="Paseo,Tools,OpenCode,Plugin,Configuration">
 
   <!-- feed -->
   
@@ -61,7 +61,7 @@
 
   
 
-  <script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","author":{"@type":"Person","name":"Mousebomb","sameAs":[],"image":"https://cdn.mousebomb.org/blog/avatar.png"},"dateCreated":"2026-10-19T18:10:00+08:00","dateModified":"2026-10-19T18:10:00+08:00","datePublished":"2026-10-19T18:10:00+08:00","description":"I use Paseo as a shell, connecting to a local opencode serve, and don't run the TUI in a terminal. After migrating OpenCode from v1 to v2 on October 1, opencode-notifier stopped making any sound: the plugin logs showed it loaded successfully, and system volume was normal. Digging through the 0.6.0 source made it clear—the V2 server hardcodes delivery to \"command\", forcibly turning off all sound and popup notifications and leaving only a custom command outlet, while the sounds were moved to the TUI component that I don't load at all.","headline":"No more notification sounds after upgrading to OpenCode V2: the opencode-notifier delivery trap","mainEntityOfPage":{"@type":"WebPage","@id":"https://flashj.cn/en/opencode-notifier-v2-delivery-silent.html"},"publisher":{"@type":"Organization","name":"Mousebomb","sameAs":[],"image":"https://cdn.mousebomb.org/blog/avatar.png","logo":{"@type":"ImageObject","url":"https://cdn.mousebomb.org/blog/avatar.png"}},"url":"https://flashj.cn/en/opencode-notifier-v2-delivery-silent.html","keywords":"Paseo, Tools, Plugin, OpenCode, Configuration","thumbnailUrl":"https://cdn.mousebomb.org/blog/auto/opencode.webp","image":["https://cdn.mousebomb.org/blog/auto/opencode.webp"]}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","author":{"@type":"Person","name":"Mousebomb","sameAs":[],"image":"https://cdn.mousebomb.org/blog/avatar.png"},"dateCreated":"2026-10-19T18:10:00+08:00","dateModified":"2026-10-19T18:10:00+08:00","datePublished":"2026-10-19T18:10:00+08:00","description":"I use Paseo as a shell, connecting to a local opencode serve, and don't run the TUI in a terminal. After migrating OpenCode from v1 to v2 on October 1, opencode-notifier stopped making any sound: the plugin logs showed it loaded successfully, and system volume was normal. Digging through the 0.6.0 source made it clear—the V2 server hardcodes delivery to \"command\", forcibly turning off all sound and popup notifications and leaving only a custom command outlet, while the sounds were moved to the TUI component that I don't load at all.","headline":"No more notification sounds after upgrading to OpenCode V2: the opencode-notifier delivery trap","mainEntityOfPage":{"@type":"WebPage","@id":"https://flashj.cn/en/opencode-notifier-v2-delivery-silent.html"},"publisher":{"@type":"Organization","name":"Mousebomb","sameAs":[],"image":"https://cdn.mousebomb.org/blog/avatar.png","logo":{"@type":"ImageObject","url":"https://cdn.mousebomb.org/blog/avatar.png"}},"url":"https://flashj.cn/en/opencode-notifier-v2-delivery-silent.html","keywords":"Paseo, Tools, OpenCode, Plugin, Configuration","thumbnailUrl":"https://cdn.mousebomb.org/blog/auto/opencode.webp","image":["https://cdn.mousebomb.org/blog/auto/opencode.webp"]}</script>
   <link rel="icon" href="/favicon.ico" sizes="any">
 <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png">
 <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
@@ -825,7 +825,7 @@ exec /usr/bin/afplay -v 1 "$SOUND_DIR/$file"
 
 <div class="mb-ideas-root" hidden data-post-key="opencode-notifier-v2-delivery-silent" data-post-title="No more notification sounds after upgrading to OpenCode V2: the opencode-notifier delivery trap" data-lang="en" data-api-base="https://mousebomb.org/api"></div></article>
 
-<div class="article-tags slide-up"><a class="tag" href="/en/tags/Paseo/"><svg class="icon" data-icon="default:hashtag" aria-hidden="true"></svg>Paseo</a><a class="tag" href="/en/tags/Tools/"><svg class="icon" data-icon="default:hashtag" aria-hidden="true"></svg>Tools</a><a class="tag" href="/en/tags/Plugin/"><svg class="icon" data-icon="default:hashtag" aria-hidden="true"></svg>Plugin</a><a class="tag" href="/en/tags/OpenCode/"><svg class="icon" data-icon="default:hashtag" aria-hidden="true"></svg>OpenCode</a><a class="tag" href="/en/tags/Configuration/"><svg class="icon" data-icon="default:hashtag" aria-hidden="true"></svg>Configuration</a></div>
+<div class="article-tags slide-up"><a class="tag" href="/en/tags/Paseo/"><svg class="icon" data-icon="default:hashtag" aria-hidden="true"></svg>Paseo</a><a class="tag" href="/en/tags/Tools/"><svg class="icon" data-icon="default:hashtag" aria-hidden="true"></svg>Tools</a><a class="tag" href="/en/tags/OpenCode/"><svg class="icon" data-icon="default:hashtag" aria-hidden="true"></svg>OpenCode</a><a class="tag" href="/en/tags/Plugin/"><svg class="icon" data-icon="default:hashtag" aria-hidden="true"></svg>Plugin</a><a class="tag" href="/en/tags/Configuration/"><svg class="icon" data-icon="default:hashtag" aria-hidden="true"></svg>Configuration</a></div>
 
 <div class="article-footer slide-up">
     <section id="references">
@@ -1940,6 +1940,6 @@ exec /usr/bin/afplay -v 1 "$SOUND_DIR/$file"
 </script>
 
 </div>
-<link rel="stylesheet" href="/css/mb-ideas.css?v=2026122509" data-mb-ideas="css">
-<script defer src="/js/mb-ideas.js?v=2026122509" data-mb-ideas="js"></script>
+<link rel="stylesheet" href="/css/mb-ideas.css?v=2026122510" data-mb-ideas="css">
+<script defer src="/js/mb-ideas.js?v=2026122510" data-mb-ideas="js"></script>
 </body></html>
