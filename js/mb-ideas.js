@@ -501,7 +501,7 @@
         charLimit: 100,
       }
     : {
-        bubble: '写想法',
+        bubble: '写评论',
         bubbleTooLong: '最多选择 200 字',
         panelTitle: '划词评论',
         aiBadge: '智能伙伴',
@@ -1163,6 +1163,15 @@
     const edge = 12;
     const vw = window.innerWidth;
     const vh = window.innerHeight;
+    // 面板宽度按正文内容宽度的 2/3 自适应（不低于 320px，且不超出视口）
+    const articleRect = article.getBoundingClientRect();
+    const maxW = Math.max(0, vw - edge * 2);
+    if (articleRect.width > 0) {
+      const targetW = Math.max(320, Math.round(articleRect.width * (2 / 3)));
+      panelEl.style.width = Math.min(targetW, maxW) + 'px';
+    } else {
+      panelEl.style.width = Math.min(440, maxW) + 'px';
+    }
     const w = panelEl.offsetWidth;
     let left = rect.left;
     left = Math.min(Math.max(left, edge), Math.max(edge, vw - w - edge));
