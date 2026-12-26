@@ -1,8 +1,8 @@
 {
-  "generated": "2026-12-26T05:57:05.292Z",
+  "generated": "2026-12-26T15:19:14.314Z",
   "lang": "en",
   "count": 20,
-  "total": 415,
+  "total": 407,
   "posts": [
     {
       "slug": "annas-archive-farewell-ai-yigen",
@@ -226,8 +226,8 @@
         "Paseo",
         "Tools",
         "OpenCode",
-        "Plugin",
-        "Configuration"
+        "Configuration",
+        "Plugin"
       ],
       "categories": [
         "Tools"
@@ -431,8 +431,8 @@
       "tags": [
         "Paseo",
         "Tools",
-        "Theme",
-        "Solarized"
+        "Solarized",
+        "Theme"
       ],
       "categories": [
         "Tools"
