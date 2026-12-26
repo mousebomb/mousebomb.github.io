@@ -154,7 +154,10 @@
       <button type="button" class="mbc-reply-cancel"></button>
     </div>
     <div class="mbc-fields">
-      <input class="mbc-input" name="authorName" type="text" maxlength="50" required>
+      <div class="mbc-name-row">
+        <span class="mbc-avatar mbc-avatar--preview" aria-hidden="true"></span>
+        <input class="mbc-input" name="authorName" type="text" maxlength="50" required>
+      </div>
       <input class="mbc-input" name="authorEmail" type="email" maxlength="190" required>
       <input class="mbc-input" name="authorUrl" type="url" maxlength="200">
     </div>
@@ -172,6 +175,7 @@
   const emailInput = form.elements.namedItem('authorEmail');
   const urlInput = form.elements.namedItem('authorUrl');
   const contentInput = form.elements.namedItem('content');
+  const previewAvatar = form.querySelector('.mbc-avatar--preview');
   const submitBtn = form.querySelector('.mbc-submit');
   const msgBox = form.querySelector('.mbc-msg');
   const replyBar = form.querySelector('.mbc-reply-bar');
@@ -221,6 +225,84 @@
 
   window.addEventListener('pagehide', () => {
     for (const [input, key] of identityFields) persistField(input, key);
+  });
+
+  // ---------- 邮箱头像预览 ----------
+  // 邮箱失焦后向后端换取头像 URL（与评论列表同一套算法）；
+  // 用邮箱做缓存、用请求序号防竞态，失败/空邮箱/不合法时退回默认占位（默认头像图标）。
+  const previewAvatarCache = new Map();
+  let previewEmail = ''; // 当前头像对应的邮箱（含请求中）
+  let previewSeq = 0;
+
+  function normalizePreviewEmail(value) {
+    return String(value || '').trim().toLowerCase();
+  }
+
+  function isValidPreviewEmail(email) {
+    return email.length <= 190 && /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
+  }
+
+  function renderPreviewAvatar(url) {
+    previewAvatar.textContent = '';
+    if (!url || !/^https?:\/\//i.test(url)) return;
+    const img = document.createElement('img');
+    img.alt = '';
+    // 等图片真正加载完再淡入，期间继续显示占位图标；加载失败保留占位
+    img.addEventListener('load', () => img.classList.add('is-loaded'), { once: true });
+    img.addEventListener('error', () => img.remove(), { once: true });
+    img.src = url;
+    previewAvatar.appendChild(img);
+  }
+
+  async function refreshPreviewAvatar() {
+    const email = normalizePreviewEmail(emailInput.value);
+    if (!isValidPreviewEmail(email)) {
+      previewSeq++;
+      previewEmail = '';
+      renderPreviewAvatar('');
+      return;
+    }
+    if (email === previewEmail) return;
+    if (previewAvatarCache.has(email)) {
+      previewSeq++;
+      previewEmail = email;
+      renderPreviewAvatar(previewAvatarCache.get(email));
+      return;
+    }
+    const seq = ++previewSeq;
+    previewEmail = email; // 请求中标记为当前邮箱，避免反复失焦重复请求
+    try {
+      const res = await fetch(`${apiBase}/comments/avatar`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+        body: JSON.stringify({ email }),
+      });
+      const data = await res.json().catch(() => null);
+      if (seq !== previewSeq) return;
+      if (!res.ok || !data) throw new Error('avatar failed');
+      const url = typeof data.avatar === 'string' ? data.avatar : '';
+      // 合法邮箱查无头像也缓存空串，避免反复请求
+      previewAvatarCache.set(email, url);
+      renderPreviewAvatar(url);
+    } catch (err) {
+      // 失败不缓存，下次失焦可重试
+      if (seq === previewSeq) {
+        previewEmail = '';
+        renderPreviewAvatar('');
+      }
+    }
+  }
+
+  emailInput.addEventListener('input', () => {
+    // 邮箱变了先撤掉旧头像，等失焦后按新邮箱重新查
+    if (normalizePreviewEmail(emailInput.value) !== previewEmail) {
+      previewSeq++;
+      previewEmail = '';
+      renderPreviewAvatar('');
+    }
+  });
+  emailInput.addEventListener('blur', () => {
+    refreshPreviewAvatar();
   });
 
   root.appendChild(summary);
@@ -662,6 +744,7 @@
     if (loadStarted) return;
     loadStarted = true;
     if (io) io.disconnect();
+    refreshPreviewAvatar(); // 回填的本地邮箱进入评论区时顺带加载头像
     load(1);
   }
 

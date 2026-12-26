@@ -986,7 +986,10 @@
     <textarea class="mb-ideas-textarea" name="content" rows="3"></textarea>
     <div class="mb-ideas-limit"><span class="mb-ideas-len">0</span>/${MAX_IDEA_LENGTH}</div>
     <div class="mb-ideas-fields">
-      <input class="mb-ideas-input" name="authorName" type="text" maxlength="50" autocomplete="name">
+      <div class="mb-ideas-name-row">
+        <span class="mb-ideas-avatar mb-ideas-avatar--preview" aria-hidden="true"></span>
+        <input class="mb-ideas-input" name="authorName" type="text" maxlength="50" autocomplete="name">
+      </div>
       <input class="mb-ideas-input" name="authorEmail" type="email" maxlength="190" autocomplete="email">
       <input class="mb-ideas-input" name="authorUrl" type="url" maxlength="200" autocomplete="url">
     </div>
@@ -1015,6 +1018,7 @@
   const emailInput = form.elements.namedItem('authorEmail');
   const urlInput = form.elements.namedItem('authorUrl');
   const subjectInput = form.elements.namedItem('subject');
+  const previewAvatar = form.querySelector('.mb-ideas-avatar--preview');
   const submitBtn = form.querySelector('.mb-ideas-submit');
   const msgBox = form.querySelector('.mb-ideas-msg');
   const lenEl = form.querySelector('.mb-ideas-len');
@@ -1059,6 +1063,84 @@
   });
   window.addEventListener('pagehide', () => {
     identityFields.forEach(([input, key]) => persistField(input, key));
+  });
+
+  // ---------- 邮箱头像预览 ----------
+  // 与评论表单共用同一接口与算法：邮箱失焦后查头像，按邮箱缓存，请求序号防竞态；
+  // 空邮箱 / 不合法 / 查询失败 / 查无头像时退回默认占位（默认头像图标）。
+  const previewAvatarCache = new Map();
+  let previewEmail = ''; // 当前头像对应的邮箱（含请求中）
+  let previewSeq = 0;
+
+  function normalizePreviewEmail(value) {
+    return String(value || '').trim().toLowerCase();
+  }
+
+  function isValidPreviewEmail(email) {
+    return email.length <= 190 && /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
+  }
+
+  function renderPreviewAvatar(url) {
+    previewAvatar.textContent = '';
+    if (!url || !/^https?:\/\//i.test(url)) return;
+    const img = document.createElement('img');
+    img.alt = '';
+    // 等图片真正加载完再淡入，期间继续显示占位图标；加载失败保留占位
+    img.addEventListener('load', () => img.classList.add('is-loaded'), { once: true });
+    img.addEventListener('error', () => img.remove(), { once: true });
+    img.src = url;
+    previewAvatar.appendChild(img);
+  }
+
+  async function refreshPreviewAvatar() {
+    const email = normalizePreviewEmail(emailInput.value);
+    if (!isValidPreviewEmail(email)) {
+      previewSeq++;
+      previewEmail = '';
+      renderPreviewAvatar('');
+      return;
+    }
+    if (email === previewEmail) return;
+    if (previewAvatarCache.has(email)) {
+      previewSeq++;
+      previewEmail = email;
+      renderPreviewAvatar(previewAvatarCache.get(email));
+      return;
+    }
+    const seq = ++previewSeq;
+    previewEmail = email; // 请求中标记为当前邮箱，避免反复失焦重复请求
+    try {
+      const res = await fetch(`${apiBase}/comments/avatar`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+        body: JSON.stringify({ email }),
+      });
+      const data = await res.json().catch(() => null);
+      if (seq !== previewSeq) return;
+      if (!res.ok || !data) throw new Error('avatar failed');
+      const url = typeof data.avatar === 'string' ? data.avatar : '';
+      // 合法邮箱查无头像也缓存空串，避免反复请求
+      previewAvatarCache.set(email, url);
+      renderPreviewAvatar(url);
+    } catch (err) {
+      // 失败不缓存，下次失焦可重试
+      if (seq === previewSeq) {
+        previewEmail = '';
+        renderPreviewAvatar('');
+      }
+    }
+  }
+
+  emailInput.addEventListener('input', () => {
+    // 邮箱变了先撤掉旧头像，等失焦后按新邮箱重新查
+    if (normalizePreviewEmail(emailInput.value) !== previewEmail) {
+      previewSeq++;
+      previewEmail = '';
+      renderPreviewAvatar('');
+    }
+  });
+  emailInput.addEventListener('blur', () => {
+    refreshPreviewAvatar();
   });
 
   function showMsg(text, isError) {
@@ -1591,6 +1673,7 @@
     // 没有可提交锚点（如 AI 批注整段超过 200 字）时直接隐藏留言表单，只读展示批注
     const canSubmit = state.mode === 'anchor' ? !!state.primaryAnchor : !!state.pendingSelection;
     form.hidden = !canSubmit;
+    if (canSubmit) refreshPreviewAvatar(); // 打开面板时加载本地回填邮箱的头像
     renderQuoteRange(cfg.quoteStart, cfg.quoteEnd, cfg.quoteFallback);
     renderCommentList(cfg.aiIds || [], collectIdeas(cfg.anchors || []));
     resetFormMessage();

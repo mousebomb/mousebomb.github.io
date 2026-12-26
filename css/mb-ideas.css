@@ -477,6 +477,40 @@ mark.mb-idea-mark:focus-visible {
   margin-top: 6px;
 }
 
+/* 昵称输入行：头像占位固定在左侧，与昵称同一行，加载前后不挤动布局 */
+.mb-ideas-name-row {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+}
+
+.mb-ideas-name-row .mb-ideas-input {
+  flex: 1;
+  min-width: 0;
+}
+
+/* 默认占位：通用用户头像图标（不是昵称首字） */
+.mb-ideas-fields .mb-ideas-avatar--preview::before {
+  content: '';
+  width: 58%;
+  height: 58%;
+  background: currentColor;
+  opacity: 0.55;
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 12a4.5 4.5 0 1 0 0-9 4.5 4.5 0 0 0 0 9Zm0 2c-4.42 0-8 2.24-8 5v1h16v-1c0-2.76-3.58-5-8-5Z'/%3E%3C/svg%3E") center / contain no-repeat;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 12a4.5 4.5 0 1 0 0-9 4.5 4.5 0 0 0 0 9Zm0 2c-4.42 0-8 2.24-8 5v1h16v-1c0-2.76-3.58-5-8-5Z'/%3E%3C/svg%3E") center / contain no-repeat;
+}
+
+/* 真实头像加载完成后 0.4s 淡入，占位图标留在底层 */
+.mb-ideas-fields .mb-ideas-avatar--preview img {
+  opacity: 0;
+  transition: opacity 0.4s ease;
+}
+
+.mb-ideas-fields .mb-ideas-avatar--preview img.is-loaded {
+  opacity: 1;
+}
+
 .mb-ideas-input[name="authorUrl"] {
   grid-column: 1 / -1;
 }
