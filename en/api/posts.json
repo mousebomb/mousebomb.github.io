@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-26T15:19:14.314Z",
+  "generated": "2026-12-26T15:25:44.312Z",
   "lang": "en",
   "count": 20,
   "total": 407,
@@ -141,9 +141,9 @@
         "Game",
         "AI",
         "vibecoding",
+        "DeepSeek",
         "Education",
         "ByteDance",
-        "DeepSeek",
         "Life Insights",
         "GTA",
         "Parenting"
@@ -163,8 +163,8 @@
       "tags": [
         "Game",
         "AI",
-        "Education",
         "DeepSeek",
+        "Education",
         "Parenting"
       ],
       "categories": [
@@ -226,8 +226,8 @@
         "Paseo",
         "Tools",
         "OpenCode",
-        "Configuration",
-        "Plugin"
+        "Plugin",
+        "Configuration"
       ],
       "categories": [
         "Tools"
@@ -431,8 +431,8 @@
       "tags": [
         "Paseo",
         "Tools",
-        "Solarized",
-        "Theme"
+        "Theme",
+        "Solarized"
       ],
       "categories": [
         "Tools"
