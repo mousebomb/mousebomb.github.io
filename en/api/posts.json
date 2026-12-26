@@ -1,15 +1,15 @@
 {
-  "generated": "2026-12-26T00:30:23.265Z",
+  "generated": "2026-12-26T05:57:05.292Z",
   "lang": "en",
   "count": 20,
   "total": 415,
   "posts": [
     {
       "slug": "annas-archive-farewell-ai-yigen",
-      "title": "Anna's Archive Bows Out; LLMs Can't Obtain the \"Mind\"",
+      "title": "Anna's Farewell, Anthropic's Madness, the Untrainable \"Mind\"",
       "url": "https://flashj.cn/en/annas-archive-farewell-ai-yigen.html",
       "date": "2026-12-23T10:06:00.000Z",
-      "updated": "2026-12-23T10:35:29.909Z",
+      "updated": "2026-12-26T05:56:18.639Z",
       "cover": "https://cdn.mousebomb.org/blog/auto/annas-archive-ai-yigen-cover.webp",
       "excerpt": "Anna's Archive announces it will most likely end operations: the shadow library was mass-downloaded by Anthropic, while on the other side it buys books, cuts off their spines, and scans them into private corpora. AI has swallowed thousands …",
       "tags": [
@@ -141,9 +141,9 @@
         "Game",
         "AI",
         "vibecoding",
-        "DeepSeek",
         "Education",
         "ByteDance",
+        "DeepSeek",
         "Life Insights",
         "GTA",
         "Parenting"
@@ -163,8 +163,8 @@
       "tags": [
         "Game",
         "AI",
-        "DeepSeek",
         "Education",
+        "DeepSeek",
         "Parenting"
       ],
       "categories": [

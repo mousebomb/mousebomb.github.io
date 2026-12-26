@@ -1,15 +1,15 @@
 {
-  "generated": "2026-12-26T00:29:49.233Z",
+  "generated": "2026-12-26T05:56:31.823Z",
   "lang": "zh-CN",
   "count": 20,
   "total": 604,
   "posts": [
     {
       "slug": "annas-archive-farewell-ai-yigen",
-      "title": "安娜的档案谢幕，大模型无法获得「意根」",
+      "title": "安娜的谢幕，Anthropic 的癫狂，训练不出的意根",
       "url": "https://flashj.cn/annas-archive-farewell-ai-yigen.html",
       "date": "2026-12-23T10:06:00.000Z",
-      "updated": "2026-12-23T10:20:17.020Z",
+      "updated": "2026-12-26T05:56:18.638Z",
       "cover": "https://cdn.mousebomb.org/blog/auto/annas-archive-ai-yigen-cover.webp",
       "excerpt": "安娜的档案宣布大概率终结运营：影子图书馆被 Anthropic 批量下载，另一边它又买书、拆脊、扫描成私有语料。AI 吞下了人类几千年的文字，却仍没有获得《黑神话》说的「意根」。",
       "tags": [
@@ -48,8 +48,8 @@
       "cover": "https://cdn.mousebomb.org/blog/auto/pulse-atlas-cover-v2.webp",
       "excerpt": "延续前年在学习养生知识时想起一个有趣的问题，“把脉”这个学中医专业的朋友也是说要经历过很多年很多的病人才能有体会有经验，所以我就在想，一个现代跨界学习中医的人，利用互联网和AI可以如何快速从理性角度建模呢？用 AI 把《脉经》《濒湖脉学》里…",
       "tags": [
-        "AI",
         "中医",
+        "AI",
         "LLM",
         "脉象",
         "开源",
