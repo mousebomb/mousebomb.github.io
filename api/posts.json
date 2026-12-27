@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-27T04:34:50.129Z",
+  "generated": "2026-12-27T09:40:50.276Z",
   "lang": "zh-CN",
   "count": 20,
   "total": 595,
@@ -13,8 +13,8 @@
       "cover": "https://cdn.mousebomb.org/blog/auto/annas-archive-ai-yigen-cover.webp",
       "excerpt": "安娜的档案宣布大概率终结运营：影子图书馆被 Anthropic 批量下载，另一边它又买书、拆脊、扫描成私有语料。AI 吞下了人类几千年的文字，却仍没有获得《黑神话》说的「意根」。",
       "tags": [
-        "游戏",
         "学校",
+        "游戏",
         "AI",
         "大模型",
         "LLM",

@@ -899,8 +899,9 @@
     state.groups = groups;
     // 包 mark 后文本节点已被替换，重建轴供选区映射使用（文本与偏移不变）
     state.axis = buildDomAxis();
-    // 想法异步加载/刷新后，之前悬停的预览数据可能过期（如少了人类想法），先收起
+    // 想法异步加载/刷新后，之前悬停的预览数据可能过期（如少了人类想法），先收起再按自动模式刷新
     hidePreview();
+    scheduleAutoPreview();
   }
 
   async function loadIdeas() {
@@ -1350,6 +1351,7 @@
     bubbleEl.classList.remove('mb-ideas-bubble--warn');
     bubbleEl.disabled = false;
     state.bubbleRect = null;
+    scheduleAutoPreview();
   }
 
   function showBubble(text, disabled, rect) {
@@ -1365,6 +1367,7 @@
   function hideChooser() {
     chooserEl.hidden = true;
     state.chooserMark = null;
+    scheduleAutoPreview();
   }
 
   function showChooser(markEl, link) {
@@ -1398,6 +1401,7 @@
     state.pendingSelection = null;
     state.panelTrigger = null;
     state.panelFallbackRect = null;
+    scheduleAutoPreview();
   }
 
   function openPanelElement() {
@@ -1644,8 +1648,11 @@
   let previewTocEl = null;
   let previewTriggerEl = null;
   let previewData = null;
+  let previewHover = false;
   let previewPointer = { x: 0, y: 0 };
   let previewRaf = 0;
+  let autoRaf = 0;
+  let autoShownKey = '';
 
   function previewMediaEnabled() {
     return !!(window.matchMedia && window.matchMedia(PREVIEW_MEDIA).matches);
@@ -1808,23 +1815,99 @@
     const data = resolvePreviewData(trigger);
     if (!data.aiIds.length && !data.ideas.length) {
       hidePreview();
+      scheduleAutoPreview();
       return;
     }
     // 同一组数据（同一锚点的多个分段 mark 之间移动）不重建，避免闪烁
-    if (previewTriggerEl && previewSlotEl && !previewSlotEl.hidden && previewData && previewData.sig === data.sig) {
+    if (previewSlotEl && !previewSlotEl.hidden && previewData && previewData.sig === data.sig) {
+      previewHover = true;
       previewTriggerEl = trigger;
+      autoShownKey = '';
       return;
     }
+    previewHover = true;
     previewTriggerEl = trigger;
     previewData = data;
+    autoShownKey = '';
     renderPreviewData(data);
   }
 
   function hidePreview() {
+    previewHover = false;
     previewTriggerEl = null;
     previewData = null;
+    autoShownKey = '';
     if (previewListEl) previewListEl.textContent = '';
     if (previewSlotEl) previewSlotEl.hidden = true;
+  }
+
+  /** 自动模式下用于短路重复解析的元素标识 */
+  function previewElementKey(el) {
+    return [
+      (el.getAttribute && el.getAttribute('data-idea-keys')) || '',
+      (el.getAttribute && el.getAttribute('data-anno-target')) || '',
+      el.tagName,
+    ].join('|');
+  }
+
+  /** 当前视口内、离右栏预览槽位顶部（TOC 底边 + 间距）最近的可预览锚点元素 */
+  function pickAutoPreviewElement() {
+    if (!previewSlotEl) return null;
+    const slotTop = parseFloat(previewSlotEl.style.getPropertyValue('--mb-ideas-preview-top')) || 0;
+    let best = null;
+    let bestDist = Infinity;
+    article.querySelectorAll(PREVIEW_TRIGGER_SELECTOR).forEach((el) => {
+      const r = el.getBoundingClientRect();
+      if (!r || (r.width === 0 && r.height === 0)) return;
+      if (r.bottom <= 0 || r.top >= window.innerHeight) return; // 不在当前视口内
+      // 以锚点垂直中心到预览槽位顶部的距离为准（逐条滚动时预览跟随离槽位最近的批注）
+      const dist = Math.abs((r.top + r.bottom) / 2 - slotTop);
+      if (dist < bestDist) {
+        bestDist = dist;
+        best = el;
+      }
+    });
+    return best;
+  }
+
+  /** 无悬停时自动展示：取当前视口内离预览区最近的批注；有悬停/浮层时让位 */
+  function updateAutoPreview() {
+    if (!previewSlotEl) return;
+    if (previewHover) return;
+    if (!previewMediaEnabled() || hasOpenOverlay()) {
+      if (!previewSlotEl.hidden) hidePreview();
+      return;
+    }
+    syncPreviewTop();
+    const candidate = pickAutoPreviewElement();
+    if (!candidate) {
+      if (!previewSlotEl.hidden || previewData) hidePreview();
+      return;
+    }
+    const key = previewElementKey(candidate);
+    if (autoShownKey === key && previewData && !previewSlotEl.hidden) return;
+    const data = resolvePreviewData(candidate);
+    if (!data.aiIds.length && !data.ideas.length) {
+      hidePreview();
+      return;
+    }
+    if (previewData && !previewSlotEl.hidden && previewData.sig === data.sig) {
+      autoShownKey = key;
+      return;
+    }
+    previewHover = false;
+    previewTriggerEl = null;
+    autoShownKey = key;
+    previewData = data;
+    renderPreviewData(data);
+  }
+
+  function scheduleAutoPreview() {
+    if (autoRaf) return;
+    autoRaf = window.requestAnimationFrame(() => {
+      autoRaf = 0;
+      updateAutoPreview();
+    });
   }
 
   /** 面板/气泡等浮层打开时暂不显示预览，避免与面板内容重复 */
@@ -1845,10 +1928,14 @@
     });
 
     article.addEventListener('mouseout', (e) => {
-      if (!previewTriggerEl) return;
+      if (!previewHover) return;
       const next = previewTriggerOf(e.relatedTarget);
       if (next) return; // 移到同一/另一个锚点：交给随后的 mouseover 更新
-      hidePreview();
+      // 离开悬停后回到自动模式（由 rAF 展示当前视口内离预览区最近的批注，没有则隐藏）
+      previewHover = false;
+      previewTriggerEl = null;
+      autoShownKey = '';
+      scheduleAutoPreview();
     });
 
     // 记录最近指针位置，供滚动后校验锚点是否仍在指针下
@@ -1858,15 +1945,17 @@
     }, { passive: true });
 
     window.addEventListener('scroll', () => {
-      if (!previewTriggerEl || !previewSlotEl || previewSlotEl.hidden) return;
-      const under = document.elementFromPoint(previewPointer.x, previewPointer.y);
-      const trigger = previewTriggerOf(under);
-      if (!trigger) {
-        hidePreview();
-        return;
+      // 滚动后指针下已不是原悬停锚点（或滚出了视口）→ 退出悬停，交给自动模式
+      if (previewHover && previewTriggerEl && previewSlotEl && !previewSlotEl.hidden) {
+        const under = document.elementFromPoint(previewPointer.x, previewPointer.y);
+        const trigger = previewTriggerOf(under);
+        const keepHover = !!trigger && previewData && resolvePreviewData(trigger).sig === previewData.sig;
+        if (!keepHover) {
+          previewHover = false;
+          previewTriggerEl = null;
+        }
       }
-      const data = resolvePreviewData(trigger);
-      if (!previewData || data.sig !== previewData.sig) hidePreview();
+      scheduleAutoPreview();
     }, { passive: true });
 
     window.addEventListener('resize', () => {
@@ -1875,7 +1964,11 @@
         return;
       }
       schedulePreviewRefit();
+      scheduleAutoPreview();
     });
+
+    // 首屏无悬停时也尝试自动展示
+    scheduleAutoPreview();
   }
 
   function resetFormMessage() {

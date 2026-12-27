@@ -644,7 +644,8 @@ mark.mb-idea-mark:focus-visible {
   list-style: none;
 }
 
-/* 预览卡片复用面板条目（.mb-ideas-item），但做成独立卡片样式 */
+/* 预览卡片复用面板条目（.mb-ideas-item），但做成独立卡片样式；
+ * 每次显示/切换批注时微微淡入（≤0.4s），不影响正文阅读 */
 .mb-ideas-preview-list .mb-ideas-item {
   flex: none;
   padding: 12px;
@@ -652,6 +653,24 @@ mark.mb-idea-mark:focus-visible {
   border-radius: 12px;
   background: var(--card, #fff);
   box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+  animation: mb-ideas-preview-in 0.28s ease-out both;
+}
+
+@keyframes mb-ideas-preview-in {
+  from {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mb-ideas-preview-list .mb-ideas-item {
+    animation: none;
+  }
 }
 
 .mb-ideas-preview-list .mb-ideas-item:first-child {
