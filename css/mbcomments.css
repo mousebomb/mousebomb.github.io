@@ -1,5 +1,5 @@
 /* mbcomments 博客评论样式
- * 只使用 Stellar 暴露的 CSS 变量，跟随明暗主题
+ * 使用主题（FlashJ，自 Stellar 派生）暴露的 CSS 变量，跟随明暗主题
  * 类名统一 mbc- 前缀，避免和主题/正文样式打架
  */
 

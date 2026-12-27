@@ -3,7 +3,7 @@
 
 <head>
   <meta charset="utf-8">
-  <meta name="hexo-theme" content="https://github.com/xaoxuu/hexo-theme-stellar/tree/1.44.0" theme-name="Stellar" theme-version="1.44.0">
+  <meta name="hexo-theme" content="https://github.com/mousebomb/mousebomb-hexo-blog/tree/main/themes/flashj" theme-name="FlashJ" theme-version="1.0.0">
   
   
   <meta name="generator" content="Hexo 7.3.0">
@@ -52,8 +52,8 @@
     
   
 
-  <link rel="preload" href="/css/main.css?v=1.44.0" as="style">
-  <link rel="stylesheet" href="/css/main.css?v=1.44.0">
+  <link rel="preload" href="/css/main.css?v=1.0.0" as="style">
+  <link rel="stylesheet" href="/css/main.css?v=1.0.0">
 
 
   
@@ -1005,7 +1005,7 @@ background:var(--block);color:var(--text-p1)}
 
 
 
-<footer class="page-footer slide-up footnote"><hr><div class="text"><p>本站由 <a href="/">Mousebomb</a> 使用 <a target="_blank" rel="noopener" href="https://github.com/xaoxuu/hexo-theme-stellar/tree/1.44.0">Stellar 1.44.0</a> 主题创建。<br>本博客所有文章除特别声明外，均采用 <a target="_blank" rel="noopener" href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0</a> 许可协议，转载请注明出处。<br>语言 &#x2F; Language：<a class="mb-lang-foot" href="/en/" hreflang="en" lang="en">English</a> · <a href="/atom.xml">RSS订阅</a><br><span id="busuanzi_container_site_pv">本站总访问量<span id="busuanzi_value_site_pv"></span>次</span> <a target="_blank" rel="noopener" href="http://beian.miit.gov.cn/">粤ICP备16007529号-2</a></p>
+<footer class="page-footer slide-up footnote"><hr><div class="text"><p>本站由 <a href="/">Mousebomb</a> 使用 <a target="_blank" rel="noopener" href="https://github.com/mousebomb/mousebomb-hexo-blog/tree/main/themes/flashj">FlashJ 1.0.0</a> 主题创建（派生自 <a target="_blank" rel="noopener" href="https://github.com/xaoxuu/hexo-theme-stellar">Stellar</a>）。<br>本博客所有文章除特别声明外，均采用 <a target="_blank" rel="noopener" href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0</a> 许可协议，转载请注明出处。<br>语言 &#x2F; Language：<a class="mb-lang-foot" href="/en/" hreflang="en" lang="en">English</a> · <a href="/atom.xml">RSS订阅</a><br><span id="busuanzi_container_site_pv">本站总访问量<span id="busuanzi_value_site_pv"></span>次</span> <a target="_blank" rel="noopener" href="http://beian.miit.gov.cn/">粤ICP备16007529号-2</a></p>
 <script async src="//busuanzi.ibruce.info/busuanzi/2.3/busuanzi.pure.mini.js"></script>
 <script defer src="https://mousebomb.org/api/stats/t.js"></script>
 </div></footer>
@@ -1455,7 +1455,7 @@ background:var(--block);color:var(--text-p1)}
     var s = document.createElement('script');
     // 用 setAttribute 赋值 src，避免被基于 `s.src = "..."` 的正则
     // （图片懒加载 / 脚本延迟优化器）误改写
-    s.setAttribute('src', '/js/utils.js?v=1.44.0');
+    s.setAttribute('src', '/js/utils.js?v=1.0.0');
     s.async = false;
     s.onerror = function () {
       console.error('[Stellar] 无法加载 /js/utils.js，已启用内容兜底显示（sr-fallback）');
@@ -1467,20 +1467,20 @@ background:var(--block);color:var(--text-p1)}
 
 
 <!-- core: utils 必须同步加载（页尾内联插件片段在解析期即调用 utils.initPlugin） -->
-<script src="/js/utils.js?v=1.44.0"></script>
+<script src="/js/utils.js?v=1.0.0"></script>
 <script>
   // 解析期检测 utils 是否已就绪；未就绪时同步补载，
   // 保证「utils 先于页尾插件片段定义」的不变量。
   if (typeof utils === 'undefined') {
-    document.write('<script src="/js/utils.js?v=1.44.0"><\/script>');
+    document.write('<script src="/js/utils.js?v=1.0.0"><\/script>');
   }
 </script>
-<script defer src="/js/stellar-icons.js?v=1.44.0"></script>
+<script defer src="/js/stellar-icons.js?v=1.0.0"></script>
 <!-- 非首屏图标异步加载：占位符替换依赖构建期生成的 js/icons/{ns}.json -->
-<script defer src="/js/icons.js?v=1.44.0" data-version="1.44.0"></script>
-<script defer src="/js/plugins/dropdown.js?v=1.44.0"></script>
-<script src="/js/main.js?v=1.44.0" defer></script>
-<script defer src="/js/theme.js?v=1.44.0"></script>
+<script defer src="/js/icons.js?v=1.0.0" data-version="1.0.0"></script>
+<script defer src="/js/plugins/dropdown.js?v=1.0.0"></script>
+<script src="/js/main.js?v=1.0.0" defer></script>
+<script defer src="/js/theme.js?v=1.0.0"></script>
 
 
 
@@ -1585,7 +1585,7 @@ background:var(--block);color:var(--text-p1)}
 
 
 
-<script defer src="/js/services.js?v=1.44.0"></script>
+<script defer src="/js/services.js?v=1.0.0"></script>
 <script>
   // 防御：bootstrap 被第三方优化器改写/移除导致 window.stellar.initPlugin 缺失时，
   // 在此补一个等价注册点：utils 就绪时直接委托，未就绪时入队，utils 加载后自动补跑。
@@ -1663,7 +1663,7 @@ background:var(--block);color:var(--text-p1)}
     }
   }
   if (needFancybox) {
-    utils.css(`/css/plugins/fancybox.css?v=1.44.0`);
+    utils.css(`/css/plugins/fancybox.css?v=1.0.0`);
     utils.css(ctx.fancybox.css);
     utils.js(ctx.fancybox.js, { defer: true }).then(function () {
       if (isGlobal) {
@@ -1686,7 +1686,7 @@ background:var(--block);color:var(--text-p1)}
   stellar.initPlugin(() => {
     const swiper_api = document.getElementById('swiper-api');
     if (swiper_api != undefined) {
-      utils.css(`/css/plugins/swiper.css?v=1.44.0`);
+      utils.css(`/css/plugins/swiper.css?v=1.0.0`);
       utils.css(`https://unpkg.com/swiper@10.3/swiper-bundle.min.css`);
       utils.js(`https://unpkg.com/swiper@10.3/swiper-bundle.min.js`, { defer: true }).then(function () {
         const effect = swiper_api.getAttribute('effect') || '';
@@ -1986,74 +1986,6 @@ background:var(--block);color:var(--text-p1)}
     var p = new URL(link.href, location.origin).pathname;
     if (p) a.setAttribute('href', p);
   } catch (e) {}
-})();
-</script>
-<script>
-(function () {
-  var CACHE_KEY = 'search_cache_v4';   // 主题的搜索数据缓存键
-  var MIGRATED_KEY = 'mb_search_url_migrated_v1';
-  var warned = false;
-
-  // 索引里以 .html 结尾的路径 = 真实存在的文章文件（其余是目录式页面）
-  function htmlPaths() {
-    var cache = window.searchCache;
-    if (!Array.isArray(cache)) return null;
-    var set = {};
-    cache.forEach(function (item) {
-      var p = item && item.path;
-      if (typeof p === 'string' && /\.html$/.test(p)) set[p] = true;
-    });
-    return set;
-  }
-
-  // /xxx/ 与 /xxx/?kw=yyy#zzz 都补回 .html；集合里没有的路径（目录式页面）不动
-  function fixIn(box) {
-    var set = htmlPaths();
-    if (!set) {
-      if (!warned) {
-        warned = true;
-        console.warn('[mb-search-url] 没读到主题的 searchCache，搜索结果 URL 未修正');
-      }
-      return;
-    }
-    var links = box.querySelectorAll('a[href]');
-    for (var i = 0; i < links.length; i++) {
-      var a = links[i];
-      var href = a.getAttribute('href') || '';
-      var m = href.match(/^([^?#]*?)\/(?=[?#]|$)/);
-      if (!m) continue;
-      var real = m[1] + '.html';
-      if (set[real]) a.setAttribute('href', real + href.slice(m[1].length + 1));
-    }
-  }
-
-  /* 升级前存下来的索引里 path 还是 /xxx/（没有 .html）：不清掉的话，
-     最长一个 cache_ttl（默认 24h）内用户看到的还是 404。只删「确认是旧格式」
-     的那一份，清完主题下次聚焦搜索框会自己重新拉，用户无感；
-     新格式的缓存不会被误删。做一次就够，用 MIGRATED_KEY 记着。 */
-  try {
-    if (!localStorage.getItem(MIGRATED_KEY)) {
-      var raw = localStorage.getItem(CACHE_KEY);
-      if (raw && !/"path":"[^"]+\.html"/.test(raw)) localStorage.removeItem(CACHE_KEY);
-      localStorage.setItem(MIGRATED_KEY, '1');
-    }
-  } catch (e) {}
-
-  /* 结果由搜索框的 input 事件即时生成 → 盯住 #search-result 的子节点变化。
-     只观察 childList：改 href 属于属性变更，不会把自己再触发一遍。
-     没挂搜索组件的页面（page.leftbar 为空）找不到这个节点，直接跳过。 */
-  function observe() {
-    var box = document.getElementById('search-result');
-    if (!box || box.__mbSearchUrl) return;
-    box.__mbSearchUrl = true;
-    new MutationObserver(function () { fixIn(box); })
-      .observe(box, { childList: true, subtree: true });
-  }
-  if (document.readyState === 'loading') {
-    document.addEventListener('DOMContentLoaded', observe);
-  } else {
-    observe();
-  }
 })();
 </script>
 

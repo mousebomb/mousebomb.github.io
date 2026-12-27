@@ -1,6 +1,10 @@
 var searchCache = null;          // 当前可用的搜索数据（数组）
 var searchCacheEntry = null;     // 最近读取/写入的缓存条目 { ts, ttl, data }
-var searchCacheKey = 'search_cache_v4';
+// 缓存键带 root：中英站同源但索引不同，避免互相串数据；
+// 版本号递增用于淘汰旧格式（v4 的路径经过 .html 剥离）缓存
+var searchCacheKey = 'search_cache_v5:' + ctx.root;
+// 清掉旧键释放 localStorage 配额（单份索引已占约 3~4MB）
+try { localStorage.removeItem('search_cache_v4'); } catch (e) {}
 var searchFetchPromise = null;   // 单飞：同一时刻只允许一个请求
 
 var searchLazyLoad = true;
@@ -221,8 +225,9 @@ var searchFunc = function(path, filter, wrapperId, searchId, contentId) {
         var dataContent = data.content;
         var dataContentLowerCase = dataContent.toLowerCase();
         var dataUrl = data.path.startsWith('//') ? data.path.slice(1) : data.path;
+        // 保留文章真实 URL 的 .html 后缀（搜索结果直接跳 xxx.html）；
+        // 只有 index.html 这类目录首页才归一成目录路径
         dataUrl = dataUrl.replace(/\/?index\.html$/, '/'); // index.html → /
-        dataUrl = dataUrl.replace(/\.html$/, '/'); // xxx.html → xxx/
 
         // 章节划分：anchors 缺失/为空 → 整页一段（回退页面级行为）
         var anchors = Array.isArray(data.anchors) ? data.anchors : [];
