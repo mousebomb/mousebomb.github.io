@@ -3,7 +3,7 @@
 
 <head>
   <meta charset="utf-8">
-  <meta name="hexo-theme" content="https://github.com/mousebomb/mousebomb-hexo-blog/tree/main/themes/flashj" theme-name="FlashJ" theme-version="1.0.0">
+  <meta name="hexo-theme" content="https://github.com/mousebomb/mousebomb-hexo-blog/tree/main/themes/flashj" theme-name="FlashJ" theme-version="1.0.1">
   
   
   <meta name="generator" content="Hexo 7.3.0">
@@ -52,8 +52,8 @@
     
   
 
-  <link rel="preload" href="/en/css/main.css?v=1.0.0" as="style">
-  <link rel="stylesheet" href="/en/css/main.css?v=1.0.0">
+  <link rel="preload" href="/en/css/main.css?v=1.0.1" as="style">
+  <link rel="stylesheet" href="/en/css/main.css?v=1.0.1">
 
 
   
@@ -718,14 +718,14 @@ background:var(--block);color:var(--text-p1)}
 <p>package<br>{<br>import flash.display.SimpleButton;<br>import com.gskinner.motion.GTween;<br>import com.gskinner.motion.easing.Sine;</p>
 <p>import org.mousebomb.display.RealHitTest;</p>
 <p>import flash.display.Sprite;<br>import flash.events.MouseEvent;</p>
-<p>&#x2F;**<br> * @author Mousebomb (<a href="mailto:&#109;&#111;&#x75;&#x73;&#101;&#x62;&#111;&#x6d;&#x62;&#x40;&#x67;&#x6d;&#97;&#x69;&#108;&#46;&#x63;&#x6f;&#x6d;">mousebomb@gmail.com</a>)<br> * @date 2010-6-8<br> *&#x2F;<br>public class HitTestMain extends Sprite<br>{<br>public var pz : Sprite ;<br>public var line : Sprite &#x3D; new Sprite();<br>public var box : Sprite;<br>public var showBtn : SimpleButton;<br>private var boxTween : GTween;</p>
+<p>&#x2F;**<br> * @author Mousebomb (<a href="mailto:&#x6d;&#111;&#117;&#x73;&#x65;&#x62;&#111;&#109;&#98;&#64;&#103;&#x6d;&#x61;&#x69;&#108;&#46;&#99;&#111;&#x6d;">mousebomb@gmail.com</a>)<br> * @date 2010-6-8<br> *&#x2F;<br>public class HitTestMain extends Sprite<br>{<br>public var pz : Sprite ;<br>public var line : Sprite &#x3D; new Sprite();<br>public var box : Sprite;<br>public var showBtn : SimpleButton;<br>private var boxTween : GTween;</p>
 <p>private var curX : int &#x3D; 300;<br>private var curY : int &#x3D; 200;</p>
 <p>public function HitTestMain()<br>{<br>addChild(line);<br>boxTween &#x3D; new GTween(box,.3,null,{ease:Sine.easeOut});<br>curX&#x3D;box.x;<br>curY&#x3D;box.y;<br>line.graphics.lineStyle(3, 0xff0000);<br>line.graphics.moveTo(curX, curY);<br>stage.addEventListener(MouseEvent.CLICK, onClick);<br>showBtn.addEventListener(MouseEvent.CLICK, onShowClick);<br>}</p>
 <p>private function onShowClick(event : MouseEvent) : void<br>{<br>if(pz.parent)<br>{<br>removeChild(pz);<br>removeChild(line);<br>}else{<br>addChildAt(pz,0);<br>addChildAt(line,1);<br>}<br>}</p>
 <p>private function onClick(event : MouseEvent) : void<br>{<br>line.graphics.lineTo(event.stageX, event.stageY);<br>if(RealHitTest.hitTestObj(line, pz))<br>{<br>line.graphics.clear();<br>line.graphics.lineStyle(3, 0xff0000);<br>line.graphics.moveTo(curX, curY);<br>}<br>else<br>{<br>curX &#x3D; event.stageX;<br>curY &#x3D; event.stageY;<br>boxTween.setValues({x:curX,y:curY});<br>}<br>}<br>}<br>}</p>
 <p><strong>RealHitTest:</strong></p>
 <p>package org.mousebomb.display<br>{<br>import flash.display.BlendMode;<br>import flash.display.DisplayObjectContainer;<br>import flash.display.Bitmap;<br>import flash.display.BitmapData;<br>import flash.display.DisplayObject;<br>import flash.geom.ColorTransform;<br>import flash.geom.Matrix;<br>import flash.geom.Rectangle;</p>
-<p>&#x2F;**<br> * Flash’s built-in HitTestObject is buggy; this class is the real HitTest<br> * @author Mousebomb (<a href="mailto:&#109;&#111;&#x75;&#x73;&#101;&#x62;&#x6f;&#x6d;&#98;&#x40;&#x67;&#x6d;&#97;&#105;&#108;&#x2e;&#99;&#111;&#x6d;">mousebomb@gmail.com</a>)<br> * @date 2010-3-14<br> *&#x2F;<br>public class RealHitTest<br>{<br>private static var bmp : Bitmap &#x3D; new Bitmap();</p>
+<p>&#x2F;**<br> * Flash’s built-in HitTestObject is buggy; this class is the real HitTest<br> * @author Mousebomb (<a href="mailto:&#109;&#x6f;&#x75;&#115;&#x65;&#98;&#x6f;&#x6d;&#98;&#x40;&#x67;&#109;&#x61;&#x69;&#108;&#x2e;&#99;&#x6f;&#109;">mousebomb@gmail.com</a>)<br> * @date 2010-3-14<br> *&#x2F;<br>public class RealHitTest<br>{<br>private static var bmp : Bitmap &#x3D; new Bitmap();</p>
 <p>&#x2F;**<br> * The idea behind this method comes from ryan-liu<br> * @return Whether they overlap<br> * @param src The object to compare<br> * @param target The object to compare it against<br> * src and target must share the same container, or have their origin coordinates aligned<br> *&#x2F;<br>public static function hitTestObj(src : DisplayObject,target : DisplayObject) : Boolean<br>{<br>&#x2F;&#x2F;Get the region of the object being compared to offset the bitmap<br>var srcBound : Rectangle &#x3D; src.getBounds(src.parent);<br>var bmd : BitmapData &#x3D; new BitmapData(srcBound.width, srcBound.height, false, 0);<br>&#x2F;&#x2F;bmp.bitmapData &#x3D; bmd;<br>var mtx1 : Matrix &#x3D; new Matrix();<br>var mtx2 : Matrix &#x3D; new Matrix();<br>mtx1.rotate(src.rotation * Math.PI &#x2F; 180);<br>mtx1.tx &#x3D; src.x-srcBound.x;<br>mtx1.ty &#x3D; src.y-srcBound.y;<br>mtx2.rotate(target.rotation * Math.PI &#x2F; 180);<br>mtx2.tx &#x3D; target.x - srcBound.x;<br>mtx2.ty &#x3D; target.y - srcBound.y;<br>bmd.fillRect(bmd.rect, 0);<br>bmd.draw(src, mtx1, new ColorTransform(1, 1, 1, 1, -255, 255, 255, 255));<br>bmd.draw(target, mtx2, new ColorTransform(1, 1, 1, 1, 255, -255, -255, 255), BlendMode.DIFFERENCE);<br>var rect : Rectangle &#x3D; bmd.getColorBoundsRect(0xffffff, 0xffffff);<br>&#x2F;&#x2F;Collision detection done<br>&#x2F;&#x2F;If all four Rectangle properties are 0, nothing was found<br>return (rect.x !&#x3D; 0  rect.y !&#x3D; 0  rect.width !&#x3D; 0  rect.height !&#x3D; 0);<br>}</p>
 <p>public static function debug(s : DisplayObjectContainer):void<br>{<br>s.addChild(bmp);<br>bmp.x &#x3D; 500;<br>bmp.y &#x3D; 300;<br>}<br>}<br>}</p>
 <p>Source files <a target="_blank" rel="noopener" href="https://cdn.mousebomb.org/blog/wp/wp-content/uploads/2010/06/zhixian-pengzhuang.rar">click here to download</a></p>
@@ -752,9 +752,9 @@ background:var(--block);color:var(--text-p1)}
     </section>
     <section class='body'>
     <div class="related-posts"><a class="item" href="&#x2F;en&#x2F;actionscript-for-multiplayer-games-and-virtual-worlds.html" title="ActionScript for Multiplayer Games and Virtual Worlds[Download]"><span class="title">ActionScript for Multiplayer Games and Virtual Worlds[Download]</span><span class="excerpt">ActionScript for Multiplayer Games and Virtual Worlds Book Overview
-The demand for multiplayer games and virtual worl...</span></a><a class="item" href="&#x2F;en&#x2F;addeventlistener-with-arg.html" title="Passing parameters to addEventListener event listeners"><span class="title">Passing parameters to addEventListener event listeners</span><span class="excerpt">In AS3, an addEventListener listener automatically passes an event object argument to the handler function, but it ca...</span></a><a class="item" href="&#x2F;en&#x2F;adobe-air-15-cookbook.html" title="Adobe AIR 1.5 Cookbook!"><span class="title">Adobe AIR 1.5 Cookbook!</span><span class="excerpt">The Adobe AIR 1.5 Cookbook is out.
+The demand for multiplayer games and virtual worl...</span></a><a class="item" href="&#x2F;en&#x2F;adobe-air-15-cookbook.html" title="Adobe AIR 1.5 Cookbook!"><span class="title">Adobe AIR 1.5 Cookbook!</span><span class="excerpt">The Adobe AIR 1.5 Cookbook is out.
 
-In addition to AIR 1.5 being released today, the Adobe AIR 1.5 Cookbook is also b...</span></a><a class="item" href="&#x2F;en&#x2F;air-come-to-dock-taskbar-src.html" title="Sharing Practical Code for Minimizing an AIR App to the System Tray (Windows)"><span class="title">Sharing Practical Code for Minimizing an AIR App to the System Tray (Windows)</span><span class="excerpt">Fanfou 1.7 released, sharing part of the code for the newly added minimize-to-system-tray feature:</span></a><a class="item" href="&#x2F;en&#x2F;2011-3-27天地行北京站.html" title="2011.3.27 Tiandixing Beijing Stop"><span class="title">2011.3.27 Tiandixing Beijing Stop</span><span class="excerpt">Latest Events2011 RIA Tian Di Xing Beijing City Elite Forum
+In addition to AIR 1.5 being released today, the Adobe AIR 1.5 Cookbook is also b...</span></a><a class="item" href="&#x2F;en&#x2F;addeventlistener-with-arg.html" title="Passing parameters to addEventListener event listeners"><span class="title">Passing parameters to addEventListener event listeners</span><span class="excerpt">In AS3, an addEventListener listener automatically passes an event object argument to the handler function, but it ca...</span></a><a class="item" href="&#x2F;en&#x2F;air-come-to-dock-taskbar-src.html" title="Sharing Practical Code for Minimizing an AIR App to the System Tray (Windows)"><span class="title">Sharing Practical Code for Minimizing an AIR App to the System Tray (Windows)</span><span class="excerpt">Fanfou 1.7 released, sharing part of the code for the newly added minimize-to-system-tray feature:</span></a><a class="item" href="&#x2F;en&#x2F;2011-3-27天地行北京站.html" title="2011.3.27 Tiandixing Beijing Stop"><span class="title">2011.3.27 Tiandixing Beijing Stop</span><span class="excerpt">Latest Events2011 RIA Tian Di Xing Beijing City Elite Forum
 Event Time: 2011.3.27
 Registration Period: 2011.3.7-2011....</span></a></div></section></div>
 
@@ -782,7 +782,7 @@ Registration Period: 2011.3.7-2011....</span></a></div></section></div>
 
 
 
-<footer class="page-footer slide-up footnote"><hr><div class="text"><p>Built by <a href="/">Mousebomb</a> with the <a target="_blank" rel="noopener" href="https://github.com/mousebomb/mousebomb-hexo-blog/tree/main/themes/flashj">FlashJ 1.0.0</a> theme, derived from <a target="_blank" rel="noopener" href="https://github.com/xaoxuu/hexo-theme-stellar">Stellar</a>.<br>Unless stated otherwise, all posts here are licensed under <a target="_blank" rel="noopener" href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0</a> — please credit the source when reposting.<br>Language &#x2F; 语言: <a class="mb-lang-foot" href="/" hreflang="zh-CN" lang="zh-CN">简体中文</a> · <a href="/en/atom.xml">RSS Feed</a><br><span id="busuanzi_container_site_pv">Total visits <span id="busuanzi_value_site_pv"></span></span> <a target="_blank" rel="noopener" href="http://beian.miit.gov.cn/">粤ICP备16007529号-2</a></p>
+<footer class="page-footer slide-up footnote"><hr><div class="text"><p>Built by <a href="/">Mousebomb</a> with the <a target="_blank" rel="noopener" href="https://github.com/mousebomb/mousebomb-hexo-blog/tree/main/themes/flashj">FlashJ 1.0.1</a> theme, derived from <a target="_blank" rel="noopener" href="https://github.com/xaoxuu/hexo-theme-stellar">Stellar</a>.<br>Unless stated otherwise, all posts here are licensed under <a target="_blank" rel="noopener" href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0</a> — please credit the source when reposting.<br>Language &#x2F; 语言: <a class="mb-lang-foot" href="/" hreflang="zh-CN" lang="zh-CN">简体中文</a> · <a href="/en/atom.xml">RSS Feed</a><br><span id="busuanzi_container_site_pv">Total visits <span id="busuanzi_value_site_pv"></span></span> <a target="_blank" rel="noopener" href="http://beian.miit.gov.cn/">粤ICP备16007529号-2</a></p>
 <script async src="//busuanzi.ibruce.info/busuanzi/2.3/busuanzi.pure.mini.js"></script>
 <script defer src="https://mousebomb.org/api/stats/t.js"></script>
 </div></footer>
@@ -1227,7 +1227,7 @@ Registration Period: 2011.3.7-2011....</span></a></div></section></div>
     var s = document.createElement('script');
     // 用 setAttribute 赋值 src，避免被基于 `s.src = "..."` 的正则
     // （图片懒加载 / 脚本延迟优化器）误改写
-    s.setAttribute('src', '/en/js/utils.js?v=1.0.0');
+    s.setAttribute('src', '/en/js/utils.js?v=1.0.1');
     s.async = false;
     s.onerror = function () {
       console.error('[Stellar] 无法加载 /js/utils.js，已启用内容兜底显示（sr-fallback）');
@@ -1239,20 +1239,20 @@ Registration Period: 2011.3.7-2011....</span></a></div></section></div>
 
 
 <!-- core: utils 必须同步加载（页尾内联插件片段在解析期即调用 utils.initPlugin） -->
-<script src="/en/js/utils.js?v=1.0.0"></script>
+<script src="/en/js/utils.js?v=1.0.1"></script>
 <script>
   // 解析期检测 utils 是否已就绪；未就绪时同步补载，
   // 保证「utils 先于页尾插件片段定义」的不变量。
   if (typeof utils === 'undefined') {
-    document.write('<script src="/en/js/utils.js?v=1.0.0"><\/script>');
+    document.write('<script src="/en/js/utils.js?v=1.0.1"><\/script>');
   }
 </script>
-<script defer src="/en/js/stellar-icons.js?v=1.0.0"></script>
+<script defer src="/en/js/stellar-icons.js?v=1.0.1"></script>
 <!-- 非首屏图标异步加载：占位符替换依赖构建期生成的 js/icons/{ns}.json -->
-<script defer src="/en/js/icons.js?v=1.0.0" data-version="1.0.0"></script>
-<script defer src="/en/js/plugins/dropdown.js?v=1.0.0"></script>
-<script src="/en/js/main.js?v=1.0.0" defer></script>
-<script defer src="/en/js/theme.js?v=1.0.0"></script>
+<script defer src="/en/js/icons.js?v=1.0.1" data-version="1.0.1"></script>
+<script defer src="/en/js/plugins/dropdown.js?v=1.0.1"></script>
+<script src="/en/js/main.js?v=1.0.1" defer></script>
+<script defer src="/en/js/theme.js?v=1.0.1"></script>
 
 
 
@@ -1357,7 +1357,7 @@ Registration Period: 2011.3.7-2011....</span></a></div></section></div>
 
 
 
-<script defer src="/en/js/services.js?v=1.0.0"></script>
+<script defer src="/en/js/services.js?v=1.0.1"></script>
 <script>
   // 防御：bootstrap 被第三方优化器改写/移除导致 window.stellar.initPlugin 缺失时，
   // 在此补一个等价注册点：utils 就绪时直接委托，未就绪时入队，utils 加载后自动补跑。
@@ -1435,7 +1435,7 @@ Registration Period: 2011.3.7-2011....</span></a></div></section></div>
     }
   }
   if (needFancybox) {
-    utils.css(`/en/css/plugins/fancybox.css?v=1.0.0`);
+    utils.css(`/en/css/plugins/fancybox.css?v=1.0.1`);
     utils.css(ctx.fancybox.css);
     utils.js(ctx.fancybox.js, { defer: true }).then(function () {
       if (isGlobal) {
@@ -1458,7 +1458,7 @@ Registration Period: 2011.3.7-2011....</span></a></div></section></div>
   stellar.initPlugin(() => {
     const swiper_api = document.getElementById('swiper-api');
     if (swiper_api != undefined) {
-      utils.css(`/en/css/plugins/swiper.css?v=1.0.0`);
+      utils.css(`/en/css/plugins/swiper.css?v=1.0.1`);
       utils.css(`https://unpkg.com/swiper@10.3/swiper-bundle.min.css`);
       utils.js(`https://unpkg.com/swiper@10.3/swiper-bundle.min.js`, { defer: true }).then(function () {
         const effect = swiper_api.getAttribute('effect') || '';
@@ -1762,6 +1762,6 @@ Registration Period: 2011.3.7-2011....</span></a></div></section></div>
 </script>
 
 </div>
-<link rel="stylesheet" href="/css/mb-ideas.css?v=2026122610" data-mb-ideas="css">
-<script defer src="/js/mb-ideas.js?v=2026122610" data-mb-ideas="js"></script>
+<link rel="stylesheet" href="/css/mb-ideas.css?v=2026122701" data-mb-ideas="css">
+<script defer src="/js/mb-ideas.js?v=2026122701" data-mb-ideas="js"></script>
 </body></html>

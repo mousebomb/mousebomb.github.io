@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-27T03:49:59.982Z",
+  "generated": "2026-12-27T04:34:50.129Z",
   "lang": "zh-CN",
   "count": 20,
   "total": 595,
@@ -13,8 +13,8 @@
       "cover": "https://cdn.mousebomb.org/blog/auto/annas-archive-ai-yigen-cover.webp",
       "excerpt": "安娜的档案宣布大概率终结运营：影子图书馆被 Anthropic 批量下载，另一边它又买书、拆脊、扫描成私有语料。AI 吞下了人类几千年的文字，却仍没有获得《黑神话》说的「意根」。",
       "tags": [
-        "学校",
         "游戏",
+        "学校",
         "AI",
         "大模型",
         "LLM",
@@ -48,8 +48,8 @@
       "cover": "https://cdn.mousebomb.org/blog/auto/pulse-atlas-cover-v2.webp",
       "excerpt": "延续前年在学习养生知识时想起一个有趣的问题，“把脉”这个学中医专业的朋友也是说要经历过很多年很多的病人才能有体会有经验，所以我就在想，一个现代跨界学习中医的人，利用互联网和AI可以如何快速从理性角度建模呢？用 AI 把《脉经》《濒湖脉学》里…",
       "tags": [
-        "AI",
         "中医",
+        "AI",
         "LLM",
         "脉象",
         "开源",

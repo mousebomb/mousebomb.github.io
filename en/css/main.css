@@ -11360,6 +11360,13 @@ table a:not([class]):has(img):hover {
     transform: scaleX(1);
   }
 }
+@media screen and (min-width: 1181px) {
+  .l_right[data-ui-surface='sidebar'] .mb-ideas-preview-slot {
+    position: sticky;
+    top: var(--mb-ideas-preview-top, 0px);
+    max-height: calc(100vh - var(--mb-ideas-preview-top, 0px) - 16px);
+  }
+}
 .post-list.wiki {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));

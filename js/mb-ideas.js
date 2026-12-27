@@ -424,6 +424,28 @@
     );
   }
 
+  /**
+   * 右栏悬停预览：在给定可用高度内，按顺序最多能放下几条卡片。
+   * heights 为各条卡片自身高度，相邻卡片之间统一留 gap 间距；放不下时停止。
+   * 第一条都放不下返回 0（调用方据此整块隐藏预览）。
+   */
+  function fitPreviewCount(heights, available, gap) {
+    const list = Array.isArray(heights) ? heights : [];
+    const space = Number(available) || 0;
+    const spacing = Math.max(0, Number(gap) || 0);
+    if (space <= 0) return 0;
+    let used = 0;
+    let count = 0;
+    for (const h of list) {
+      const itemHeight = Math.max(0, Number(h) || 0);
+      const next = used + (count > 0 ? spacing : 0) + itemHeight;
+      if (next > space + 0.5) break;
+      used = next;
+      count += 1;
+    }
+    return count;
+  }
+
   const Core = {
     CONTEXT_LEN,
     MAX_ANCHOR_TEXT,
@@ -444,6 +466,7 @@
     groupAnchors,
     splitByRuns,
     overlappingAnchors,
+    fitPreviewCount,
   };
 
   // Node 单测：只导出纯函数，不执行浏览器代码
@@ -876,6 +899,8 @@
     state.groups = groups;
     // 包 mark 后文本节点已被替换，重建轴供选区映射使用（文本与偏移不变）
     state.axis = buildDomAxis();
+    // 想法异步加载/刷新后，之前悬停的预览数据可能过期（如少了人类想法），先收起
+    hidePreview();
   }
 
   async function loadIdeas() {
@@ -1328,6 +1353,7 @@
   }
 
   function showBubble(text, disabled, rect) {
+    hidePreview();
     bubbleEl.textContent = text;
     bubbleEl.disabled = !!disabled;
     bubbleEl.classList.toggle('mb-ideas-bubble--warn', !!disabled);
@@ -1344,6 +1370,7 @@
   function showChooser(markEl, link) {
     closePanel();
     hideBubble();
+    hidePreview();
     state.chooserMark = markEl;
     const href = link.getAttribute('href') || link.href || '';
     chooserLink.setAttribute('href', href);
@@ -1377,6 +1404,7 @@
     hideChooser();
     hideBubble();
     hideOverlapHint();
+    hidePreview();
     panelEl.hidden = false;
     positionPanel();
     if (!isMobile()) {
@@ -1601,6 +1629,252 @@
       const ta = Date.parse(a.createdAt || '') || 0;
       const tb = Date.parse(b.createdAt || '') || 0;
       return ta - tb || (Number(a.id) || 0) - (Number(b.id) || 0);
+    });
+  }
+
+  /* ---------- 桌面端右栏悬停预览（只读） ---------- */
+
+  // 仅在桌面宽屏且具备真实鼠标悬停能力时启用；触屏/窄屏回退到现有点击面板
+  const PREVIEW_MEDIA = '(min-width: 1181px) and (hover: hover) and (pointer: fine)';
+  const PREVIEW_TRIGGER_SELECTOR = '.mb-idea-mark, .mb-idea-avatars, [data-anno-target]';
+
+  let previewSlotEl = null;
+  let previewListEl = null;
+  let previewRightbarEl = null;
+  let previewTocEl = null;
+  let previewTriggerEl = null;
+  let previewData = null;
+  let previewPointer = { x: 0, y: 0 };
+  let previewRaf = 0;
+
+  function previewMediaEnabled() {
+    return !!(window.matchMedia && window.matchMedia(PREVIEW_MEDIA).matches);
+  }
+
+  /**
+   * 槽位吸顶位置 = 吸顶 TOC 的底边 + 间距，让卡片始终贴在目录下方。
+   * TOC 存在时读它的 sticky top 与实际高度；没有 TOC 时退回侧栏顶部间距。
+   */
+  function syncPreviewTop() {
+    if (!previewSlotEl || !previewRightbarEl) return;
+    let top = (parseFloat(window.getComputedStyle(previewRightbarEl).marginTop) || 24) + 16;
+    if (previewTocEl && previewTocEl.isConnected) {
+      const tocStickyTop = parseFloat(window.getComputedStyle(previewTocEl).top) || 0;
+      top = tocStickyTop + previewTocEl.getBoundingClientRect().height + 16;
+    }
+    const next = Math.max(0, Math.round(top)) + 'px';
+    if (previewSlotEl.style.getPropertyValue('--mb-ideas-preview-top') !== next) {
+      previewSlotEl.style.setProperty('--mb-ideas-preview-top', next);
+    }
+  }
+
+  /** 悬停预览槽位挂在右栏 .widgets 末尾（TOC 之后），随页面吸顶在 TOC 下方 */
+  function ensurePreviewSlot() {
+    if (previewSlotEl) return previewSlotEl;
+    const rightbar = document.querySelector('.l_right');
+    if (!rightbar) return null;
+    const widgets = rightbar.querySelector('.widgets');
+    // 没有右栏 widget 容器就不启用预览（避免凭空创建容器改变手机端右栏按钮的 :empty 判断）
+    if (!widgets) return null;
+    previewRightbarEl = rightbar;
+    previewSlotEl = el('div', 'mb-ideas-preview-slot');
+    previewSlotEl.hidden = true;
+    previewSlotEl.setAttribute('aria-hidden', 'true');
+    previewSlotEl.setAttribute('inert', '');
+    previewListEl = el('ul', 'mb-ideas-list mb-ideas-preview-list');
+    previewSlotEl.appendChild(previewListEl);
+    widgets.appendChild(previewSlotEl);
+
+    previewTocEl = widgets.querySelector('.widget-wrapper.toc');
+    syncPreviewTop();
+
+    if (typeof ResizeObserver === 'function' && previewTocEl) {
+      // TOC 高度变化（窗口缩放、折叠/展开）时更新吸顶位置并重算能放几条；
+      // 不观察槽位自身：它在 hidden/flex 间切换会多触发一次无意义的整块重建
+      const observer = new ResizeObserver(() => {
+        syncPreviewTop();
+        schedulePreviewRefit();
+      });
+      observer.observe(previewTocEl);
+    }
+    return previewSlotEl;
+  }
+
+  function schedulePreviewRefit() {
+    if (previewRaf) return;
+    previewRaf = window.requestAnimationFrame(() => {
+      previewRaf = 0;
+      if (!previewData || !previewSlotEl || previewSlotEl.hidden) return;
+      if (!previewMediaEnabled()) {
+        hidePreview();
+        return;
+      }
+      renderPreviewData(previewData);
+    });
+  }
+
+  function previewTriggerOf(node) {
+    if (!(node instanceof Element)) return null;
+    const trigger = node.closest(PREVIEW_TRIGGER_SELECTOR);
+    if (!trigger || !article.contains(trigger)) return null;
+    return trigger;
+  }
+
+  /**
+   * 悬停目标 → { aiIds, ideas }：与点击面板同一套聚合规则
+   * - 人类想法划线/头像：按 data-idea-keys 取锚点，再取区间内重叠的 AI 批注
+   * - AI 批注划线/头像：按 data-anno-target 取 AI 批注，再取与它重叠的人类想法锚点
+   */
+  function resolvePreviewData(trigger) {
+    const aiIds = [];
+    const addAi = (ids) => {
+      (ids || []).forEach((id) => {
+        if (id && aiIds.indexOf(String(id)) === -1) aiIds.push(String(id));
+      });
+    };
+
+    const mark = trigger.closest('.mb-idea-mark, .mb-idea-avatars');
+    let anchors = [];
+    if (mark && article.contains(mark)) {
+      const keys = keysOfMark(mark);
+      anchors = state.anchors.filter((a) => keys.indexOf(String(a.id)) !== -1);
+    }
+
+    if (anchors.length) {
+      anchors.sort((a, b) => a.startOffset - b.startOffset || a.endOffset - b.endOffset || (a.id < b.id ? -1 : 1));
+      const minStart = Math.min.apply(null, anchors.map((a) => a.startOffset));
+      const maxEnd = Math.max.apply(null, anchors.map((a) => a.endOffset));
+      addAi(aiIdsOverlapping(minStart, maxEnd));
+    } else {
+      const ids = aiIdsFromClicked(trigger);
+      addAi(ids);
+      if (ids.length) {
+        const nearest = trigger.closest('[data-anno-target]');
+        let baseRange = aiRangeForIds([ids[0]]);
+        if (!baseRange && nearest && !(nearest.matches && nearest.matches('.ai-anno-avatar, .ai-anno-avatars'))) {
+          baseRange = textRangeOfRoot(state.axis, nearest);
+        }
+        if (!baseRange) baseRange = aiRangeForIds(ids);
+        if (baseRange) anchors = Core.overlappingAnchors(state.anchors, baseRange.start, baseRange.end);
+      }
+    }
+
+    const ideas = collectIdeas(anchors);
+    const sig = 'ai:' + aiIds.join(',') + '|idea:' + ideas.map((i) => String(i.id)).join(',');
+    return { aiIds, ideas, sig };
+  }
+
+  /** 只读预览：复用面板条目渲染（inert + pointer-events: none 保证不可交互） */
+  function renderPreviewData(data) {
+    const slot = ensurePreviewSlot();
+    if (!slot || !previewListEl) return;
+    previewListEl.textContent = '';
+    appendAiCommentItems(data.aiIds, previewListEl);
+    data.ideas.forEach((idea) => previewListEl.appendChild(buildIdeaItem(idea)));
+    const cards = Array.from(previewListEl.children);
+    if (!cards.length) {
+      hidePreview();
+      return;
+    }
+    cards.forEach((card) => {
+      card.classList.add('mb-ideas-preview-card');
+      // 只读预览：兜底禁用键盘聚焦（不支持 inert 的浏览器也不让 Tab 进入卡片）
+      card.querySelectorAll('a, button, input, textarea, select, [tabindex]').forEach((node) => {
+        node.setAttribute('tabindex', '-1');
+      });
+    });
+
+    slot.hidden = false;
+    // 可用高度 = 槽位分给列表的高度；兜底限制在当前视口剩余空间内
+    const listRect = previewListEl.getBoundingClientRect();
+    const viewportLimit = window.innerHeight - listRect.top - 16;
+    const avail = Math.min(previewListEl.clientHeight, viewportLimit);
+    const rowGap = parseFloat(window.getComputedStyle(previewListEl).rowGap) || 0;
+    const heights = cards.map((card) => card.getBoundingClientRect().height);
+    const count = Core.fitPreviewCount(heights, avail, rowGap);
+    if (!count) {
+      hidePreview();
+      return;
+    }
+    cards.forEach((card, i) => {
+      if (i >= count) card.style.display = 'none';
+    });
+  }
+
+  function showPreview(trigger) {
+    if (!previewMediaEnabled()) return;
+    // 每次悬停都按当前 TOC 高度校准吸顶位置（字体加载/折叠等可能改变 TOC 高度）
+    syncPreviewTop();
+    const data = resolvePreviewData(trigger);
+    if (!data.aiIds.length && !data.ideas.length) {
+      hidePreview();
+      return;
+    }
+    // 同一组数据（同一锚点的多个分段 mark 之间移动）不重建，避免闪烁
+    if (previewTriggerEl && previewSlotEl && !previewSlotEl.hidden && previewData && previewData.sig === data.sig) {
+      previewTriggerEl = trigger;
+      return;
+    }
+    previewTriggerEl = trigger;
+    previewData = data;
+    renderPreviewData(data);
+  }
+
+  function hidePreview() {
+    previewTriggerEl = null;
+    previewData = null;
+    if (previewListEl) previewListEl.textContent = '';
+    if (previewSlotEl) previewSlotEl.hidden = true;
+  }
+
+  /** 面板/气泡等浮层打开时暂不显示预览，避免与面板内容重复 */
+  function hasOpenOverlay() {
+    return !panelEl.hidden || !bubbleEl.hidden || !chooserEl.hidden;
+  }
+
+  function bindPreviewEvents() {
+    if (!ensurePreviewSlot()) return; // 没有右栏就没有预览位置
+
+    article.addEventListener('mouseover', (e) => {
+      if (!previewMediaEnabled() || hasOpenOverlay()) return;
+      const trigger = previewTriggerOf(e.target);
+      if (!trigger) return;
+      previewPointer.x = e.clientX;
+      previewPointer.y = e.clientY;
+      showPreview(trigger);
+    });
+
+    article.addEventListener('mouseout', (e) => {
+      if (!previewTriggerEl) return;
+      const next = previewTriggerOf(e.relatedTarget);
+      if (next) return; // 移到同一/另一个锚点：交给随后的 mouseover 更新
+      hidePreview();
+    });
+
+    // 记录最近指针位置，供滚动后校验锚点是否仍在指针下
+    article.addEventListener('mousemove', (e) => {
+      previewPointer.x = e.clientX;
+      previewPointer.y = e.clientY;
+    }, { passive: true });
+
+    window.addEventListener('scroll', () => {
+      if (!previewTriggerEl || !previewSlotEl || previewSlotEl.hidden) return;
+      const under = document.elementFromPoint(previewPointer.x, previewPointer.y);
+      const trigger = previewTriggerOf(under);
+      if (!trigger) {
+        hidePreview();
+        return;
+      }
+      const data = resolvePreviewData(trigger);
+      if (!previewData || data.sig !== previewData.sig) hidePreview();
+    }, { passive: true });
+
+    window.addEventListener('resize', () => {
+      if (!previewMediaEnabled()) {
+        hidePreview();
+        return;
+      }
+      schedulePreviewRefit();
     });
   }
 
@@ -2232,6 +2506,7 @@
 
   /* ---------- 启动 ---------- */
 
+  bindPreviewEvents();
   state.axis = buildDomAxis();
   loadIdeas();
 })(typeof globalThis !== 'undefined' ? globalThis : this);

@@ -94,7 +94,8 @@ mark.mb-idea-mark:focus-visible {
 
 /* ---------- 浮层根容器 ---------- */
 
-.mb-ideas-ui {
+.mb-ideas-ui,
+.mb-ideas-preview-slot {
   --mb-ideas-border: var(--block-border, rgba(127, 127, 127, 0.2));
   --mb-ideas-soft: var(--block, rgba(127, 127, 127, 0.06));
   --mb-ideas-text: var(--text-p1, #222);
@@ -109,7 +110,10 @@ mark.mb-idea-mark:focus-visible {
 
 .mb-ideas-ui *,
 .mb-ideas-ui *::before,
-.mb-ideas-ui *::after {
+.mb-ideas-ui *::after,
+.mb-ideas-preview-slot *,
+.mb-ideas-preview-slot *::before,
+.mb-ideas-preview-slot *::after {
   box-sizing: border-box;
 }
 
@@ -602,4 +606,92 @@ mark.mb-idea-mark:focus-visible {
   .mb-ideas-input[name="authorUrl"] {
     grid-column: auto;
   }
+}
+
+/* ---------- 桌面端右栏悬停预览（只读） ---------- */
+
+/* 槽位由 mb-ideas.js 创建并挂在右栏 .widgets 末尾（TOC 下方）；
+ * 吸顶位置与最大高度由主题 rightbar-preview.styl 控制，
+ * 高度随内容自适应，这里负责卡片外观。 */
+.mb-ideas-preview-slot {
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  margin-top: 16px;
+  overflow: hidden;
+  color: var(--mb-ideas-text);
+  font-size: 13px;
+  line-height: 1.65;
+  pointer-events: none;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.mb-ideas-preview-slot[hidden] {
+  display: none !important;
+}
+
+.mb-ideas-preview-list {
+  display: flex;
+  flex: 1 1 auto;
+  flex-direction: column;
+  gap: 10px;
+  min-height: 0;
+  max-height: 100%;
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
+  list-style: none;
+}
+
+/* 预览卡片复用面板条目（.mb-ideas-item），但做成独立卡片样式 */
+.mb-ideas-preview-list .mb-ideas-item {
+  flex: none;
+  padding: 12px;
+  border: 1px solid var(--mb-ideas-border);
+  border-radius: 12px;
+  background: var(--card, #fff);
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+}
+
+.mb-ideas-preview-list .mb-ideas-item:first-child {
+  padding-top: 12px;
+  border-top: 1px solid var(--mb-ideas-border);
+}
+
+.mb-ideas-preview-list .mb-ideas-item + .mb-ideas-item {
+  margin-top: 0;
+}
+
+.mb-ideas-preview-list .mb-ideas-item--ai {
+  display: block;
+}
+
+.mb-ideas-preview-list .mb-ideas-avatar {
+  flex-basis: 26px;
+  width: 26px;
+  height: 26px;
+  font-size: 11px;
+}
+
+.mb-ideas-preview-list .mb-ideas-name {
+  font-size: 12px;
+}
+
+.mb-ideas-preview-list .mb-ideas-content {
+  font-size: 12.5px;
+  line-height: 1.65;
+}
+
+.mb-ideas-preview-list .ai-anno-reaction > .ai-anno-avatar {
+  font-size: 0.88em;
+}
+
+.mb-ideas-preview-list .ai-anno-body {
+  font-size: 0.9em;
+  line-height: 1.65;
+}
+
+.mb-ideas-preview-list .ai-anno-author {
+  font-size: 0.8em;
 }
