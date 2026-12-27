@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-27T11:29:46.717Z",
+  "generated": "2026-12-27T11:37:51.055Z",
   "lang": "en",
   "count": 20,
   "total": 407,
@@ -15,8 +15,8 @@
       "tags": [
         "Game",
         "AI",
-        "Open Source",
         "LLM",
+        "Open Source",
         "Book",
         "Education",
         "Anthropic",
@@ -48,10 +48,10 @@
       "excerpt": "Continuing from the year before last, while learning about health and wellness, I thought of an interesting question. A friend who studied traditional Chinese medicine said that \"pulse reading\" requires years of experience and many patients…",
       "tags": [
         "AI",
-        "Open Source",
         "TCM",
         "LLM",
         "Pulse Diagnosis",
+        "Open Source",
         "TCM Classics",
         "Data Visualization",
         "Static Site",
@@ -114,9 +114,9 @@
       "tags": [
         "AI",
         "LLM",
-        "Learning",
-        "Education",
         "Children's",
+        "Education",
+        "Learning",
         "Shenzhen",
         "Life Insights",
         "Parenting",
@@ -204,8 +204,8 @@
       "excerpt": "A PHP vulnerability with a CVSS score of 9.2 that lets anyone execute code remotely without even logging in — and the official fix only covers 8.2 through 8.5. My server runs 5.6, which has no patch and no backport. This morning I only want…",
       "tags": [
         "Security",
-        "Backend Server",
         "PHP",
+        "Backend Server",
         "Website",
         "nginx",
         "wordpress"
@@ -431,8 +431,8 @@
       "tags": [
         "Paseo",
         "Tools",
-        "Theme",
-        "Solarized"
+        "Solarized",
+        "Theme"
       ],
       "categories": [
         "Tools"

@@ -608,7 +608,7 @@ mark.mb-idea-mark:focus-visible {
   }
 }
 
-/* ---------- 桌面端右栏悬停预览（只读） ---------- */
+/* ---------- 桌面端右栏悬停预览（可选中文字 / 点击链接） ---------- */
 
 /* 槽位由 mb-ideas.js 创建并挂在右栏 .widgets 末尾（TOC 下方）；
  * 吸顶位置与最大高度由主题 rightbar-preview.styl 控制，
@@ -622,9 +622,9 @@ mark.mb-idea-mark:focus-visible {
   color: var(--mb-ideas-text);
   font-size: 13px;
   line-height: 1.65;
-  pointer-events: none;
-  user-select: none;
-  -webkit-user-select: none;
+  pointer-events: auto;
+  user-select: text;
+  -webkit-user-select: text;
 }
 
 .mb-ideas-preview-slot[hidden] {

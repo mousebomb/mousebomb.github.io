@@ -1649,6 +1649,8 @@
   let previewTriggerEl = null;
   let previewData = null;
   let previewHover = false;
+  // 指针或键盘焦点在预览卡片内：保持当前卡片稳定并允许点击链接/选中文字
+  let previewInteracting = false;
   let previewPointer = { x: 0, y: 0 };
   let previewRaf = 0;
   let autoRaf = 0;
@@ -1686,8 +1688,6 @@
     previewRightbarEl = rightbar;
     previewSlotEl = el('div', 'mb-ideas-preview-slot');
     previewSlotEl.hidden = true;
-    previewSlotEl.setAttribute('aria-hidden', 'true');
-    previewSlotEl.setAttribute('inert', '');
     previewListEl = el('ul', 'mb-ideas-list mb-ideas-preview-list');
     previewSlotEl.appendChild(previewListEl);
     widgets.appendChild(previewSlotEl);
@@ -1771,7 +1771,7 @@
     return { aiIds, ideas, sig };
   }
 
-  /** 只读预览：复用面板条目渲染（inert + pointer-events: none 保证不可交互） */
+  /** 悬停/自动预览：复用面板条目渲染，卡片内可选中文字、点击链接 */
   function renderPreviewData(data) {
     const slot = ensurePreviewSlot();
     if (!slot || !previewListEl) return;
@@ -1785,10 +1785,6 @@
     }
     cards.forEach((card) => {
       card.classList.add('mb-ideas-preview-card');
-      // 只读预览：兜底禁用键盘聚焦（不支持 inert 的浏览器也不让 Tab 进入卡片）
-      card.querySelectorAll('a, button, input, textarea, select, [tabindex]').forEach((node) => {
-        node.setAttribute('tabindex', '-1');
-      });
     });
 
     slot.hidden = false;
@@ -1834,6 +1830,7 @@
 
   function hidePreview() {
     previewHover = false;
+    previewInteracting = false;
     previewTriggerEl = null;
     previewData = null;
     autoShownKey = '';
@@ -1873,7 +1870,7 @@
   /** 无悬停时自动展示：取当前视口内离预览区最近的批注；有悬停/浮层时让位 */
   function updateAutoPreview() {
     if (!previewSlotEl) return;
-    if (previewHover) return;
+    if (previewHover || previewInteracting) return;
     if (!previewMediaEnabled() || hasOpenOverlay()) {
       if (!previewSlotEl.hidden) hidePreview();
       return;
@@ -1918,6 +1915,13 @@
   function bindPreviewEvents() {
     if (!ensurePreviewSlot()) return; // 没有右栏就没有预览位置
 
+    const inPreviewSlot = (node) => !!(previewSlotEl && node instanceof Node && previewSlotEl.contains(node));
+    const endPreviewInteraction = () => {
+      previewInteracting = false;
+      autoShownKey = '';
+      scheduleAutoPreview();
+    };
+
     article.addEventListener('mouseover', (e) => {
       if (!previewMediaEnabled() || hasOpenOverlay()) return;
       const trigger = previewTriggerOf(e.target);
@@ -1931,11 +1935,39 @@
       if (!previewHover) return;
       const next = previewTriggerOf(e.relatedTarget);
       if (next) return; // 移到同一/另一个锚点：交给随后的 mouseover 更新
+      // 从正文锚点移进右栏预览卡片：保留当前卡片，交给卡片内交互
+      if (inPreviewSlot(e.relatedTarget)) {
+        previewHover = false;
+        previewTriggerEl = null;
+        previewInteracting = true;
+        return;
+      }
       // 离开悬停后回到自动模式（由 rAF 展示当前视口内离预览区最近的批注，没有则隐藏）
       previewHover = false;
       previewTriggerEl = null;
       autoShownKey = '';
       scheduleAutoPreview();
+    });
+
+    // 指针进入预览卡片：固定当前卡片，不随自动选最近批注而变化
+    previewSlotEl.addEventListener('mouseenter', () => {
+      if (!previewMediaEnabled()) return;
+      previewHover = false;
+      previewTriggerEl = null;
+      previewInteracting = true;
+    });
+    previewSlotEl.addEventListener('mouseleave', (e) => {
+      if (inPreviewSlot(e.relatedTarget)) return;
+      // 指针离开后若键盘焦点仍在卡片内，继续固定
+      if (previewSlotEl.contains(document.activeElement)) return;
+      endPreviewInteraction();
+    });
+    previewSlotEl.addEventListener('focusin', () => {
+      previewInteracting = true;
+    });
+    previewSlotEl.addEventListener('focusout', (e) => {
+      if (inPreviewSlot(e.relatedTarget) || inPreviewSlot(document.activeElement)) return;
+      endPreviewInteraction();
     });
 
     // 记录最近指针位置，供滚动后校验锚点是否仍在指针下
