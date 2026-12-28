@@ -3,7 +3,7 @@
 
 <head>
   <meta charset="utf-8">
-  <meta name="hexo-theme" content="https://github.com/mousebomb/mousebomb-hexo-blog/tree/main/themes/flashj" theme-name="FlashJ" theme-version="1.0.1">
+  <meta name="hexo-theme" content="https://github.com/mousebomb/mousebomb-hexo-blog/tree/main/themes/flashj" theme-name="FlashJ" theme-version="1.0.2">
   
   
   <meta name="generator" content="Hexo 7.3.0">
@@ -53,8 +53,8 @@
     
   
 
-  <link rel="preload" href="/css/main.css?v=1.0.1" as="style">
-  <link rel="stylesheet" href="/css/main.css?v=1.0.1">
+  <link rel="preload" href="/css/main.css?v=1.0.2" as="style">
+  <link rel="stylesheet" href="/css/main.css?v=1.0.2">
 
 
   
@@ -350,6 +350,24 @@ background:var(--block);color:var(--text-p1)}
     </div>
   
   <div class="widget-body"><div class="ui-collection" data-layout="list" data-variant="nav" data-density="compact">
+  
+    
+<a class="ui-collection__item card-hover card-hover--spotlight" href="/orca-vs-paseo.html" title="Orca 与 Paseo 调研与横向比对">
+  
+  
+  
+    <span class="ui-collection__content">
+      
+      <span class="ui-collection__title">Orca 与 Paseo 调研与横向比对</span>
+      
+      
+    </span>
+  
+  
+  
+  
+</a>
+
   
     
 <a class="ui-collection__item card-hover card-hover--spotlight" href="/annas-archive-farewell-ai-yigen.html" title="安娜的谢幕，Anthropic 的癫狂，训练不出的意根">
@@ -657,24 +675,6 @@ background:var(--block);color:var(--text-p1)}
 </a>
 
   
-    
-<a class="ui-collection__item card-hover card-hover--spotlight" href="/macos-trash-instead-of-rm.html" title="该让 AI 删文件前先进废纸篓了">
-  
-  
-  
-    <span class="ui-collection__content">
-      
-      <span class="ui-collection__title">该让 AI 删文件前先进废纸篓了</span>
-      
-      
-    </span>
-  
-  
-  
-  
-</a>
-
-  
 </div></div>
   
 </widget>
@@ -767,7 +767,7 @@ background:var(--block);color:var(--text-p1)}
 
 
 
-<footer class="page-footer slide-up footnote"><hr><div class="text"><p>本站由 <a href="/">Mousebomb</a> 使用 <a target="_blank" rel="noopener" href="https://github.com/mousebomb/mousebomb-hexo-blog/tree/main/themes/flashj">FlashJ 1.0.1</a> 主题创建（派生自 <a target="_blank" rel="noopener" href="https://github.com/xaoxuu/hexo-theme-stellar">Stellar</a>）。<br>本博客所有文章除特别声明外，均采用 <a target="_blank" rel="noopener" href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0</a> 许可协议，转载请注明出处。<br>语言 &#x2F; Language：<a class="mb-lang-foot" href="/en/" hreflang="en" lang="en">English</a> · <a href="/atom.xml">RSS订阅</a><br><span id="busuanzi_container_site_pv">本站总访问量<span id="busuanzi_value_site_pv"></span>次</span> <a target="_blank" rel="noopener" href="http://beian.miit.gov.cn/">粤ICP备16007529号-2</a></p>
+<footer class="page-footer slide-up footnote"><hr><div class="text"><p>本站由 <a href="/">Mousebomb</a> 使用 <a target="_blank" rel="noopener" href="https://github.com/mousebomb/mousebomb-hexo-blog/tree/main/themes/flashj">FlashJ 1.0.2</a> 主题创建（派生自 <a target="_blank" rel="noopener" href="https://github.com/xaoxuu/hexo-theme-stellar">Stellar</a>）。<br>本博客所有文章除特别声明外，均采用 <a target="_blank" rel="noopener" href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0</a> 许可协议，转载请注明出处。<br>语言 &#x2F; Language：<a class="mb-lang-foot" href="/en/" hreflang="en" lang="en">English</a> · <a href="/atom.xml">RSS订阅</a><br><span id="busuanzi_container_site_pv">本站总访问量<span id="busuanzi_value_site_pv"></span>次</span> <a target="_blank" rel="noopener" href="http://beian.miit.gov.cn/">粤ICP备16007529号-2</a></p>
 <script async src="//busuanzi.ibruce.info/busuanzi/2.3/busuanzi.pure.mini.js"></script>
 <script defer src="https://mousebomb.org/api/stats/t.js"></script>
 </div></footer>
@@ -1212,7 +1212,7 @@ background:var(--block);color:var(--text-p1)}
     var s = document.createElement('script');
     // 用 setAttribute 赋值 src，避免被基于 `s.src = "..."` 的正则
     // （图片懒加载 / 脚本延迟优化器）误改写
-    s.setAttribute('src', '/js/utils.js?v=1.0.1');
+    s.setAttribute('src', '/js/utils.js?v=1.0.2');
     s.async = false;
     s.onerror = function () {
       console.error('[Stellar] 无法加载 /js/utils.js，已启用内容兜底显示（sr-fallback）');
@@ -1224,20 +1224,20 @@ background:var(--block);color:var(--text-p1)}
 
 
 <!-- core: utils 必须同步加载（页尾内联插件片段在解析期即调用 utils.initPlugin） -->
-<script src="/js/utils.js?v=1.0.1"></script>
+<script src="/js/utils.js?v=1.0.2"></script>
 <script>
   // 解析期检测 utils 是否已就绪；未就绪时同步补载，
   // 保证「utils 先于页尾插件片段定义」的不变量。
   if (typeof utils === 'undefined') {
-    document.write('<script src="/js/utils.js?v=1.0.1"><\/script>');
+    document.write('<script src="/js/utils.js?v=1.0.2"><\/script>');
   }
 </script>
-<script defer src="/js/stellar-icons.js?v=1.0.1"></script>
+<script defer src="/js/stellar-icons.js?v=1.0.2"></script>
 <!-- 非首屏图标异步加载：占位符替换依赖构建期生成的 js/icons/{ns}.json -->
-<script defer src="/js/icons.js?v=1.0.1" data-version="1.0.1"></script>
-<script defer src="/js/plugins/dropdown.js?v=1.0.1"></script>
-<script src="/js/main.js?v=1.0.1" defer></script>
-<script defer src="/js/theme.js?v=1.0.1"></script>
+<script defer src="/js/icons.js?v=1.0.2" data-version="1.0.2"></script>
+<script defer src="/js/plugins/dropdown.js?v=1.0.2"></script>
+<script src="/js/main.js?v=1.0.2" defer></script>
+<script defer src="/js/theme.js?v=1.0.2"></script>
 
 
 
@@ -1342,7 +1342,7 @@ background:var(--block);color:var(--text-p1)}
 
 
 
-<script defer src="/js/services.js?v=1.0.1"></script>
+<script defer src="/js/services.js?v=1.0.2"></script>
 <script>
   // 防御：bootstrap 被第三方优化器改写/移除导致 window.stellar.initPlugin 缺失时，
   // 在此补一个等价注册点：utils 就绪时直接委托，未就绪时入队，utils 加载后自动补跑。
@@ -1420,7 +1420,7 @@ background:var(--block);color:var(--text-p1)}
     }
   }
   if (needFancybox) {
-    utils.css(`/css/plugins/fancybox.css?v=1.0.1`);
+    utils.css(`/css/plugins/fancybox.css?v=1.0.2`);
     utils.css(ctx.fancybox.css);
     utils.js(ctx.fancybox.js, { defer: true }).then(function () {
       if (isGlobal) {
@@ -1443,7 +1443,7 @@ background:var(--block);color:var(--text-p1)}
   stellar.initPlugin(() => {
     const swiper_api = document.getElementById('swiper-api');
     if (swiper_api != undefined) {
-      utils.css(`/css/plugins/swiper.css?v=1.0.1`);
+      utils.css(`/css/plugins/swiper.css?v=1.0.2`);
       utils.css(`https://unpkg.com/swiper@10.3/swiper-bundle.min.css`);
       utils.js(`https://unpkg.com/swiper@10.3/swiper-bundle.min.js`, { defer: true }).then(function () {
         const effect = swiper_api.getAttribute('effect') || '';

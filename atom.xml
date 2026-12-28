@@ -7,7 +7,7 @@
   <link href="https://flashj.cn/atom.xml" rel="self"/>
   
   <link href="https://flashj.cn/"/>
-  <updated>2026-12-26T05:56:18.638Z</updated>
+  <updated>2026-12-28T00:57:30.125Z</updated>
   <id>https://flashj.cn/</id>
   
   <author>
@@ -16,6 +16,68 @@
   </author>
   
   <generator uri="https://hexo.io/">Hexo</generator>
+  
+  
+  
+  
+  
+  <entry>
+    <title>Orca 与 Paseo 调研与横向比对</title>
+    <link href="https://flashj.cn/orca-vs-paseo.html"/>
+    <id>https://flashj.cn/orca-vs-paseo.html</id>
+    <published>2026-12-27T13:57:00.000Z</published>
+    <updated>2026-12-28T00:57:30.125Z</updated>
+    
+    
+    <content type="html"><![CDATA[<p><img src="https://cdn.mousebomb.org/blog/auto/orca-vs-paseo-cover.webp"></p><p>最近看到许多介绍 Orca 的文章，说它是「同时指挥一队 AI 编码智能体的开源编排器」，已经有二十多万 star。我日常用的是 Paseo，于是让AI花了半天把两边的官方文档、仓库、一部分 issue 以及 Paseo 官方的 Orca 对比页翻了一遍，顺便也对比了自己平时用来审代码的 WebStorm。结论是：<strong>Orca 很强，但现阶段我还是继续用 Paseo</strong>。这篇日志记一下调研过程和判断依据（By AI）。</p><h2 id="Orca-是什么"><a href="#Orca-是什么" class="headerlink" title="Orca 是什么"></a>Orca 是什么</h2><p>Orca 是一个开源的 Agent Development Environment，仓库在 <a href="https://github.com/stablyai/orca">stablyai&#x2F;orca</a>，MIT 协议，由 Stably AI（公司主体 Lovecast Inc.，YC 背景）维护。仓库 2026 年 3 月 17 日创建，到 12 月 27 日已经有 215,345 star、14,040 fork，最新版本 v1.4.323 是 12 月 25 日发的，基本每天都有新版本。</p><p>它把自己定位成「Bot 们工作的 ADE」：</p><ul><li>每个任务一个独立的 git worktree，多个编码 agent 并排跑，不互相覆盖文件。</li><li>支持任何能在终端里运行的 CLI agent，内置了几十种：Claude Code、Codex、Cursor CLI、GitHub Copilot、OpenCode、Pi、Hermes、Antigravity、Devin、Goose、Qwen Code 等。</li><li>同一个会话可以在 Chat UI 和原始终端之间切换，上下文不丢；结构化聊天覆盖二十多种 agent。</li><li>内置 Monaco 编辑器、diff 查看、逐行批注、commit&#x2F;PR 草稿，以及 GitHub、Linear、Jira 任务面板。</li><li>内置浏览器，可以按 worktree 隔离；Design Mode 支持点选页面元素，把 HTML、样式和选择器发给 agent。</li><li>支持 SSH 主机、Remote Orca Server（Beta）、按 worktree 的 Cloud VM（自己提供云账号）。</li><li>有 iOS&#x2F;Android 移动端（Beta）、CLI、scheduled automations、Computer Use、移动端模拟器、用量和账号切换。</li><li>还有一个叫 Bots 的层：bot 有自己的 <code>SOUL.md</code> 和 <code>MEMORY.md</code>，可以通过 Slack、GitHub、Linear、Jira、Google、webhook 或定时任务触发。</li></ul><p>架构上，Orca 是 Electron + React 桌面应用，核心运行时叫 <code>OrcaRuntimeService</code>，另有 headless 的 <code>orcad</code> &#x2F; <code>orca serve</code> 可以跑在服务器上。所以它虽然主要给人感觉是「桌面 IDE」，底层也是 daemon-client 结构。</p><h2 id="Paseo-是什么"><a href="#Paseo-是什么" class="headerlink" title="Paseo 是什么"></a>Paseo 是什么</h2><p><a href="https://flashj.cn/paseo.html">Paseo</a> 是我现在每天在用的工具：在装代码的机器上跑一个 daemon，桌面端、Web、iOS、Android、CLI、SDK 都连这个 daemon。它 Apache-2.0 开源，2025 年 10 月创建，目前 28,986 star，最新稳定版 v0.22.4。</p><p>核心能力我都很熟：workspace 可选独立 git worktree，任意 CLI agent 作为 provider；daemon 内置 MCP 工具让 agent 互相调用、起子 agent，外部也有 HTTP MCP server、TypeScript SDK、CLI、skills 和 Hub 触发器；插件系统能改 UI、主题、provider、权限应答等等。移动端、SSH、Tailscale、自建 Web UI、Docker 都能用，官方 relay 是开源的，文档里明确写了端到端加密（Noise NK + ChaCha20-Poly1305）。</p><h2 id="Paseo-对我来说是私人助理-智能体舰队"><a href="#Paseo-对我来说是私人助理-智能体舰队" class="headerlink" title="Paseo 对我来说是私人助理 + 智能体舰队"></a>Paseo 对我来说是私人助理 + 智能体舰队</h2><p>Paseo 不那么重度 IDE，反而成了它做私人助理底座的优势。编程只是它在我这里的一小部分核心能力，很多非编码任务也放在 Paseo 里：财务自动记账和对账、健康报告资料库、日记资料库、阅读积累知识库、中医资料整理、自动下歌、周报月报、每日 devlog 总结……这些任务大多只需要一个能长时间活着、能连到本机资料和外部工具的 agent，不需要一个重型编辑器。</p><p>Paseo 的 daemon + MCP + 多端结构让这些 agent 可以像舰队一样互通：我口喷一句话就能派活，agent 可以调用 Paseo 内置工具去起别的 agent、给别的 agent 发消息，也可以接外部 MCP server，把记账、健康、阅读、日记这些资料库串起来。Paseo 自带语音（口述任务、语音模式）和原生移动端 App，让这套东西出门在外也能用。</p><p>比如出去医院做检查，报告一出来，等医生的过程中，手机上拍照，就可以指挥家里电脑调取每日健康数据和以往的病历，加上家里的所有医书典籍，做出个性化的报告解读。数据不上云，全程端到端加密。</p><p>定时任务和心跳是另一块高频能力。每天自动总结 devlog，每周出周报、月报和海报，每天自动发公众号——这些都不是临时起意的一次性对话，而是「按 cron 起新会话」和「把定时 prompt 发回同一个已有会话继续干」两种模式在撑着。Paseo 把这两者分得很清楚：schedule 按 cron 开新会话，heartbeat 回到原来那个 agent 会话里继续，支持暂停、恢复、单次运行、改频率，CLI 和 MCP 都能管理。</p><p>我对手机端是重度使用：在路上开 agent、看进度、回消息、审 diff、用终端、合并 PR，基本电脑端能做的手机端都覆盖，或者出门看到好文章、好素材直接转发加口喷一句，家里电脑就开始做短视频。再配合我自己搭的 frp + stunnel 直连，出门在外没有「走国外服务器兜一圈」的延迟，这是我所谓「安全感」的重要来源。人在外面，电脑上那套工作流仍然完整在手边。</p><h2 id="横向对比"><a href="#横向对比" class="headerlink" title="横向对比"></a>横向对比</h2><table><thead><tr><th>维度</th><th>Orca</th><th>Paseo</th></tr></thead><tbody><tr><td>定位</td><td>以终端为核心的内嵌 IDE Agent 工作台</td><td>以 Agent 聊天为核心的跨设备开发环境（daemon + 多端）</td></tr><tr><td>定位外延</td><td>以编码工作台为主</td><td>兼作私人助理 + 智能体舰队：非编码任务、语音派活、手机端全功能覆盖，编程只占一小部分</td></tr><tr><td>许可证</td><td>MIT</td><td>Apache-2.0</td></tr><tr><td>仓库创建</td><td>2026-03-17</td><td>2025-10-13</td></tr><tr><td>Star &#x2F; Fork（2026-12-27）</td><td>215,345 &#x2F; 14,040</td><td>28,986 &#x2F; 3,641</td></tr><tr><td>最新稳定版</td><td>v1.4.323（12-25）</td><td>v0.22.4（12-23）</td></tr><tr><td>架构</td><td>Electron + React + <code>OrcaRuntimeService</code> &#x2F; <code>orcad</code></td><td>Node&#x2F;TypeScript daemon + Expo 多端客户端</td></tr><tr><td>需要账号</td><td>本地使用不需要；Relay 需要 Orca 账号</td><td>⭐不需要账号；不收集遥测</td></tr><tr><td>桌面端</td><td>macOS &#x2F; Windows &#x2F; Linux</td><td>macOS &#x2F; Windows &#x2F; Linux（一键安装，内置 daemon）</td></tr><tr><td>移动端</td><td>iOS &#x2F; Android 伴侣应用（Beta；iOS App Store、Android Google Play &#x2F; APK）</td><td>原生 iOS &#x2F; Android，⭐功能与桌面端一致</td></tr><tr><td>CLI</td><td>有：worktree、浏览器、自动化；安装 skills 给 Agent 调用</td><td>有：应用能做的都能做；另有 TypeScript SDK</td></tr><tr><td>远程机器</td><td>SSH worktree、Remote Orca Server（Beta，建议 Tailscale 私网）、按 worktree 的 Cloud VM（自备云账号）</td><td>daemon 可装在笔记本&#x2F;VM&#x2F;家用服务器&#x2F;Docker，任意客户端连接（直连、SSH、relay）</td></tr><tr><td>内置 relay</td><td>有（Beta，需要 Orca 账号；公开文档未检索到端到端加密说明）</td><td>有（默认关闭需手动开启，⭐端到端加密，⭐免账号）</td></tr><tr><td>直接网络</td><td>局域网、Tailscale</td><td>局域网、Tailscale、VPN</td></tr><tr><td>SSH 访问</td><td>SSH worktree</td><td>有</td></tr><tr><td>Provider</td><td>终端里任意 CLI Agent，列出 30+</td><td>11 个原生 Provider 走原生结构化 harness（Antigravity、Claude Code、Codex、fx、GitHub Copilot、Hoplite、Mistral Vibe、Muse Code、Oh My Pi、OpenCode、Pi），另有 38 个通过 ACP 目录（名单见下文 Provider 小节），可接自定义 CLI</td></tr><tr><td>并行 Agent</td><td>是（Git worktree）</td><td>是（隔离 worktree，可跨机器）</td></tr><tr><td>终端 Agent</td><td>是（主界面；Chat UI 见下方口径差异）</td><td>是（终端里跑任意 Agent，完成时通知）</td></tr><tr><td>Agent 编排</td><td>Run &#x2F; Task &#x2F; Dispatch &#x2F; decision gate（Experimental）；Agent 可通过 skills 调 Orca CLI</td><td>内置 MCP 工具、CLI、Skills、heartbeats、Hub；Agent 可跨 provider 创建 worktree 并启动其他 Agent</td></tr><tr><td>编辑器</td><td>Monaco</td><td>有</td></tr><tr><td>终端</td><td>有</td><td>有</td></tr><tr><td>Diff 审阅</td><td>diff、逐行批注、PR 草稿、GitHub&#x2F;Linear&#x2F;Jira</td><td>diff、注释可发给 Agent；⭐移动端也能审阅合并</td></tr><tr><td>应用内 PR</td><td>GitHub、GitLab、Bitbucket、Azure DevOps、Gitea</td><td>GitHub、GitLab、Gitea、Forgejo、Codeberg</td></tr><tr><td>应用内浏览器</td><td>有（Design Mode）</td><td>有（元素选择器、Agent 浏览器工具）</td></tr><tr><td>每 worktree 开发服务器 URL</td><td>SSH worktree 端口转发</td><td>有（如 <code>web--fix-auth--my-app.localhost</code>，并行服务不抢端口）</td></tr><tr><td>定时任务与 heartbeat</td><td><code>orca automations</code>（cron&#x2F;RRULE、precheck、<code>--reuse-session</code>）、Bots 定时&#x2F;触发；偏 repo&#x2F;workspace&#x2F;bot 目录</td><td>schedules（cron 开新会话）+ heartbeats（唤醒同一会话继续）+ Hub 触发器；可指定任意 cwd</td></tr><tr><td>套餐用量</td><td>用量跟踪、账号切换</td><td>套餐用量</td></tr><tr><td>插件</td><td>实验性，默认关闭，主要桌面端（沙箱面板、命令、快捷键、语言包、VM recipe、Agent 配置，git 市场）</td><td>完整插件系统，单插件可跑桌面&#x2F;Web&#x2F;移动端；可加面板、侧栏、命令、主题、附件源、Agent provider，服务端代码跑在 daemon 旁</td></tr><tr><td>语音</td><td>语音输入</td><td>本地语音输入 + 实时语音</td></tr><tr><td>自动化触发</td><td>Orca Bots（Slack&#x2F;GitHub&#x2F;Linear&#x2F;Jira&#x2F;Google&#x2F;webhook&#x2F;定时）</td><td>Paseo Hub（GitHub&#x2F;Linear&#x2F;Slack&#x2F;Discord&#x2F;webhook&#x2F;定时），⭐可自托管</td></tr><tr><td>遥测</td><td>匿名遥测默认开启，可关闭</td><td>无</td></tr><tr><td>默认权限</td><td>文档写明默认传各 agent 的跳过审批参数，默认聊天权限为 Full access</td><td>权限请求默认走审批，可配置策略</td></tr></tbody></table><h2 id="几个关键差异"><a href="#几个关键差异" class="headerlink" title="几个关键差异"></a>几个关键差异</h2><h3 id="主界面：终端优先还是聊天优先"><a href="#主界面：终端优先还是聊天优先" class="headerlink" title="主界面：终端优先还是聊天优先"></a>主界面：终端优先还是聊天优先</h3><p>Paseo 官方对比页把主要区别概括为「Orca 围绕终端构建，Paseo 围绕与 Agent 的聊天构建」。按它的说法，Orca 每个 Agent 跑在终端窗格里，Chat UI 是在同一个终端会话之上的实验性视图，需要在 <strong>Settings → Experimental</strong> 开启，会解析 Claude、Codex、Grok、OMP 的聊天记录，终端仍然是事实来源；Paseo 的主界面是聊天，受支持的 Provider 通过结构化 harness 运行，消息、工具调用、权限请求、模式、斜杠命令和文件附件都来自 Agent 自己的协议。</p><h3 id="Provider：原生-harness-与任意-CLI"><a href="#Provider：原生-harness-与任意-CLI" class="headerlink" title="Provider：原生 harness 与任意 CLI"></a>Provider：原生 harness 与任意 CLI</h3><p>Paseo 对 Antigravity、Claude Code、Codex、fx、GitHub Copilot、Hoplite、Mistral Vibe、Muse Code、Oh My Pi、OpenCode、Pi 这 11 个原生 Provider 走原生结构化 harness，另有 38 个（Amp、Auggie CLI、Autohand Code、Cline、Codebuddy Code、CodeWhale、Cortex Code、Corust Agent、crow-cli、Cursor、DeepAgents、Devin CLI、DimCode、Dirac、Factory Droid、fast-agent、fx、Gemini CLI、Gajae Code、GLM Agent、goose、Grok、Hermes、Hoplite、Junie、Kilo、Kiro CLI、Kimi Code CLI、MiniMax Code、Minion Code、Nova、Poolside、Qoder CLI、Qwen Code、siGit Code、Stakpak、TRAE CLI、VT Code）通过 ACP 目录，并支持任意自定义 CLI Agent。Orca 则在终端里运行任意 CLI Agent，官方列了 30 多种，深度集成程度因 Agent 而异。两边都覆盖主流编码 Agent，差别更多在结构化对话的深度和协议来源。</p><h3 id="插件与「范围」取舍"><a href="#插件与「范围」取舍" class="headerlink" title="插件与「范围」取舍"></a>插件与「范围」取舍</h3><p>Paseo 官方对比页给了比较清楚的分工：Paseo 把每个开发者都会用到的编辑器、终端、diff 审阅（注释可发给 Agent）、PR、浏览器（元素选择器 + Agent 浏览器工具）、套餐用量、定时任务和 heartbeat 都内置；issue 看板、云 VM 这类只有部分团队需要的功能用插件按需装。插件可以加工作区面板、侧栏项、Command Center 条目、斜杠命令、Composer 胶囊、设置页、主题、附件来源和 Agent Provider；服务端代码在 daemon 旁运行，客户端代码跑在桌面、浏览器、iOS、Android 每个已连接客户端里。</p><p>Orca 走的是相反方向：Monaco 编辑器、Design Mode、computer use、Linear&#x2F;Jira 看板、带用量跟踪的账号切换、每工作区云 VM recipe 都内置在核心应用里，开箱即用但功能更重。它的插件系统目前是实验性、默认关闭，主要面向桌面端：沙箱框架渲染的面板、命令、快捷键、语言包、VM recipe、Agent 配置和 git 市场；官方文档没有公开移动端插件界面。</p><h3 id="工作区、审阅与-PR"><a href="#工作区、审阅与-PR" class="headerlink" title="工作区、审阅与 PR"></a>工作区、审阅与 PR</h3><p>两者都有 Git worktree、拆分窗格、终端、diff 审阅、内置浏览器、PR 工作流和定时运行 Agent。按 Paseo 官方对比页：Paseo 的 diff 评论会发回给 Agent，支持 GitHub、GitLab、Gitea、Forgejo、Codeberg 的 PR，还给每个 worktree 独立服务 URL（例如 <code>web--fix-auth--my-app.localhost</code>），并行开发服务器不用抢端口；Orca 则给 SSH worktree 提供端口转发，PR 支持 GitHub、GitLab、Bitbucket、Azure DevOps、Gitea。Orca 的强项在 Diff 逐行批注、commit&#x2F;PR 草稿和 GitHub&#x2F;Linear&#x2F;Jira 任务面板，Paseo 的强项在面板插件化、跨端同构和每个 worktree 独立的本地服务 URL。</p><h3 id="账号、遥测与语音"><a href="#账号、遥测与语音" class="headerlink" title="账号、遥测与语音"></a>账号、遥测与语音</h3><p>按官方页面：Paseo 不需要账号，不收集遥测；语音支持本地语音输入和实时语音。Orca 本地使用不需要账号，但 Orca Relay 和共享制品需要账号；打包版默认发送匿名使用遥测，可关闭；语音只写了语音输入。</p><h3 id="审阅体验：Orca-确实更强"><a href="#审阅体验：Orca-确实更强" class="headerlink" title="审阅体验：Orca 确实更强"></a>审阅体验：Orca 确实更强</h3><p>Orca 最吸引我的地方不是「能同时跑很多 agent」，而是把审阅做进了工作区：diff 里可以逐行留批注，再一次性发回给 agent；可以基于 diff 起草 commit message 和 PR；GitHub 的失败检查或评审评论也能直接发给 agent 去改。再加上内置浏览器、Design Mode 和移动端模拟器，前端联调这类活它想得很全。</p><p>Paseo 也有 diff、浏览器、终端和移动端合并，但确实没有这么重的编辑器体验。只是对我目前的用法来说，审阅大多在 WebStorm 里完成，Orca 这些能力还不构成迁移理由。</p><h3 id="远程与安全：Paseo-更让我放心"><a href="#远程与安全：Paseo-更让我放心" class="headerlink" title="远程与安全：Paseo 更让我放心"></a>远程与安全：Paseo 更让我放心</h3><p>我现在的远程接入是 frp + stunnel 那一套，另外也在用 Paseo 的 relay、自托管 Web UI 和 MCP 工具。Paseo 把 relay 端到端加密写得很清楚：Noise NK 握手、ChaCha20-Poly1305、单调 nonce、防重放、防降级，官方 relay 也是开源的，而且支持自建。daemon 默认强制 protected 模式，不强制登录也没有遥测。</p><p>Orca 这边，Remote Orca Server 还标着 Beta，官方最推荐的是 Tailscale 私网。手机走 Relay 必须登录 Orca 账号。翻了一圈公开文档，没有找到 Orca Relay 是否端到端加密的明确说明。Bots 文档倒写得很直白：电脑离线时 Orca Cloud 会把请求暂存最多一天，webhook 的 body 最多留 7 天。不能说它不安全，但对经手代码和任务内容的基础设施，我会先确认加密边界再说。</p><h3 id="权限与遥测：Orca-默认更激进"><a href="#权限与遥测：Orca-默认更激进" class="headerlink" title="权限与遥测：Orca 默认更激进"></a>权限与遥测：Orca 默认更激进</h3><p>Orca 的文档说得很明白：新启动的终端 agent 会默认带上各家的绕过审批参数，比如 Claude 的 <code>--dangerously-skip-permissions</code>，结构化聊天的默认权限也是 Full access。官方也在 Bots 安全页建议，对别人能提问的 bot 改成 Ask for approval。用 Orca 之前，这个默认值需要手动收紧。</p><p>Orca 的产品遥测默认开启，数据发往 PostHog 美国节点，可以用 <code>DO_NOT_TRACK=1</code>、<code>ORCA_TELEMETRY_DISABLED=1</code> 或设置里的 Privacy 开关关掉。Paseo 在这块一直更克制。</p><h3 id="自动化：Bots-和-Hub-各有取舍"><a href="#自动化：Bots-和-Hub-各有取舍" class="headerlink" title="自动化：Bots 和 Hub 各有取舍"></a>自动化：Bots 和 Hub 各有取舍</h3><p>Orca Bots 的体验很顺：在 Slack 里 @ 它，或者从 GitHub、Linear、Jira 的 issue 直接触发，bot 带着自己的 <code>SOUL.md</code> 和 <code>MEMORY.md</code> 干活，还能定时跑。代价是事件和部分内容要经过 Orca Cloud，绑定的是 Orca 的账号体系。</p><p>Orca 也不是没有这些：它有 <code>orca automations</code>（cron&#x2F;RRULE、时区、precheck、<code>--reuse-session</code> 复用已有会话）和 Bots 的定时&#x2F;触发器，概念上能覆盖每周报告、每日推送这类循环任务。区别在落点：Orca 的 automations 和 Bots 更围绕 repo&#x2F;workspace 或 bot 文件夹，权限默认全开，手机口喷和 Relay 还依赖账号与 Beta 客户端；Paseo 的 schedules&#x2F;heartbeats 直接长在 daemon 上，可以指定任意 cwd，heartbeat 还能回到同一个会话继续。我的那些流水线是围绕个人目录和资料库搭的，不是围绕 git 仓库搭的，迁过去要重新验证的地方不少，所以我暂时不赌 Orca 更适合。</p><p>Paseo Hub 的触发器可以写在仓库里的 <code>.paseo/triggers/*.yml</code>，托管版免费无卡，也能用 <code>npx @getpaseo/hub</code> 自托管。对我这种习惯把配置和脚本放进仓库的人来说，Paseo 的方式更顺手。</p><h2 id="顺带对比：Orca-比-WebStorm-轻吗"><a href="#顺带对比：Orca-比-WebStorm-轻吗" class="headerlink" title="顺带对比：Orca 比 WebStorm 轻吗"></a>顺带对比：Orca 比 WebStorm 轻吗</h2><p>我之前用 WebStorm 做代码审阅和分支对比，所以专门查了体积和内存。</p><p>本机实测，WebStorm.app 是 2.7 GB（版本 2025.3.4）。Orca v1.4.323 的 macOS arm64 zip 解压后约 801 MB，dmg 323 MB，确实只有 WebStorm 的三分之一左右。</p><p>内存方面，WebStorm 官方 2026.3 文档要求总内存 8 GB，其中给 IDE 进程 3 GB。Orca 是 Electron 应用，GitHub issue 里用户报告空载时 11 个进程约 0.35 GB，开 30 多个会话时约 1.0 GB，Windows 低配机上带一两个 Claude 会话约 1.5 GB；这些都不含 agent CLI 子进程本身，agent 才是真正吃内存的大头。WebStorm 启动通常要 5 到 15 秒，Orca 理论上更快，但我没有在真机上测过冷启动时间。</p><p>所以「Orca 比 WebStorm 轻」是成立的，但它替代不了 WebStorm。Orca 的编辑器是 Monaco，没有 WebStorm 那种全仓 TypeScript 语义分析、重构和调试能力；社区讨论区里还专门有人建议保持「review-first 代码导航」，不要变成完整 IDE，并且避免启动时全仓索引。如果你只是想找个比 WebStorm 轻的审阅工具、平时也不并行跑多个 agent，那 Orca 的意义不大；顺带一提，写稿时我本机 Paseo 进程合计也有约 3 GB（包含一大堆 agent 会话），Electron 系工具没有谁是真轻量。</p><h2 id="我为什么继续用-Paseo"><a href="#我为什么继续用-Paseo" class="headerlink" title="我为什么继续用 Paseo"></a>我为什么继续用 Paseo</h2><p>调研完一圈，继续留在 Paseo 的原因很具体：</p><ol><li><strong>现有投入已经比较深</strong>。frp + stunnel 远程链路、自定义主题和通知插件、<code>paseo.json</code> 中文标题配置、MCP 子 agent 协作、superagent 调度台，这些迁移到 Orca 都要重做。</li><li><strong>它是我的私人助理 + 智能体舰队</strong>。财务自动记账和对账、健康报告资料库、日记资料库、阅读积累知识库、中医资料、自动下歌、周报月报、每日 devlog 总结，以及每周报告&#x2F;海报、每天发公众号、口喷素材回家自动做短视频，都跑在 Paseo 的 daemon&#x2F;agent 体系里；口喷派活、agent 之间互通有无，手机端出门在外也能全功能覆盖。编程只占这一整套用法的一小部分，Orca 的定位更偏重度 IDE 工作台，这部分迁移过去并不自然。</li><li><strong>Paseo 的架构更贴合我的自动化用法</strong>。schedules 开新会话、heartbeats 回到原会话继续，配合 MCP、TS SDK、CLI、skills、Hub 触发器、自托管，全都能编程控制，配置还能进仓库。这套编排习惯是我现在最不想重学的一部分。</li><li><strong>远程和隐私边界更清楚</strong>。Relay 端到端加密有官方文档和源码，relay 可自建，没有遥测和强制登录；Orca 的 Relay 和 Bots 目前更依赖它的云账号，我还没查到 Relay 的加密说明。</li><li><strong>默认权限更保守</strong>。Paseo 的权限请求默认要人批，Orca 默认直接跳过审批，这对我来说是个需要额外花精力纠正的默认值。</li><li><strong>备选工具不需要现在就换</strong>。Orca 的核心优势在审阅和一体化工作区，而我的审阅主要还在 WebStorm，加上 Paseo 也能承担并行 agent 的调度，换过去收益不够抵迁移成本。</li></ol><p>这不是说 Orca 不好。相反，它在很短时间里把并行 worktree、Chat&#x2F;CLI 切换、diff 批注、GitHub&#x2F;Linear&#x2F;Jira、浏览器和移动端串成了一个完整的东西，社区增长速度也很少见。只是它现在的产品重心是「桌面一体化审阅工作台」，而我的重心是「跨机器、可编程、能自托管的代理控制层」，外加一个随身的私人助理 + 智能体舰队入口，两条路线不同。</p><h2 id="什么情况下我会重新考虑-Orca"><a href="#什么情况下我会重新考虑-Orca" class="headerlink" title="什么情况下我会重新考虑 Orca"></a>什么情况下我会重新考虑 Orca</h2><ul><li>Paseo 的维护节奏明显变慢，或者我依赖的核心功能长期不修。</li><li>Orca 公开了 Relay 的端到端加密说明，支持自托管或我自己的私有网络，同时把默认权限改回需要审批。</li><li>Orca 的 automations、手机口喷和 Bots 在非编码的个人目录、资料库场景里被实际跑通，且不依赖它的云账号也能完成同样闭环。</li><li>某个项目需要同时对比三四个 agent 的 diff、逐行批注解码，而且审阅变成主要瓶颈，那时很可能单独装一个 Orca 当审阅工作台，工具不冲突。</li></ul><p>在那之前，主力继续 Paseo，Orca 保持关注。</p>]]></content>
+    
+    
+    <summary type="html">Orca 用九个月冲到 21.5 万 star，审阅体验强于 Paseo；但远程自托管、端到端加密、MCP/SDK、现有插件投入，以及 Paseo 作为私人助理 + 智能体舰队的用法让我继续留在 Paseo。</summary>
+    
+    
+    
+    <category term="工具软件" scheme="https://flashj.cn/categories/%E5%B7%A5%E5%85%B7%E8%BD%AF%E4%BB%B6/"/>
+    
+    
+    <category term="AI" scheme="https://flashj.cn/tags/AI/"/>
+    
+    <category term="ClaudeCode" scheme="https://flashj.cn/tags/ClaudeCode/"/>
+    
+    <category term="开源" scheme="https://flashj.cn/tags/%E5%BC%80%E6%BA%90/"/>
+    
+    <category term="agent" scheme="https://flashj.cn/tags/agent/"/>
+    
+    <category term="智能体" scheme="https://flashj.cn/tags/%E6%99%BA%E8%83%BD%E4%BD%93/"/>
+    
+    <category term="Codex" scheme="https://flashj.cn/tags/Codex/"/>
+    
+    <category term="Paseo" scheme="https://flashj.cn/tags/Paseo/"/>
+    
+    <category term="AI工具" scheme="https://flashj.cn/tags/AI%E5%B7%A5%E5%85%B7/"/>
+    
+    <category term="MCP" scheme="https://flashj.cn/tags/MCP/"/>
+    
+    <category term="工具软件" scheme="https://flashj.cn/tags/%E5%B7%A5%E5%85%B7%E8%BD%AF%E4%BB%B6/"/>
+    
+    <category term="安全" scheme="https://flashj.cn/tags/%E5%AE%89%E5%85%A8/"/>
+    
+    <category term="多Agent" scheme="https://flashj.cn/tags/%E5%A4%9AAgent/"/>
+    
+    <category term="WebStorm" scheme="https://flashj.cn/tags/WebStorm/"/>
+    
+    <category term="OpenCode" scheme="https://flashj.cn/tags/OpenCode/"/>
+    
+    <category term="插件" scheme="https://flashj.cn/tags/%E6%8F%92%E4%BB%B6/"/>
+    
+    <category term="Orca" scheme="https://flashj.cn/tags/Orca/"/>
+    
+    <category term="编程" scheme="https://flashj.cn/tags/%E7%BC%96%E7%A8%8B/"/>
+    
+    <category term="远程控制" scheme="https://flashj.cn/tags/%E8%BF%9C%E7%A8%8B%E6%8E%A7%E5%88%B6/"/>
+    
+    <category term="权限" scheme="https://flashj.cn/tags/%E6%9D%83%E9%99%90/"/>
+    
+  </entry>
   
   
   
@@ -105,9 +167,9 @@
     <category term="AI" scheme="https://flashj.cn/categories/AI/"/>
     
     
-    <category term="中医" scheme="https://flashj.cn/tags/%E4%B8%AD%E5%8C%BB/"/>
-    
     <category term="AI" scheme="https://flashj.cn/tags/AI/"/>
+    
+    <category term="中医" scheme="https://flashj.cn/tags/%E4%B8%AD%E5%8C%BB/"/>
     
     <category term="LLM" scheme="https://flashj.cn/tags/LLM/"/>
     
@@ -227,11 +289,11 @@
     
     <category term="大模型" scheme="https://flashj.cn/tags/%E5%A4%A7%E6%A8%A1%E5%9E%8B/"/>
     
+    <category term="教育" scheme="https://flashj.cn/tags/%E6%95%99%E8%82%B2/"/>
+    
     <category term="学习" scheme="https://flashj.cn/tags/%E5%AD%A6%E4%B9%A0/"/>
     
     <category term="儿童" scheme="https://flashj.cn/tags/%E5%84%BF%E7%AB%A5/"/>
-    
-    <category term="教育" scheme="https://flashj.cn/tags/%E6%95%99%E8%82%B2/"/>
     
     <category term="深圳" scheme="https://flashj.cn/tags/%E6%B7%B1%E5%9C%B3/"/>
     
@@ -772,38 +834,6 @@
     <category term="goat" scheme="https://flashj.cn/tags/goat/"/>
     
     <category term="reasoning" scheme="https://flashj.cn/tags/reasoning/"/>
-    
-  </entry>
-  
-  
-  
-  
-  
-  <entry>
-    <title>Paseo Solarized Light 主题插件：低对比度护眼，GitHub 一行命令安装</title>
-    <link href="https://flashj.cn/paseo-solarized-light.html"/>
-    <id>https://flashj.cn/paseo-solarized-light.html</id>
-    <published>2026-09-01T16:00:00.000Z</published>
-    <updated>2026-12-16T02:07:53.667Z</updated>
-    
-    
-    <content type="html"><![CDATA[<p>Paseo 自带的 6 个主题对比度都太高，白的太白、黑的太黑，盯着写代码眼睛难受。所以我给 Paseo 做了一个 <strong>Solarized Light</strong> 主题插件，低对比度、柔和护眼，长期盯屏幕友好。</p><p>之前想过改 Paseo 的 bundle 注入主题，但那样每次升级都要重新打补丁，麻烦。现在不用了——Paseo 官方在 v0.5.0 引入了插件主题接口 <code>plugin.addTheme</code>，直接用插件实现，<strong>不修改 Paseo 任何文件，升级不丢失</strong>。更爽的是昨天发现 Paseo 已经更新到 0.7.0，支持直接从 GitHub 添加插件&#x2F;主题了。</p><iframe class="bilibili" src="//player.bilibili.com/player.html?isOutside=true&aid=117307468743130&bvid=BV1Nfhi6tEn8&cid=42074442644&p=1" scrolling="no" border="0" frameborder="no" framespacing="0" allowfullscreen="true"></iframe><h2 id="安装（Paseo-0-7-0-）"><a href="#安装（Paseo-0-7-0-）" class="headerlink" title="安装（Paseo 0.7.0+）"></a>安装（Paseo 0.7.0+）</h2><p>一行命令：</p><pre><code class="language-bash">paseo plugin add mousebomb/paseo-solarized-light</code></pre><p>然后在 <strong>Settings → Appearance</strong> → Theme 选择 <strong>Solarized Light</strong> 就完事了。</p><div class="tag-plugin image"><div class="image-bg" style="aspect-ratio:2490/1806;"><img src="https://cdn.mousebomb.org/blog/auto/202609020734575.png"><div class="lazy-icon"></div></div></div><blockquote><p>0.7.0 之前的版本也能用，走源码目录安装，具体看 <a href="https://github.com/mousebomb/paseo-solarized-light">README</a>。</p></blockquote><h2 id="配色"><a href="#配色" class="headerlink" title="配色"></a>配色</h2><p>基于 Ethan Schoonover 的 <a href="https://ethanschoonover.com/solarized">Solarized</a> 配色，经典的低对比度护眼色板：</p><ul><li>背景 <code>#fdf6e3</code>（base3 米黄）</li><li>前景 <code>#657b83</code>（base00）</li><li>强调色 <code>#cb4b16</code>（橙）</li></ul><p>用了之后眼睛舒服多了。我自己已经切过去，除了写代码，平时看 Paseo 里的 diff、日志也都是这个调子。</p><p>插件和主题都是 MIT 协议，代码在 <a href="https://github.com/mousebomb/paseo-solarized-light">github.com&#x2F;mousebomb&#x2F;paseo-solarized-light</a>，欢迎 star &#x2F; 提 issue。</p>]]></content>
-    
-    
-    <summary type="html">给 Paseo 做了一个 Solarized Light 护眼主题插件，用官方 addTheme 插件接口实现，不用改任何 Paseo 文件、升级不丢失。Paseo 0.7.0 起支持直接从 GitHub 安装插件，一行命令搞定。</summary>
-    
-    
-    
-    <category term="工具软件" scheme="https://flashj.cn/categories/%E5%B7%A5%E5%85%B7%E8%BD%AF%E4%BB%B6/"/>
-    
-    
-    <category term="主题" scheme="https://flashj.cn/tags/%E4%B8%BB%E9%A2%98/"/>
-    
-    <category term="Paseo" scheme="https://flashj.cn/tags/Paseo/"/>
-    
-    <category term="工具软件" scheme="https://flashj.cn/tags/%E5%B7%A5%E5%85%B7%E8%BD%AF%E4%BB%B6/"/>
-    
-    <category term="Solarized" scheme="https://flashj.cn/tags/Solarized/"/>
     
   </entry>
   

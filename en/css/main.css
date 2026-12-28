@@ -10771,13 +10771,19 @@ body>.sitebg .siteblur:hover {
 .md-table-scroll > table:not([class]) th {
   border-top: none;
 }
+.md-table-scroll > table:not([class]) tr {
+  white-space: normal;
+  word-break: break-word;
+}
 .md-table-scroll > table:not([class]) th,
 .md-table-scroll > table:not([class]) td {
   border-left: 1px solid var(--block-border);
+  overflow-wrap: anywhere;
 }
 .md-table-scroll > table:not([class]) th:first-child,
 .md-table-scroll > table:not([class]) td:first-child {
   border-left: none;
+  min-width: 5.5em;
 }
 .md-text {
   max-width: 100%;

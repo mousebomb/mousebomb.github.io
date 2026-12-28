@@ -4712,6 +4712,22 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://flashj.cn/openviking-setup.html"/>
   </url>
   <url>
+    <loc>https://flashj.cn/orca-vs-paseo.html</loc>
+    <lastmod>2026-12-27</lastmod>
+    <priority>0.9</priority>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://flashj.cn/orca-vs-paseo.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://flashj.cn/en/orca-vs-paseo.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://flashj.cn/orca-vs-paseo.html"/>
+  </url>
+  <url>
+    <loc>https://flashj.cn/en/orca-vs-paseo.html</loc>
+    <lastmod>2026-12-27</lastmod>
+    <priority>0.9</priority>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://flashj.cn/orca-vs-paseo.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://flashj.cn/en/orca-vs-paseo.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://flashj.cn/orca-vs-paseo.html"/>
+  </url>
+  <url>
     <loc>https://flashj.cn/orz-poor-girl.html</loc>
     <lastmod>2010-04-24</lastmod>
     <priority>0.9</priority>

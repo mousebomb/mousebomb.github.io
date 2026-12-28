@@ -1,15 +1,47 @@
 {
-  "generated": "2026-12-27T11:37:51.055Z",
+  "generated": "2026-12-28T00:58:59.691Z",
   "lang": "en",
   "count": 20,
-  "total": 407,
+  "total": 408,
   "posts": [
+    {
+      "slug": "orca-vs-paseo",
+      "title": "Orca vs. Paseo: Research and Comparison",
+      "url": "https://flashj.cn/en/orca-vs-paseo.html",
+      "date": "2026-12-27T13:57:00.000Z",
+      "updated": "2026-12-28T00:57:52.251Z",
+      "cover": "https://cdn.mousebomb.org/blog/auto/orca-vs-paseo-cover.webp",
+      "excerpt": "Orca hit 215k stars in nine months and its review experience beats Paseo's, but remote self-hosting, end-to-end encryption, MCP/SDK, my investment in existing plugins, and the way I use Paseo as a personal assistant + agent fleet keep me on…",
+      "tags": [
+        "AI",
+        "ClaudeCode",
+        "Open Source",
+        "agent",
+        "Codex",
+        "Paseo",
+        "AI tools",
+        "MCP",
+        "Tools",
+        "Multi-Agent",
+        "Security",
+        "WebStorm",
+        "OpenCode",
+        "Plugin",
+        "Orca",
+        "Programming",
+        "remote control",
+        "Permissions"
+      ],
+      "categories": [
+        "Tools"
+      ]
+    },
     {
       "slug": "annas-archive-farewell-ai-yigen",
       "title": "Anna's Farewell, Anthropic's Madness, the Untrainable \"Mind\"",
       "url": "https://flashj.cn/en/annas-archive-farewell-ai-yigen.html",
       "date": "2026-12-23T10:06:00.000Z",
-      "updated": "2026-12-26T05:56:18.639Z",
+      "updated": "2026-12-28T00:26:56.890Z",
       "cover": "https://cdn.mousebomb.org/blog/auto/annas-archive-ai-yigen-cover.webp",
       "excerpt": "Anna's Archive announces it will most likely end operations: the shadow library was mass-downloaded by Anthropic, while on the other side it buys books, cuts off their spines, and scans them into private corpora. AI has swallowed thousands …",
       "tags": [
@@ -43,7 +75,7 @@
       "title": "Using AI to Turn the 27 Pulse Types into Waveform Charts",
       "url": "https://flashj.cn/en/ai-tcm-pulse-atlas.html",
       "date": "2026-12-10T12:19:00.000Z",
-      "updated": "2026-12-16T02:07:53.656Z",
+      "updated": "2026-12-28T00:26:57.034Z",
       "cover": "https://cdn.mousebomb.org/blog/auto/pulse-atlas-cover-v2.webp",
       "excerpt": "Continuing from the year before last, while learning about health and wellness, I thought of an interesting question. A friend who studied traditional Chinese medicine said that \"pulse reading\" requires years of experience and many patients…",
       "tags": [
@@ -52,10 +84,10 @@
         "LLM",
         "Pulse Diagnosis",
         "Open Source",
+        "agent",
         "TCM Classics",
         "Data Visualization",
         "Static Site",
-        "Agent",
         "Codex",
         "Paseo"
       ],
@@ -114,9 +146,9 @@
       "tags": [
         "AI",
         "LLM",
-        "Children's",
-        "Education",
         "Learning",
+        "Education",
+        "Children's",
         "Shenzhen",
         "Life Insights",
         "Parenting",
@@ -204,8 +236,8 @@
       "excerpt": "A PHP vulnerability with a CVSS score of 9.2 that lets anyone execute code remotely without even logging in — and the official fix only covers 8.2 through 8.5. My server runs 5.6, which has no patch and no backport. This morning I only want…",
       "tags": [
         "Security",
-        "PHP",
         "Backend Server",
+        "PHP",
         "Website",
         "nginx",
         "wordpress"
@@ -415,24 +447,6 @@
         "CommandCode",
         "goat",
         "reasoning"
-      ],
-      "categories": [
-        "Tools"
-      ]
-    },
-    {
-      "slug": "paseo-solarized-light",
-      "title": "Paseo Solarized Light theme plugin: low contrast and easy on the eyes, install from GitHub with one command",
-      "url": "https://flashj.cn/en/paseo-solarized-light.html",
-      "date": "2026-09-01T16:00:00.000Z",
-      "updated": "2026-12-16T02:07:53.667Z",
-      "cover": "https://cdn.mousebomb.org/blog/auto/paseo-solarized.webp",
-      "excerpt": "I built a Solarized Light eye-friendly theme plugin for Paseo using the official addTheme plugin API. No need to touch any Paseo files, and nothing is lost on upgrade. Since Paseo 0.7.0 you can install plugins straight from GitHub, one comm…",
-      "tags": [
-        "Paseo",
-        "Tools",
-        "Solarized",
-        "Theme"
       ],
       "categories": [
         "Tools"
