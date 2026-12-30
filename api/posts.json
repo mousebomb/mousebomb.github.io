@@ -1,15 +1,15 @@
 {
-  "generated": "2026-12-30T09:46:19.158Z",
+  "generated": "2026-12-30T09:54:56.307Z",
   "lang": "zh-CN",
   "count": 20,
   "total": 597,
   "posts": [
     {
       "slug": "2026-year-end-review",
-      "title": "趁它还在时热烈地爱，RSI和2077前夜",
+      "title": "无论AI如何颠覆世界，趁它还在时热烈地爱",
       "url": "https://flashj.cn/2026-year-end-review.html",
       "date": "2026-12-30T08:05:00.000Z",
-      "updated": "2026-12-30T09:44:14.304Z",
+      "updated": "2026-12-30T09:53:30.236Z",
       "cover": "https://cdn.mousebomb.org/blog/auto/20261230-year-end-review-cover.webp",
       "excerpt": "2026 年，古法编程交棒给智能体大军，月耗 Token 从 3 亿涨到 60 亿。孔乙己式程序员的迷茫、RSI（递归自我改进）奇点与 2077 的忒修斯之船，再到博客圈非功利的精神文明与远去的金黄色夏天——我只是趁它还在的时候，热烈地爱过…",
       "tags": [
@@ -42,8 +42,8 @@
         "AI",
         "智能体",
         "编程",
-        "开源",
         "ClaudeCode",
+        "开源",
         "agent",
         "Codex",
         "Paseo",
@@ -202,9 +202,9 @@
         "AI",
         "生命感悟",
         "vibecoding",
+        "DeepSeek",
         "教育",
         "字节跳动",
-        "DeepSeek",
         "GTA",
         "育儿"
       ],
@@ -223,8 +223,8 @@
       "tags": [
         "游戏",
         "AI",
-        "教育",
         "DeepSeek",
+        "教育",
         "育儿"
       ],
       "categories": [
