@@ -31,15 +31,15 @@
 <meta property="article:modified_time" content="2008-06-05T07:34:35.000Z">
 <meta property="article:author" content="Mousebomb">
 <meta property="article:tag" content="Event">
-<meta property="article:tag" content="as3">
 <meta property="article:tag" content="flash">
+<meta property="article:tag" content="as3">
 <meta property="article:tag" content="addEventListener">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="https://cdn.mousebomb.org/blog/auto/cover-A-tech-azure.webp">
 <meta name="twitter:creator" content="@mousebomb"><meta name="twitter:title" content="Passing parameters to addEventListener event listeners">
   
   
-  <meta name="keywords" content="Event,as3,flash,addEventListener">
+  <meta name="keywords" content="Event,flash,as3,addEventListener">
 
   <!-- feed -->
   
@@ -60,7 +60,7 @@
 
   
 
-  <script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","author":{"@type":"Person","name":"Mousebomb","sameAs":[],"image":"https://cdn.mousebomb.org/blog/avatar.png"},"dateCreated":"2008-06-05T15:34:35+08:00","dateModified":"2008-06-05T15:34:35+08:00","datePublished":"2008-06-05T15:34:35+08:00","description":"In AS3, an addEventListener listener automatically passes an event object argument to the handler function, but it can’t pass any other arguments. If you want to pass arguments to an event handler, here’s a way to do it: see the code:var sayHello:String &#x3D; “欢迎光临www.FlashJ.cn -Flash,Ria技术博客”; btn1.addEventListener(MouseEvent.CLICK,function (e:MouseEvent){clickHandlerWithArg(e,sayHello)}); function clickHandlerWithArg(e:MouseEvent,arg:String):void { var out:String&#x3D; e.target + “发出事件(有参数) :” + arg; trace(out); }","headline":"Passing parameters to addEventListener event listeners","mainEntityOfPage":{"@type":"WebPage","@id":"https://flashj.cn/en/addeventlistener-with-arg.html"},"publisher":{"@type":"Organization","name":"Mousebomb","sameAs":[],"image":"https://cdn.mousebomb.org/blog/avatar.png","logo":{"@type":"ImageObject","url":"https://cdn.mousebomb.org/blog/avatar.png"}},"url":"https://flashj.cn/en/addeventlistener-with-arg.html","keywords":"Event, as3, flash, addEventListener","thumbnailUrl":"https://cdn.mousebomb.org/blog/auto/cover-A-tech-azure.webp","image":["https://cdn.mousebomb.org/blog/auto/cover-A-tech-azure.webp"]}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","author":{"@type":"Person","name":"Mousebomb","sameAs":[],"image":"https://cdn.mousebomb.org/blog/avatar.png"},"dateCreated":"2008-06-05T15:34:35+08:00","dateModified":"2008-06-05T15:34:35+08:00","datePublished":"2008-06-05T15:34:35+08:00","description":"In AS3, an addEventListener listener automatically passes an event object argument to the handler function, but it can’t pass any other arguments. If you want to pass arguments to an event handler, here’s a way to do it: see the code:var sayHello:String &#x3D; “欢迎光临www.FlashJ.cn -Flash,Ria技术博客”; btn1.addEventListener(MouseEvent.CLICK,function (e:MouseEvent){clickHandlerWithArg(e,sayHello)}); function clickHandlerWithArg(e:MouseEvent,arg:String):void { var out:String&#x3D; e.target + “发出事件(有参数) :” + arg; trace(out); }","headline":"Passing parameters to addEventListener event listeners","mainEntityOfPage":{"@type":"WebPage","@id":"https://flashj.cn/en/addeventlistener-with-arg.html"},"publisher":{"@type":"Organization","name":"Mousebomb","sameAs":[],"image":"https://cdn.mousebomb.org/blog/avatar.png","logo":{"@type":"ImageObject","url":"https://cdn.mousebomb.org/blog/avatar.png"}},"url":"https://flashj.cn/en/addeventlistener-with-arg.html","keywords":"Event, flash, as3, addEventListener","thumbnailUrl":"https://cdn.mousebomb.org/blog/auto/cover-A-tech-azure.webp","image":["https://cdn.mousebomb.org/blog/auto/cover-A-tech-azure.webp"]}</script>
   <link rel="icon" href="/favicon.ico" sizes="any">
 <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png">
 <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
@@ -349,6 +349,24 @@ background:var(--block);color:var(--text-p1)}
     </div>
   
   <div class="widget-body"><div class="ui-collection" data-layout="list" data-variant="nav" data-density="compact">
+  
+    
+<a class="ui-collection__item card-hover card-hover--spotlight" href="/en/2026-year-end-review.html" title="Love it fiercely while it&#39;s still here: RSI and the eve of 2077">
+  
+  
+  
+    <span class="ui-collection__content">
+      
+      <span class="ui-collection__title">Love it fiercely while it&#39;s still here: RSI and the eve of 2077</span>
+      
+      
+    </span>
+  
+  
+  
+  
+</a>
+
   
     
 <a class="ui-collection__item card-hover card-hover--spotlight" href="/en/orca-vs-paseo.html" title="Orca vs. Paseo: Research and Comparison">
@@ -656,24 +674,6 @@ background:var(--block);color:var(--text-p1)}
 </a>
 
   
-    
-<a class="ui-collection__item card-hover card-hover--spotlight" href="/en/llm-boundary-human-reserve.html" title="The strategic impact of large AI model capabilities on humanity">
-  
-  
-  
-    <span class="ui-collection__content">
-      
-      <span class="ui-collection__title">The strategic impact of large AI model capabilities on humanity</span>
-      
-      
-    </span>
-  
-  
-  
-  
-</a>
-
-  
 </div></div>
   
 </widget>
@@ -716,7 +716,7 @@ background:var(--block);color:var(--text-p1)}
 
 <div class="mb-ideas-root" hidden data-post-key="addeventlistener-with-arg" data-post-title="Passing parameters to addEventListener event listeners" data-lang="en" data-api-base="https://mousebomb.org/api"></div></article>
 
-<div class="article-tags slide-up"><a class="tag" href="/en/tags/Event/"><svg class="icon" data-icon="default:hashtag" aria-hidden="true"></svg>Event</a><a class="tag" href="/en/tags/as3/"><svg class="icon" data-icon="default:hashtag" aria-hidden="true"></svg>as3</a><a class="tag" href="/en/tags/flash/"><svg class="icon" data-icon="default:hashtag" aria-hidden="true"></svg>flash</a><a class="tag" href="/en/tags/addEventListener/"><svg class="icon" data-icon="default:hashtag" aria-hidden="true"></svg>addEventListener</a></div>
+<div class="article-tags slide-up"><a class="tag" href="/en/tags/Event/"><svg class="icon" data-icon="default:hashtag" aria-hidden="true"></svg>Event</a><a class="tag" href="/en/tags/flash/"><svg class="icon" data-icon="default:hashtag" aria-hidden="true"></svg>flash</a><a class="tag" href="/en/tags/as3/"><svg class="icon" data-icon="default:hashtag" aria-hidden="true"></svg>as3</a><a class="tag" href="/en/tags/addEventListener/"><svg class="icon" data-icon="default:hashtag" aria-hidden="true"></svg>addEventListener</a></div>
 
 <div class="article-footer slide-up">
     <section id="license">
@@ -737,10 +737,10 @@ background:var(--block);color:var(--text-p1)}
     <section class='body'>
     <div class="related-posts"><a class="item" href="&#x2F;en&#x2F;第八届flash开发者大会.html" title="The 8th Flash Developer Conference — &quot;Mobile Development, Social Games and Light Online Games&quot;"><span class="title">The 8th Flash Developer Conference — &quot;Mobile Development, Social Games and Light Online Games&quot;</span><span class="excerpt">
 Time: Sunday, October 16, 2011
-Location: Meeting Room 1, Jingyi Hotel, No. 9 Dazhongsi East Road, Haidian District, ...</span></a><a class="item" href="&#x2F;en&#x2F;actionscript-for-multiplayer-games-and-virtual-worlds.html" title="ActionScript for Multiplayer Games and Virtual Worlds[Download]"><span class="title">ActionScript for Multiplayer Games and Virtual Worlds[Download]</span><span class="excerpt">ActionScript for Multiplayer Games and Virtual Worlds Book Overview
-The demand for multiplayer games and virtual worl...</span></a><a class="item" href="&#x2F;en&#x2F;adobe-air-15-cookbook.html" title="Adobe AIR 1.5 Cookbook!"><span class="title">Adobe AIR 1.5 Cookbook!</span><span class="excerpt">The Adobe AIR 1.5 Cookbook is out.
+Location: Meeting Room 1, Jingyi Hotel, No. 9 Dazhongsi East Road, Haidian District, ...</span></a><a class="item" href="&#x2F;en&#x2F;adobe-air-15-cookbook.html" title="Adobe AIR 1.5 Cookbook!"><span class="title">Adobe AIR 1.5 Cookbook!</span><span class="excerpt">The Adobe AIR 1.5 Cookbook is out.
 
-In addition to AIR 1.5 being released today, the Adobe AIR 1.5 Cookbook is also b...</span></a><a class="item" href="&#x2F;en&#x2F;air-come-to-dock-taskbar-src.html" title="Sharing Practical Code for Minimizing an AIR App to the System Tray (Windows)"><span class="title">Sharing Practical Code for Minimizing an AIR App to the System Tray (Windows)</span><span class="excerpt">Fanfou 1.7 released, sharing part of the code for the newly added minimize-to-system-tray feature:</span></a><a class="item" href="&#x2F;en&#x2F;2011-3-27天地行北京站.html" title="2011.3.27 Tiandixing Beijing Stop"><span class="title">2011.3.27 Tiandixing Beijing Stop</span><span class="excerpt">Latest Events2011 RIA Tian Di Xing Beijing City Elite Forum
+In addition to AIR 1.5 being released today, the Adobe AIR 1.5 Cookbook is also b...</span></a><a class="item" href="&#x2F;en&#x2F;actionscript-for-multiplayer-games-and-virtual-worlds.html" title="ActionScript for Multiplayer Games and Virtual Worlds[Download]"><span class="title">ActionScript for Multiplayer Games and Virtual Worlds[Download]</span><span class="excerpt">ActionScript for Multiplayer Games and Virtual Worlds Book Overview
+The demand for multiplayer games and virtual worl...</span></a><a class="item" href="&#x2F;en&#x2F;air-come-to-dock-taskbar-src.html" title="Sharing Practical Code for Minimizing an AIR App to the System Tray (Windows)"><span class="title">Sharing Practical Code for Minimizing an AIR App to the System Tray (Windows)</span><span class="excerpt">Fanfou 1.7 released, sharing part of the code for the newly added minimize-to-system-tray feature:</span></a><a class="item" href="&#x2F;en&#x2F;2011-3-27天地行北京站.html" title="2011.3.27 Tiandixing Beijing Stop"><span class="title">2011.3.27 Tiandixing Beijing Stop</span><span class="excerpt">Latest Events2011 RIA Tian Di Xing Beijing City Elite Forum
 Event Time: 2011.3.27
 Registration Period: 2011.3.7-2011....</span></a></div></section></div>
 

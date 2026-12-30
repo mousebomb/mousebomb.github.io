@@ -1,9 +1,35 @@
 {
-  "generated": "2026-12-28T00:58:25.051Z",
+  "generated": "2026-12-30T09:46:19.158Z",
   "lang": "zh-CN",
   "count": 20,
-  "total": 596,
+  "total": 597,
   "posts": [
+    {
+      "slug": "2026-year-end-review",
+      "title": "趁它还在时热烈地爱，RSI和2077前夜",
+      "url": "https://flashj.cn/2026-year-end-review.html",
+      "date": "2026-12-30T08:05:00.000Z",
+      "updated": "2026-12-30T09:44:14.304Z",
+      "cover": "https://cdn.mousebomb.org/blog/auto/20261230-year-end-review-cover.webp",
+      "excerpt": "2026 年，古法编程交棒给智能体大军，月耗 Token 从 3 亿涨到 60 亿。孔乙己式程序员的迷茫、RSI（递归自我改进）奇点与 2077 的忒修斯之船，再到博客圈非功利的精神文明与远去的金黄色夏天——我只是趁它还在的时候，热烈地爱过…",
+      "tags": [
+        "flash",
+        "AI",
+        "大模型",
+        "智能体",
+        "编程",
+        "工作",
+        "创造力",
+        "写作",
+        "博客",
+        "科幻",
+        "流浪地球",
+        "生命感悟"
+      ],
+      "categories": [
+        "生命感悟"
+      ]
+    },
     {
       "slug": "orca-vs-paseo",
       "title": "Orca 与 Paseo 调研与横向比对",
@@ -14,10 +40,11 @@
       "excerpt": "Orca 用九个月冲到 21.5 万 star，审阅体验强于 Paseo；但远程自托管、端到端加密、MCP/SDK、现有插件投入，以及 Paseo 作为私人助理 + 智能体舰队的用法让我继续留在 Paseo。",
       "tags": [
         "AI",
-        "ClaudeCode",
-        "开源",
-        "agent",
         "智能体",
+        "编程",
+        "开源",
+        "ClaudeCode",
+        "agent",
         "Codex",
         "Paseo",
         "AI工具",
@@ -29,7 +56,6 @@
         "OpenCode",
         "插件",
         "Orca",
-        "编程",
         "远程控制",
         "权限"
       ],
@@ -50,6 +76,8 @@
         "游戏",
         "AI",
         "大模型",
+        "创造力",
+        "写作",
         "LLM",
         "开源",
         "书",
@@ -64,8 +92,6 @@
         "单机游戏",
         "动作游戏",
         "武侠",
-        "写作",
-        "创造力",
         "灵魂"
       ],
       "categories": [
@@ -82,6 +108,7 @@
       "excerpt": "延续前年在学习养生知识时想起一个有趣的问题，“把脉”这个学中医专业的朋友也是说要经历过很多年很多的病人才能有体会有经验，所以我就在想，一个现代跨界学习中医的人，利用互联网和AI可以如何快速从理性角度建模呢？用 AI 把《脉经》《濒湖脉学》里…",
       "tags": [
         "AI",
+        "智能体",
         "中医",
         "LLM",
         "脉象",
@@ -89,7 +116,6 @@
         "中医古籍",
         "数据可视化",
         "静态网站",
-        "智能体",
         "Codex",
         "Paseo"
       ],
@@ -148,11 +174,11 @@
       "tags": [
         "AI",
         "大模型",
+        "生命感悟",
         "教育",
         "学习",
         "儿童",
         "深圳",
-        "生命感悟",
         "育儿",
         "机器学习",
         "强化学习",
@@ -174,11 +200,11 @@
       "tags": [
         "游戏",
         "AI",
+        "生命感悟",
         "vibecoding",
-        "DeepSeek",
         "教育",
         "字节跳动",
-        "生命感悟",
+        "DeepSeek",
         "GTA",
         "育儿"
       ],
@@ -197,8 +223,8 @@
       "tags": [
         "游戏",
         "AI",
-        "DeepSeek",
         "教育",
+        "DeepSeek",
         "育儿"
       ],
       "categories": [
@@ -341,9 +367,9 @@
       "excerpt": "睿睿的旧水杯有点漏水，我说那是它在哭；我说这杯子买了一年，对你只是一个学年，对它却是一生。她抱着杯子顿住，后来真把这件事写成了作文——词不达意，落点却是真实的愧疚。我反感的那种 AI 腔正好相反：每个词都对，加起来没重量。",
       "tags": [
         "AI",
-        "教育",
         "写作",
         "生命感悟",
+        "教育",
         "育儿"
       ],
       "categories": [
@@ -403,9 +429,9 @@
       "tags": [
         "AI",
         "大模型",
-        "教育",
         "创造力",
         "生命感悟",
+        "教育",
         "数学"
       ],
       "categories": [
@@ -427,28 +453,6 @@
         "终端",
         "命令行",
         "trash"
-      ],
-      "categories": [
-        "工具软件"
-      ]
-    },
-    {
-      "slug": "opencode-goat-reasoning-variants",
-      "title": "GOAT套餐接opencode后切换思考强度的配置",
-      "url": "https://flashj.cn/opencode-goat-reasoning-variants.html",
-      "date": "2026-09-02T09:19:00.000Z",
-      "updated": "2026-12-16T02:07:53.665Z",
-      "cover": "https://cdn.mousebomb.org/blog/auto/CommandCodeGOAT.webp",
-      "excerpt": "前一篇 goat 接入配置漏了一环：deepseek-v4-flash 等模型在 /models 里选不了思考深度。排查发现不是 GOAT 套餐不支持，而是自定义 provider 手写模型缺 reasoning 能力声明，被 openco…",
-      "tags": [
-        "AI",
-        "LLM",
-        "agent",
-        "OpenCode",
-        "配置",
-        "CommandCode",
-        "goat",
-        "reasoning"
       ],
       "categories": [
         "工具软件"

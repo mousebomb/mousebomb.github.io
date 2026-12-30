@@ -1,9 +1,35 @@
 {
-  "generated": "2026-12-28T00:58:59.691Z",
+  "generated": "2026-12-30T09:46:52.347Z",
   "lang": "en",
   "count": 20,
-  "total": 408,
+  "total": 409,
   "posts": [
+    {
+      "slug": "2026-year-end-review",
+      "title": "Love it fiercely while it's still here: RSI and the eve of 2077",
+      "url": "https://flashj.cn/en/2026-year-end-review.html",
+      "date": "2026-12-30T08:05:00.000Z",
+      "updated": "2026-12-30T09:41:35.761Z",
+      "cover": "https://cdn.mousebomb.org/blog/auto/20261230-year-end-review-cover.webp",
+      "excerpt": "In 2026, hand-rolled coding passed the torch to an army of agents, and monthly Token consumption climbed from 300 million to 6 billion. The confusion of Kong Yiji–style programmers, the RSI (recursive self-improvement) singularity and the S…",
+      "tags": [
+        "AI",
+        "LLM",
+        "agent",
+        "Programming",
+        "Work",
+        "Creativity",
+        "Writing",
+        "Blog",
+        "flash",
+        "Sci-Fi",
+        "The Wandering Earth",
+        "Life Insights"
+      ],
+      "categories": [
+        "Life Insights"
+      ]
+    },
     {
       "slug": "orca-vs-paseo",
       "title": "Orca vs. Paseo: Research and Comparison",
@@ -14,9 +40,10 @@
       "excerpt": "Orca hit 215k stars in nine months and its review experience beats Paseo's, but remote self-hosting, end-to-end encryption, MCP/SDK, my investment in existing plugins, and the way I use Paseo as a personal assistant + agent fleet keep me on…",
       "tags": [
         "AI",
-        "ClaudeCode",
-        "Open Source",
         "agent",
+        "Programming",
+        "Open Source",
+        "ClaudeCode",
         "Codex",
         "Paseo",
         "AI tools",
@@ -28,7 +55,6 @@
         "OpenCode",
         "Plugin",
         "Orca",
-        "Programming",
         "remote control",
         "Permissions"
       ],
@@ -48,6 +74,8 @@
         "Game",
         "AI",
         "LLM",
+        "Creativity",
+        "Writing",
         "Open Source",
         "Book",
         "Education",
@@ -61,8 +89,6 @@
         "Single-player game",
         "Action Game",
         "Martial Arts Fiction",
-        "Writing",
-        "Creativity",
         "Soul",
         "School"
       ],
@@ -80,11 +106,11 @@
       "excerpt": "Continuing from the year before last, while learning about health and wellness, I thought of an interesting question. A friend who studied traditional Chinese medicine said that \"pulse reading\" requires years of experience and many patients…",
       "tags": [
         "AI",
-        "TCM",
         "LLM",
+        "agent",
+        "TCM",
         "Pulse Diagnosis",
         "Open Source",
-        "agent",
         "TCM Classics",
         "Data Visualization",
         "Static Site",
@@ -125,8 +151,8 @@
       "excerpt": "With hundreds of commits a day and 7,400 lines of code, reviewing every line by hand is no longer possible. So I moved the safety net from \"humans reviewing code\" to Git version control and devlog auditing, and split the project's assets in…",
       "tags": [
         "AI",
-        "vibecoding",
         "agent",
+        "vibecoding",
         "Prompt Engineering",
         "Git",
         "Software Engineering"
@@ -146,11 +172,11 @@
       "tags": [
         "AI",
         "LLM",
-        "Learning",
+        "Life Insights",
         "Education",
+        "Learning",
         "Children's",
         "Shenzhen",
-        "Life Insights",
         "Parenting",
         "Machine Learning",
         "Reinforcement Learning",
@@ -172,11 +198,11 @@
       "tags": [
         "Game",
         "AI",
+        "Life Insights",
         "vibecoding",
         "DeepSeek",
         "Education",
         "ByteDance",
-        "Life Insights",
         "GTA",
         "Parenting"
       ],
@@ -339,9 +365,9 @@
       "excerpt": "Laurel's old water cup had a bit of a leak. I told her it was crying. I said we'd had this cup for a year — for you that's just one school year, but for it, that's a whole lifetime. She froze, clutching the cup, and later she actually wrote…",
       "tags": [
         "AI",
-        "Education",
         "Writing",
         "Life Insights",
+        "Education",
         "Parenting"
       ],
       "categories": [
@@ -379,8 +405,8 @@
       "excerpt": "Mac memory mysteriously eaten up, and it turns out dozens of orphan node processes were left behind by Feishu's official lark-mcp. The root cause is that its stdio lifecycle only handles data inflow, not pipe closure, so the process doesn't…",
       "tags": [
         "AI",
-        "Trae",
         "agent",
+        "Trae",
         "MCP",
         "Memory leak",
         "Feishu",
@@ -401,9 +427,9 @@
       "tags": [
         "AI",
         "LLM",
-        "Education",
         "Creativity",
         "Life Insights",
+        "Education",
         "Mathematics"
       ],
       "categories": [
@@ -425,28 +451,6 @@
         "Terminal",
         "Command line",
         "trash"
-      ],
-      "categories": [
-        "Tools"
-      ]
-    },
-    {
-      "slug": "opencode-goat-reasoning-variants",
-      "title": "Configuring thinking-effort switching after hooking the GOAT plan up to opencode",
-      "url": "https://flashj.cn/en/opencode-goat-reasoning-variants.html",
-      "date": "2026-09-02T09:19:00.000Z",
-      "updated": "2026-12-16T02:07:53.666Z",
-      "cover": "https://cdn.mousebomb.org/blog/auto/CommandCodeGOAT.webp",
-      "excerpt": "The previous post on the goat setup missed one piece: models like deepseek-v4-flash couldn't pick a thinking depth in /models. Digging in, it turned out the GOAT plan does support it — the problem was that the hand-written models in the cus…",
-      "tags": [
-        "AI",
-        "LLM",
-        "agent",
-        "OpenCode",
-        "Configuration",
-        "CommandCode",
-        "goat",
-        "reasoning"
       ],
       "categories": [
         "Tools"

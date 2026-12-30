@@ -7,7 +7,7 @@
   <link href="https://flashj.cn/atom.xml" rel="self"/>
   
   <link href="https://flashj.cn/"/>
-  <updated>2026-12-28T00:57:30.125Z</updated>
+  <updated>2026-12-30T09:44:14.304Z</updated>
   <id>https://flashj.cn/</id>
   
   <author>
@@ -16,6 +16,54 @@
   </author>
   
   <generator uri="https://hexo.io/">Hexo</generator>
+  
+  
+  
+  
+  
+  <entry>
+    <title>趁它还在时热烈地爱，RSI和2077前夜</title>
+    <link href="https://flashj.cn/2026-year-end-review.html"/>
+    <id>https://flashj.cn/2026-year-end-review.html</id>
+    <published>2026-12-30T08:05:00.000Z</published>
+    <updated>2026-12-30T09:44:14.304Z</updated>
+    
+    
+    <content type="html"><![CDATA[<p><img src="https://cdn.mousebomb.org/blog/auto/20261230-year-end-review-cover.webp"></p><h2 id="一、2026年：古法编程的落幕"><a href="#一、2026年：古法编程的落幕" class="headerlink" title="一、2026年：古法编程的落幕"></a>一、2026年：古法编程的落幕</h2><p>今年是个人智能体影响极客群体的一年，除了编程圈子，许多人都已经普及了智能体。AI冲击了编程和数学，彻底瓦解了写代码的价值。</p><p>我之前是<a href="https://flashj.cn/anythingllm.html#LM-Studio">本地部署模型</a>，今年从年初还在用免费的TRAE、付费的GitHub Copilot到ClaudeCode，4月份开始从本地部署切换到订阅MaaS大模型套餐，到后面彻底转用<a href="https://flashj.cn/paseo.html">Paseo</a>+<a href="https://flashj.cn/paseo-plugins.html">OpenCode</a>+<a href="https://flashj.cn/openviking-setup.html">OpenViking</a>一套，逐步打造了完善的个人智能体生态，覆盖了日记、健康、拆书、影视娱乐、调研、知识积累、记账、公众号、博客、工具等方方面面。也把闲置机器做成了专用智能体运行环境。</p><p>从4月自己订购Minimax套餐，到年底固化为了<a href="https://flashj.cn/opencode-go-limits.html">OpenCode Go</a>套餐。从当时的每个月用3亿token，推进到一个月用60亿Token。现在真的就有智能体大军在手里了，古法编程，现在已经遗忘了。问就是把点数洗了，都加到AI上了。</p><h2 id="二、孔乙己与单例的8种写法"><a href="#二、孔乙己与单例的8种写法" class="headerlink" title="二、孔乙己与单例的8种写法"></a>二、孔乙己与单例的8种写法</h2><p>在B站，看到了《<a href="https://www.bilibili.com/video/BV1Xa27zTEh9/?trackid=web_pegasus_0.router-web-pegasus-2479516-sm4rx.1798590613801.625&spm_id_from=333.1007.tianma.2-2-5.click&vd_source=0faf6473596bd47d8b13d122704b5c29">假如孔乙己是2026年的程序员</a>》，看他一本正经讲关于Java写单例的8种写法。</p><p>也看评论区讨论说AI挤占了白领工作岗位，同时却也有人能用AI产出高质量内容，戳中网友，做出爆款。上帝关上一扇窗的同时也打开了一扇门。</p><p>道理确实是这么个道理，但需要‘戳中网友’这种事情，来自创意、灵感、运气，毕竟不容易复刻。它也并不是那种能让每个老实人，靠自身努力，就能日复一日地工作到老的事业啊。在新的社会生产和分配制度没有升级版本之前，广大的劳动者群众还是需要工作几十年然后退休养老的模式，需要的是某种持续稳定的劳动机会。</p><p>我并非反对该网友的想法，相反，我一直也是支持人类在<a href="https://flashj.cn/llm-boundary-human-reserve.html">个性、创造力上和AI拉开差距</a>的。<a href="https://flashj.cn/ai-80-fen-zhi-hou.html">80分的AI</a>，练不出<a href="https://flashj.cn/AI-1min-5yrs-prowess-vs-Sweeping-Monk-Formless-Skill.html">10年的功夫</a>。最后那20分还是要靠人从0分练起的功夫。人的个体判断、审美、生活、金句、情绪、决策、信任是无法被替代的。</p><p>但当世界的生产秩序<strong>尚未支持有70亿种职业</strong>时，80%的人只需要一个<strong>稳定的简单可胜任的工作</strong>啊。</p><p>感觉挺讽刺，人类从幼崽阶段就一直很痛恨重复、机械的劳动，一直到长大，但为了就业，却需要稳定持久的重复机械劳动？</p><p>我这代人从幼崽阶段就一直被教育，要好好学习，将来才能找个好工作，我记得我小时候老师跟我们说如果没好好学习，长大后只能去蹬三轮车、去扫大街、去工地搬砖……哈哈，真是三十年河东三十年河西了。</p><p>今天孔乙己那视频下面，很多人讨论，这一届计算机毕业就失业，就像待宰的路易十六。这一种惊慌和迷茫，就真需要一个外部力量来突破。</p><p>我也看到一些没波及到的人沾沾自喜，但恐怕都过于天真了。</p><p>现在不容易被AI替代的工作变成了水管工、钳工、电梯维修员、电工这些，也不知道明年具身智能发力会不会也替代了。</p><p>反正今年火热的芯片产业，已经被AI盯上了。</p><h2 id="三、碳基人类的2077"><a href="#三、碳基人类的2077" class="headerlink" title="三、碳基人类的2077"></a>三、碳基人类的2077</h2><p>当电力、能源的枷锁被逐一解开，芯片从设计到制造也全部交由 AI 接管，物理世界的产能上限会被彻底打穿。到了那一步，矿产与自然资源或许会成为国家之间最后的真实武力值。</p><p>而对普通人来说，不再需要参与生产，但很快会发现，<a href="https://xingbianren.cn/post/329.html">不是劳动需要人，而是人需要劳动</a>。<strong>人活着需要意义，需要在劳动里获得乐趣、成就和自我确认。人卸下的应是被迫谋生的辛苦，而不是劳动本身。</strong></p><p>我前面说新的生产秩序应该支持有<strong>70亿种职业</strong>，指的就是这个。<strong>每个人的独特个性应该是一种独一无二的劳动价值</strong>。但这种秩序如果无法形成，剩下的日子大概就是在极致的“奶头乐”里，心安理得地消磨掉自己。</p><p>一旦 AI 迈入 RSI（递归自我改进）的奇点，整个社会结构也会被迫卷入这场自我迭代。碳基大脑的演进速度，终究跟不上硅基的算力狂飙。</p><p>于是，脑机接口与脑神经科学的突破成了必然。意识上传、器官替换，人类一步步变成那艘“忒修斯之船”，当组成“我”的零件被硅基一点点换完，原本的碳基人类，也就悄无声息地退出了历史舞台。</p><p>2077，究竟会是怎样的 2077 呢？</p><p>好想赶紧过年看《<a href="https://www.bilibili.com/bangumi/play/ep8648771?from_spmid=666.25.episode.0">流浪地球3</a>》，给我好好洗洗脑子啊。</p><h2 id="四、非功利的精神文明"><a href="#四、非功利的精神文明" class="headerlink" title="四、非功利的精神文明"></a>四、非功利的精神文明</h2><p>从博客圈子里，看到一个个真实的有思考有想法的灵魂，可以在谋生以外，纯粹的独立思考，纯粹的记录生命，可以是一种兴趣，而不求回报，不成为工作的负担，不承担流量的指标。</p><p>可能一个圈子、几十个朋友，自娱自乐就很满意。</p><p>也许这就是生产秩序重塑的阵痛结束后，新的精神文明的形态。</p><h2 id="五、远去的那个金黄色夏天"><a href="#五、远去的那个金黄色夏天" class="headerlink" title="五、远去的那个金黄色夏天"></a>五、远去的那个金黄色夏天</h2><p>昨天早晨看到一篇 《<a href="https://mp.weixin.qq.com/s/UusYj64MH4KPv96ErEuuWg">我的 2026 年终总结 —— 在这广袤的原野上，在这时代的浪涛中</a>》。顺藤摸瓜，看了他的一些文章，觉得他思路清晰，理科生写的文，看起来真舒服啊，充实而发人深省的观点。</p><blockquote><p>……当时的我觉得自己无比强大，没有什么算子是我写不出来的，仿佛处在一座木屋之中，窗外是广袤的原野，结满了金黄的麦子，一眼望不到头，任我肆意收割。</p></blockquote><p>这种富有视觉、嗅觉、触觉和<a href="https://flashj.cn/annas-archive-farewell-ai-yigen.html#%E4%BA%94%E3%80%81%E8%AE%AD%E7%BB%83%E8%AF%AD%E6%96%99%E6%97%A0%E6%B3%95%E8%A6%86%E7%9B%96%E7%9A%84%E3%80%8C%E6%84%8F%E6%A0%B9%E3%80%8D">意根</a>的文笔，AI什么时候能写得出来呢？</p><blockquote><p>我或许还宝刀未老，但这个时代的人们已经不用刀了。</p></blockquote><blockquote><p>哪里有人，哪里就会成为进化速度瓶颈</p></blockquote><blockquote><p>我希望模型能力的不断提升，能够切实地转化为人民生活质量的进步。这也就是为什么我选择留在 DeepSeek：我感觉 DS 是理念最接近这一想法的公司。毕竟，你总不能指望让 Anthropic 来实现这点，对吧。诸位还在“大睡”的同学们，应该也更希望看到这样的未来，好让自己在一觉醒来之后置身天堂而非地狱。</p></blockquote><p>他回忆2026年夏天是最能将兴趣、手艺发挥出最佳收益的时光，到处都是低垂果实，人类黄金时代的感觉。然后紧接着，明年预计自己就要“入土”了。发展就是如此迅猛。</p><h2 id="零、趁它还在的时候热烈地爱"><a href="#零、趁它还在的时候热烈地爱" class="headerlink" title="零、趁它还在的时候热烈地爱"></a>零、趁它还在的时候热烈地爱</h2><p>看完他的文章，我甚至有一种回到2014年夏天刚看完《三体》的感觉，我抬头张望，透过偌大的蓝天，看向浩瀚的星辰，感慨这人世间的一切稳定态，只不过是宇宙生命中不起眼的一瞬。</p><p>让我想起了Flash这把刀，我曾幼稚地想用它做一辈子手艺人。当这门手艺不再被需要，这种“热爱”的感觉，应该用回报来衡量吗？<strong>不，我只是，趁它还在的时候认真、热烈地爱过，而已。</strong></p><p>2026年大模型已经逐步演进到了RSI。</p><p>人类：“<strong>孩子，我已经老了，带着我只会拖累你的脚步，去吧，不要回头，飞向星辰大海。</strong>”</p>]]></content>
+    
+    
+    <summary type="html">2026 年，古法编程交棒给智能体大军，月耗 Token 从 3 亿涨到 60 亿。孔乙己式程序员的迷茫、RSI（递归自我改进）奇点与 2077 的忒修斯之船，再到博客圈非功利的精神文明与远去的金黄色夏天——我只是趁它还在的时候，热烈地爱过。</summary>
+    
+    
+    
+    <category term="生命感悟" scheme="https://flashj.cn/categories/%E7%94%9F%E5%91%BD%E6%84%9F%E6%82%9F/"/>
+    
+    
+    <category term="flash" scheme="https://flashj.cn/tags/flash/"/>
+    
+    <category term="AI" scheme="https://flashj.cn/tags/AI/"/>
+    
+    <category term="大模型" scheme="https://flashj.cn/tags/%E5%A4%A7%E6%A8%A1%E5%9E%8B/"/>
+    
+    <category term="智能体" scheme="https://flashj.cn/tags/%E6%99%BA%E8%83%BD%E4%BD%93/"/>
+    
+    <category term="编程" scheme="https://flashj.cn/tags/%E7%BC%96%E7%A8%8B/"/>
+    
+    <category term="工作" scheme="https://flashj.cn/tags/%E5%B7%A5%E4%BD%9C/"/>
+    
+    <category term="创造力" scheme="https://flashj.cn/tags/%E5%88%9B%E9%80%A0%E5%8A%9B/"/>
+    
+    <category term="写作" scheme="https://flashj.cn/tags/%E5%86%99%E4%BD%9C/"/>
+    
+    <category term="博客" scheme="https://flashj.cn/tags/%E5%8D%9A%E5%AE%A2/"/>
+    
+    <category term="科幻" scheme="https://flashj.cn/tags/%E7%A7%91%E5%B9%BB/"/>
+    
+    <category term="流浪地球" scheme="https://flashj.cn/tags/%E6%B5%81%E6%B5%AA%E5%9C%B0%E7%90%83/"/>
+    
+    <category term="生命感悟" scheme="https://flashj.cn/tags/%E7%94%9F%E5%91%BD%E6%84%9F%E6%82%9F/"/>
+    
+  </entry>
   
   
   
@@ -41,13 +89,15 @@
     
     <category term="AI" scheme="https://flashj.cn/tags/AI/"/>
     
-    <category term="ClaudeCode" scheme="https://flashj.cn/tags/ClaudeCode/"/>
+    <category term="智能体" scheme="https://flashj.cn/tags/%E6%99%BA%E8%83%BD%E4%BD%93/"/>
+    
+    <category term="编程" scheme="https://flashj.cn/tags/%E7%BC%96%E7%A8%8B/"/>
     
     <category term="开源" scheme="https://flashj.cn/tags/%E5%BC%80%E6%BA%90/"/>
     
-    <category term="agent" scheme="https://flashj.cn/tags/agent/"/>
+    <category term="ClaudeCode" scheme="https://flashj.cn/tags/ClaudeCode/"/>
     
-    <category term="智能体" scheme="https://flashj.cn/tags/%E6%99%BA%E8%83%BD%E4%BD%93/"/>
+    <category term="agent" scheme="https://flashj.cn/tags/agent/"/>
     
     <category term="Codex" scheme="https://flashj.cn/tags/Codex/"/>
     
@@ -70,8 +120,6 @@
     <category term="插件" scheme="https://flashj.cn/tags/%E6%8F%92%E4%BB%B6/"/>
     
     <category term="Orca" scheme="https://flashj.cn/tags/Orca/"/>
-    
-    <category term="编程" scheme="https://flashj.cn/tags/%E7%BC%96%E7%A8%8B/"/>
     
     <category term="远程控制" scheme="https://flashj.cn/tags/%E8%BF%9C%E7%A8%8B%E6%8E%A7%E5%88%B6/"/>
     
@@ -109,6 +157,10 @@
     
     <category term="大模型" scheme="https://flashj.cn/tags/%E5%A4%A7%E6%A8%A1%E5%9E%8B/"/>
     
+    <category term="创造力" scheme="https://flashj.cn/tags/%E5%88%9B%E9%80%A0%E5%8A%9B/"/>
+    
+    <category term="写作" scheme="https://flashj.cn/tags/%E5%86%99%E4%BD%9C/"/>
+    
     <category term="LLM" scheme="https://flashj.cn/tags/LLM/"/>
     
     <category term="开源" scheme="https://flashj.cn/tags/%E5%BC%80%E6%BA%90/"/>
@@ -136,10 +188,6 @@
     <category term="动作游戏" scheme="https://flashj.cn/tags/%E5%8A%A8%E4%BD%9C%E6%B8%B8%E6%88%8F/"/>
     
     <category term="武侠" scheme="https://flashj.cn/tags/%E6%AD%A6%E4%BE%A0/"/>
-    
-    <category term="写作" scheme="https://flashj.cn/tags/%E5%86%99%E4%BD%9C/"/>
-    
-    <category term="创造力" scheme="https://flashj.cn/tags/%E5%88%9B%E9%80%A0%E5%8A%9B/"/>
     
     <category term="灵魂" scheme="https://flashj.cn/tags/%E7%81%B5%E9%AD%82/"/>
     
@@ -169,6 +217,8 @@
     
     <category term="AI" scheme="https://flashj.cn/tags/AI/"/>
     
+    <category term="智能体" scheme="https://flashj.cn/tags/%E6%99%BA%E8%83%BD%E4%BD%93/"/>
+    
     <category term="中医" scheme="https://flashj.cn/tags/%E4%B8%AD%E5%8C%BB/"/>
     
     <category term="LLM" scheme="https://flashj.cn/tags/LLM/"/>
@@ -182,8 +232,6 @@
     <category term="数据可视化" scheme="https://flashj.cn/tags/%E6%95%B0%E6%8D%AE%E5%8F%AF%E8%A7%86%E5%8C%96/"/>
     
     <category term="静态网站" scheme="https://flashj.cn/tags/%E9%9D%99%E6%80%81%E7%BD%91%E7%AB%99/"/>
-    
-    <category term="智能体" scheme="https://flashj.cn/tags/%E6%99%BA%E8%83%BD%E4%BD%93/"/>
     
     <category term="Codex" scheme="https://flashj.cn/tags/Codex/"/>
     
@@ -289,6 +337,8 @@
     
     <category term="大模型" scheme="https://flashj.cn/tags/%E5%A4%A7%E6%A8%A1%E5%9E%8B/"/>
     
+    <category term="生命感悟" scheme="https://flashj.cn/tags/%E7%94%9F%E5%91%BD%E6%84%9F%E6%82%9F/"/>
+    
     <category term="教育" scheme="https://flashj.cn/tags/%E6%95%99%E8%82%B2/"/>
     
     <category term="学习" scheme="https://flashj.cn/tags/%E5%AD%A6%E4%B9%A0/"/>
@@ -296,8 +346,6 @@
     <category term="儿童" scheme="https://flashj.cn/tags/%E5%84%BF%E7%AB%A5/"/>
     
     <category term="深圳" scheme="https://flashj.cn/tags/%E6%B7%B1%E5%9C%B3/"/>
-    
-    <category term="生命感悟" scheme="https://flashj.cn/tags/%E7%94%9F%E5%91%BD%E6%84%9F%E6%82%9F/"/>
     
     <category term="育儿" scheme="https://flashj.cn/tags/%E8%82%B2%E5%84%BF/"/>
     
@@ -337,15 +385,15 @@
     
     <category term="AI" scheme="https://flashj.cn/tags/AI/"/>
     
-    <category term="vibecoding" scheme="https://flashj.cn/tags/vibecoding/"/>
+    <category term="生命感悟" scheme="https://flashj.cn/tags/%E7%94%9F%E5%91%BD%E6%84%9F%E6%82%9F/"/>
     
-    <category term="DeepSeek" scheme="https://flashj.cn/tags/DeepSeek/"/>
+    <category term="vibecoding" scheme="https://flashj.cn/tags/vibecoding/"/>
     
     <category term="教育" scheme="https://flashj.cn/tags/%E6%95%99%E8%82%B2/"/>
     
     <category term="字节跳动" scheme="https://flashj.cn/tags/%E5%AD%97%E8%8A%82%E8%B7%B3%E5%8A%A8/"/>
     
-    <category term="生命感悟" scheme="https://flashj.cn/tags/%E7%94%9F%E5%91%BD%E6%84%9F%E6%82%9F/"/>
+    <category term="DeepSeek" scheme="https://flashj.cn/tags/DeepSeek/"/>
     
     <category term="GTA" scheme="https://flashj.cn/tags/GTA/"/>
     
@@ -379,9 +427,9 @@
     
     <category term="AI" scheme="https://flashj.cn/tags/AI/"/>
     
-    <category term="DeepSeek" scheme="https://flashj.cn/tags/DeepSeek/"/>
-    
     <category term="教育" scheme="https://flashj.cn/tags/%E6%95%99%E8%82%B2/"/>
+    
+    <category term="DeepSeek" scheme="https://flashj.cn/tags/DeepSeek/"/>
     
     <category term="育儿" scheme="https://flashj.cn/tags/%E8%82%B2%E5%84%BF/"/>
     
@@ -639,11 +687,11 @@
     
     <category term="AI" scheme="https://flashj.cn/tags/AI/"/>
     
-    <category term="教育" scheme="https://flashj.cn/tags/%E6%95%99%E8%82%B2/"/>
-    
     <category term="写作" scheme="https://flashj.cn/tags/%E5%86%99%E4%BD%9C/"/>
     
     <category term="生命感悟" scheme="https://flashj.cn/tags/%E7%94%9F%E5%91%BD%E6%84%9F%E6%82%9F/"/>
+    
+    <category term="教育" scheme="https://flashj.cn/tags/%E6%95%99%E8%82%B2/"/>
     
     <category term="育儿" scheme="https://flashj.cn/tags/%E8%82%B2%E5%84%BF/"/>
     
@@ -751,11 +799,11 @@
     
     <category term="大模型" scheme="https://flashj.cn/tags/%E5%A4%A7%E6%A8%A1%E5%9E%8B/"/>
     
-    <category term="教育" scheme="https://flashj.cn/tags/%E6%95%99%E8%82%B2/"/>
-    
     <category term="创造力" scheme="https://flashj.cn/tags/%E5%88%9B%E9%80%A0%E5%8A%9B/"/>
     
     <category term="生命感悟" scheme="https://flashj.cn/tags/%E7%94%9F%E5%91%BD%E6%84%9F%E6%82%9F/"/>
+    
+    <category term="教育" scheme="https://flashj.cn/tags/%E6%95%99%E8%82%B2/"/>
     
     <category term="数学" scheme="https://flashj.cn/tags/%E6%95%B0%E5%AD%A6/"/>
     
@@ -794,46 +842,6 @@
     <category term="命令行" scheme="https://flashj.cn/tags/%E5%91%BD%E4%BB%A4%E8%A1%8C/"/>
     
     <category term="trash" scheme="https://flashj.cn/tags/trash/"/>
-    
-  </entry>
-  
-  
-  
-  
-  
-  <entry>
-    <title>GOAT套餐接opencode后切换思考强度的配置</title>
-    <link href="https://flashj.cn/opencode-goat-reasoning-variants.html"/>
-    <id>https://flashj.cn/opencode-goat-reasoning-variants.html</id>
-    <published>2026-09-02T09:19:00.000Z</published>
-    <updated>2026-12-16T02:07:53.665Z</updated>
-    
-    
-    <content type="html"><![CDATA[<h2 id="现象"><a href="#现象" class="headerlink" title="现象"></a>现象</h2><p><a href="https://www.flashj.cn/opencode-goat-commandcode-config.html">上篇接好了 CommandCode GOAT 套餐</a>，模型能正常对话，但我一直没细看一个细节：<strong>deepseek-v4-flash 切不出思考深度</strong>。</p><p>在 opencode go 套餐里同一批模型明明可以切思考档位，换到 goat 上全没了。第一反应是”goat 套餐不支持”——但排查下来根本不是套餐的事，是<strong>配置漏了一环</strong>。</p><h2 id="太长不看的结论"><a href="#太长不看的结论" class="headerlink" title="太长不看的结论"></a>太长不看的结论</h2><p>配置文件再改一下，需要能选思考深度的模型，都给加一句配置：<br><code>"reasoning": true</code><br>就行了。</p><p>比如</p><pre><code>        "deepseek/deepseek-v4-flash": {          "name": "DeepSeek V4 Flash (latest)",          "limit": {            "context": 1000000,            "output": 262144          },          "reasoning": true        },</code></pre><p>啊顺便，今天把GOAT套餐的用量测算也做成实时表格了：</p><div class="tag-plugin image"><div class="image-bg" style="aspect-ratio:1976/1892;"><img src="https://cdn.mousebomb.org/blog/auto/202609021730939.png"><div class="lazy-icon"></div></div></div><p>项目在： <a href="https://github.com/mousebomb/opencode-go-limits">https://github.com/mousebomb/opencode-go-limits</a></p><h2 id="精简了一下配置"><a href="#精简了一下配置" class="headerlink" title="精简了一下配置"></a>精简了一下配置</h2><pre><code class="language-json">{  "$schema": "https://opencode.ai/config.json",  "permission": {  },  "mcp": {  },  "provider": {    "goat": {      "npm": "@ai-sdk/openai-compatible",      "name": "goat",      "options": {        "baseURL": "https://api.commandcode.ai/provider/v1",        "headers": {}      },      "models": {        "deepseek/deepseek-v4-flash-vision-exp": {          "name": "DeepSeek V4 Flash Vision (exp)",          "limit": {            "context": 1000000,            "output": 262144          },          "reasoning": true        },        "Qwen/Qwen3.8-Flash": {          "name": "Qwen 3.8 Flash",          "limit": {            "context": 1000000,            "output": 262144          },          "reasoning": true        },        "stepfun/Step-3.7-Flash": {          "name": "Step 3.7 Flash",          "limit": {            "context": 256000,            "output": 262144          },          "reasoning": true        },        "poolside/laguna-s-2.1-free": {          "name": "Laguna S 2.1",          "limit": {            "context": 256000,            "output": 262144          },          "reasoning": true        },        "meta/muse-spark-1.2": {          "name": "Muse Spark 1.2",          "limit": {            "context": 1048576,            "output": 262144          },          "reasoning": true        },        "meta/muse-spark-1.2-contributor": {          "name": "Muse Spark 1.2 Contributor",          "limit": {            "context": 1048576,            "output": 262144          },          "reasoning": true        },        "xai/grok-4.5": {          "name": "Grok 4.5",          "limit": {            "context": 500000,            "output": 262144          },          "reasoning": true        },        "xai/grok-4.6": {          "name": "Grok 4.6",          "limit": {            "context": 500000,            "output": 262144          },          "reasoning": true        }      }    },    "goat-zdr": {      "npm": "@ai-sdk/openai-compatible",      "name": "goat-zdr",      "options": {        "baseURL": "https://api.commandcode.ai/provider/v1",        "headers": {          "x-cmd-zdr": "1"        }      },      "models": {        "deepseek/deepseek-v4-pro": {          "name": "DeepSeek V4 Pro (latest)",          "limit": {            "context": 1000000,            "output": 262144          },          "reasoning": true        },        "deepseek/deepseek-v4-flash": {          "name": "DeepSeek V4 Flash (latest)",          "limit": {            "context": 1000000,            "output": 262144          },          "reasoning": true        },        "deepseek/deepseek-v4-flash-fast": {          "name": "DeepSeek V4 Flash Fast",          "limit": {            "context": 1000000,            "output": 262144          },          "reasoning": true        },        "moonshotai/Kimi-K3": {          "name": "Kimi K3",          "limit": {            "context": 1000000,            "output": 262144          },          "reasoning": true        },        "moonshotai/Kimi-K2.7-Code": {          "name": "Kimi K2.7 Code",          "limit": {            "context": 256000,            "output": 262144          },          "reasoning": true        },        "moonshotai/Kimi-K2.7-Code-Highspeed": {          "name": "Kimi K2.7 Code HighSpeed",          "limit": {            "context": 262000,            "output": 262144          },          "reasoning": true        },        "moonshotai/Kimi-K2.6": {          "name": "Kimi K2.6",          "limit": {            "context": 256000,            "output": 262144          },          "reasoning": true        },        "moonshotai/Kimi-K2.5": {          "name": "Kimi K2.5",          "limit": {            "context": 256000,            "output": 262144          },          "reasoning": true        },        "z-ai/glm-5.3-flash": {          "name": "GLM-5.3 Flash",          "limit": {            "context": 1048576,            "output": 262144          },          "reasoning": true        },        "zai-org/GLM-5.3": {          "name": "GLM-5.3",          "limit": {            "context": 1000000,            "output": 262144          },          "reasoning": true        },        "zai-org/GLM-5.2": {          "name": "GLM-5.2",          "limit": {            "context": 1000000,            "output": 262144          },          "reasoning": true        },        "zai-org/GLM-5.2-Fast": {          "name": "GLM-5.2 Fast",          "limit": {            "context": 1000000,            "output": 262144          },          "reasoning": true        },        "zai-org/GLM-5.1": {          "name": "GLM-5.1",          "limit": {            "context": 200000,            "output": 262144          },          "reasoning": true        },        "zai-org/GLM-5": {          "name": "GLM-5",          "limit": {            "context": 200000,            "output": 262144          },          "reasoning": true        },        "MiniMaxAI/MiniMax-M3": {          "name": "MiniMax M3",          "limit": {            "context": 1000000,            "output": 262144          },          "reasoning": true        },        "MiniMaxAI/MiniMax-M2.7": {          "name": "MiniMax M2.7",          "limit": {            "context": 200000,            "output": 262144          },          "reasoning": true        },        "MiniMaxAI/MiniMax-M2.5": {          "name": "MiniMax M2.5",          "limit": {            "context": 200000,            "output": 262144          },          "reasoning": true        },        "xiaomi/mimo-v2.5-pro": {          "name": "MiMo V2.5 Pro",          "limit": {            "context": 1000000,            "output": 262144          },          "reasoning": true        },        "xiaomi/mimo-v2.5": {          "name": "MiMo V2.5",          "limit": {            "context": 1000000,            "output": 262144          },          "reasoning": true        },        "Qwen/Qwen3.8-Max": {          "name": "Qwen 3.8 Max",          "limit": {            "context": 1000000,            "output": 262144          },          "reasoning": true        },        "Qwen/Qwen3.8-27B": {          "name": "Qwen 3.8 27B",          "limit": {            "context": 262144,            "output": 262144          },          "reasoning": true        },        "Qwen/Qwen3.7-Max": {          "name": "Qwen 3.7 Max",          "limit": {            "context": 1000000,            "output": 262144          },          "reasoning": true        },        "Qwen/Qwen3.7-Plus": {          "name": "Qwen 3.7 Plus",          "limit": {            "context": 1000000,            "output": 262144          },          "reasoning": true        },        "Qwen/Qwen3.7-Flash": {          "name": "Qwen 3.7 Flash",          "limit": {            "context": 1000000,            "output": 262144          },          "reasoning": true        },        "Qwen/Qwen3.6-Max-Preview": {          "name": "Qwen 3.6 Max Preview",          "limit": {            "context": 200000,            "output": 262144          },          "reasoning": true        },        "Qwen/Qwen3.6-Plus": {          "name": "Qwen 3.6 Plus",          "limit": {            "context": 200000,            "output": 262144          },          "reasoning": true        },        "stepfun/Step-3.5-Flash": {          "name": "Step 3.5 Flash",          "limit": {            "context": 1000000,            "output": 262144          },          "reasoning": true        },        "tencent/hy3-paid": {          "name": "Tencent Hy3",          "limit": {            "context": 262144,            "output": 262144          },          "reasoning": true        },        "tencent/hy4-preview": {          "name": "Tencent Hy4 Preview",          "limit": {            "context": 1048576,            "output": 262144          },          "reasoning": true        },        "nvidia/nemotron-3-ultra-550b-a55b": {          "name": "Nemotron 3 Ultra",          "limit": {            "context": 1000000,            "output": 262144          },          "reasoning": true        },        "thinkingmachines/inkling": {          "name": "Inkling",          "limit": {            "context": 256000,            "output": 262144          },          "reasoning": true        },        "thinkingmachines/inkling-small": {          "name": "Inkling Small",          "limit": {            "context": 1000000,            "output": 262144          },          "reasoning": true        },        "gpt-5.6-sol": {          "name": "GPT-5.6 Sol",          "limit": {            "context": 1050000,            "output": 262144          },          "reasoning": true        }      }    }  },  "plugin": [  ]}</code></pre><hr><h2 id="根因：自定义-provider-缺-reasoning-能力声明"><a href="#根因：自定义-provider-缺-reasoning-能力声明" class="headerlink" title="根因：自定义 provider 缺 reasoning 能力声明"></a>根因：自定义 provider 缺 reasoning 能力声明</h2><p>opencode 给模型生成”思考档位”（variants）的入口是 <code>variants()</code> 函数，开头第一道门卫就是：</p><pre><code class="language-ts">if (!model.capabilities.reasoning) return {}   // 没声明推理能力 → 直接不给档位</code></pre><p>内置 provider（opencode-go、官方 deepseek 等）的模型元数据来自 <a href="https://models.dev/">models.dev</a>，天生带 <code>reasoning: true</code> 和 <code>reasoning_options</code>，所以能出思考档位。</p><p>而 goat 是<strong>自定义 provider</strong>（<code>@ai-sdk/openai-compatible</code>），模型全是我在 <code>opencode.json</code> 里手写的。当时只写了 <code>name</code> 和 <code>limit</code>，<strong>没写 <code>reasoning: true</code></strong> → 能力声明默认 false → <code>variants()</code> 直接返回空，TUI 自然不显示思考档位。</p><p>对照代码看得很清楚（<code>packages/opencode/src/provider/transform.ts</code>）：</p><pre><code class="language-ts">case "@ai-sdk/openai-compatible":  const efforts = [...WIDELY_SUPPORTED_EFFORTS]        // ["low","medium","high"]  if (model.api.id.toLowerCase().includes("deepseek-v4")) {    efforts.push("max")                                // deepseek-v4 额外加 max  }  return Object.fromEntries(efforts.map(e =&gt; [e, { reasoningEffort: e }]))</code></pre><p>也就是说：<code>@ai-sdk/openai-compatible</code> 的模型，只要 <code>reasoning: true</code> 声明到位，opencode 会按模型 ID 自动分配思考档位——deepseek-v4 系列给 <code>low/medium/high/max</code>。</p><h2 id="GOAT-网关本身是支持-effort-的"><a href="#GOAT-网关本身是支持-effort-的" class="headerlink" title="GOAT 网关本身是支持 effort 的"></a>GOAT 网关本身是支持 effort 的</h2><p>顺手验证了网关层：<code>reasoning_effort</code> 参数被真实接受并转发，实测 deepseek-v4-flash 在不同 effort 下 reasoning tokens 数量确实有差异。档位枚举是 <code>low|medium|high|xhigh</code>（<code>none</code> 会报错），<code>max</code> 也能过。</p><p>结论锁定：<strong>能力在，只是 opencode 侧没被告知这个模型能推理。</strong></p><h2 id="修复：给模型补上-reasoning-true"><a href="#修复：给模型补上-reasoning-true" class="headerlink" title="修复：给模型补上 reasoning: true"></a>修复：给模型补上 reasoning: true</h2><p>在 <code>goat</code> 和 <code>goat-zdr</code> 两个 provider 的模型条目里补声明即可：</p><pre><code class="language-json">"deepseek/deepseek-v4-flash": {  "name": "DeepSeek V4 Flash (latest)",  "limit": { "context": 1000000, "output": 262144 },  "reasoning": true}</code></pre><p>补完重启，<code>opencode run -m goat/deepseek/deepseek-v4-flash --variant max</code> 实测通过，档位真实生效。</p><h2 id="进阶疑问：给所有模型都标-reasoning-true-安全吗？"><a href="#进阶疑问：给所有模型都标-reasoning-true-安全吗？" class="headerlink" title="进阶疑问：给所有模型都标 reasoning:true 安全吗？"></a>进阶疑问：给所有模型都标 reasoning:true 安全吗？</h2><p>修好 deepseek 后我冒出个念头：与其逐个判断哪些模型该标，不如<strong>全部标 true，把最终裁决权交给 opencode 内置的模型判定逻辑</strong>（它内部有”哪些模型该给档位”的黑名单）。但这是否安全？</p><p>查源码发现：<code>variants()</code> 在给档位前有一份<strong>硬编码黑名单</strong>，命中的模型直接 <code>return {}</code>：</p><pre><code class="language-ts">if (  id.includes("deepseek-chat") || id.includes("deepseek-r1") ||  id.includes("deepseek-v3") ||  id.includes("minimax") || (id.includes("glm") &amp;&amp; !glm52) ||  id.includes("kimi") || id.includes("qwen")) return {}</code></pre><p>也就是说 kimi、qwen、glm(非5.2)、minimax(非M3) 这些<strong>即使标了 reasoning:true 也不会出思考档位</strong>——上游本来就不吃 effort 控制（实测 Kimi-K3 发 high 档 reasoning tokens 几乎无变化，印证了黑名单的合理性）。</p><p>剩下的疑问是：标了 true 但被黑名单挡下的模型，opencode 会不会偷偷往请求体塞默认 effort？<strong>用抓包实测打消了这个顾虑</strong>——给 Qwen3.8-Flash（黑名单）标 reasoning:true 后，发出的请求体里 <code>reasoning_effort</code> 字段完全不存在，对话行为跟没标之前一模一样。对照非黑名单的 deepseek-v4-flash，<code>--variant high</code> 时请求体确实带 <code>reasoning_effort: high</code>。</p><p>于是放心地把 <code>goat</code>、<code>goat-zdr</code> 下<strong>全部 74 个模型</strong>都标了 <code>reasoning: true</code>，交给 opencode 的机制去兜底。重构配置后 <code>/models</code> 正常、各模型实测对话正常。</p><h2 id="最终效果对照"><a href="#最终效果对照" class="headerlink" title="最终效果对照"></a>最终效果对照</h2><div class="md-table-scroll"><table><thead><tr><th>模型</th><th>标 reasoning:true 后 TUI 出现的思考档位</th></tr></thead><tbody><tr><td>deepseek-v4 系列（pro/flash/fast/vision）</td><td>low / medium / high / max</td></tr><tr><td>mimo-v2.5、stepfun、tencent、nemotron、inkling、gpt-5.6-sol、muse、grok 等</td><td>low / medium / high</td></tr><tr><td>GLM-5.2</td><td>high / max（单独特判）</td></tr><tr><td>MiniMax-M3</td><td>思考 开 / 关（toggle 特判）</td></tr><tr><td>Kimi 系列、Qwen 系列、GLM-5/5.1/5.3、MiniMax-M2.x</td><td>无档位（硬编码黑名单，上游不支持 effort）</td></tr></tbody></table></div><h2 id="经验小结"><a href="#经验小结" class="headerlink" title="经验小结"></a>经验小结</h2><ol><li><strong>自定义 provider（openai-compatible）的模型档位全靠自己声明</strong>，<code>reasoning: true</code> 是给档位的必要不充分条件——能不能给、给哪些，由 opencode 内置模型判定逻辑（含黑名单）二次裁决。</li><li><strong>黑名单模型标 reasoning:true 没有副作用</strong>：只影响”能否出现思考档位”这个 UI 开关，请求体不会被注入任何默认 effort 参数。放心全标。</li><li>修完配置记得<strong>重启 opencode</strong>（配置只在启动时加载，不热更新），然后 <code>/models</code> 选中模型按 Tab 循环即可切档位。</li></ol>]]></content>
-    
-    
-    <summary type="html">前一篇 goat 接入配置漏了一环：deepseek-v4-flash 等模型在 /models 里选不了思考深度。排查发现不是 GOAT 套餐不支持，而是自定义 provider 手写模型缺 reasoning 能力声明，被 opencode 的变体生成逻辑拦在了门口。最终给 goat、goat-zdr 全部模型补上 reasoning:true，实测无副作用。</summary>
-    
-    
-    
-    <category term="工具软件" scheme="https://flashj.cn/categories/%E5%B7%A5%E5%85%B7%E8%BD%AF%E4%BB%B6/"/>
-    
-    
-    <category term="AI" scheme="https://flashj.cn/tags/AI/"/>
-    
-    <category term="LLM" scheme="https://flashj.cn/tags/LLM/"/>
-    
-    <category term="agent" scheme="https://flashj.cn/tags/agent/"/>
-    
-    <category term="OpenCode" scheme="https://flashj.cn/tags/OpenCode/"/>
-    
-    <category term="配置" scheme="https://flashj.cn/tags/%E9%85%8D%E7%BD%AE/"/>
-    
-    <category term="CommandCode" scheme="https://flashj.cn/tags/CommandCode/"/>
-    
-    <category term="goat" scheme="https://flashj.cn/tags/goat/"/>
-    
-    <category term="reasoning" scheme="https://flashj.cn/tags/reasoning/"/>
     
   </entry>
   

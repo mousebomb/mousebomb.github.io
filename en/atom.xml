@@ -7,7 +7,7 @@
   <link href="https://flashj.cn/en/atom.xml" rel="self"/>
   
   <link href="https://flashj.cn/en/"/>
-  <updated>2026-12-28T00:57:52.251Z</updated>
+  <updated>2026-12-30T09:41:35.761Z</updated>
   <id>https://flashj.cn/en/</id>
   
   <author>
@@ -16,6 +16,54 @@
   </author>
   
   <generator uri="https://hexo.io/">Hexo</generator>
+  
+  
+  
+  
+  
+  <entry>
+    <title>Love it fiercely while it&#39;s still here: RSI and the eve of 2077</title>
+    <link href="https://flashj.cn/en/2026-year-end-review.html"/>
+    <id>https://flashj.cn/en/2026-year-end-review.html</id>
+    <published>2026-12-30T08:05:00.000Z</published>
+    <updated>2026-12-30T09:41:35.761Z</updated>
+    
+    
+    <content type="html"><![CDATA[<p><img src="https://cdn.mousebomb.org/blog/auto/20261230-year-end-review-cover.webp"></p><h2 id="1-2026-The-Curtain-Falls-on-Old-School-Programming"><a href="#1-2026-The-Curtain-Falls-on-Old-School-Programming" class="headerlink" title="1. 2026: The Curtain Falls on Old-School Programming"></a>1. 2026: The Curtain Falls on Old-School Programming</h2><p>This was the year personal agents won over the geek crowd. Beyond the programming circle, plenty of ordinary people have already adopted agents. AI has hit programming and math hard, completely dissolving the value of writing code.</p><p>I used to run <a href="https://flashj.cn/anythingllm.html#LM-Studio">locally deployed models</a>. This year I went from free TRAE and paid GitHub Copilot to ClaudeCode at the start of the year, then in April I switched from local deployment to a subscription to a MaaS large-model plan, and eventually moved fully to the <a href="https://flashj.cn/paseo.html">Paseo</a> + <a href="https://flashj.cn/paseo-plugins.html">OpenCode</a> + <a href="https://flashj.cn/openviking-setup.html">OpenViking</a> stack. Bit by bit I built out a full personal agent ecosystem covering journaling, health, book breakdowns, film and entertainment, research, knowledge accumulation, expense tracking, my WeChat Official Account, my blog, tools — everything. I also turned idle machines into dedicated environments for running agents.</p><p>In April I ordered my own Minimax plan; by the end of the year it had solidified into the <a href="https://flashj.cn/opencode-go-limits.html">OpenCode Go</a> plan. Back then I was burning 300 million tokens a month; now I’m at 6 billion tokens a month. I really do have an agent army at my command now. Old-school programming? I’ve already forgotten it. If you ask me, I just respecced and dumped all my points into AI.</p><h2 id="2-Kong-Yiji-and-the-8-Ways-to-Write-a-Singleton"><a href="#2-Kong-Yiji-and-the-8-Ways-to-Write-a-Singleton" class="headerlink" title="2. Kong Yiji and the 8 Ways to Write a Singleton"></a>2. Kong Yiji and the 8 Ways to Write a Singleton</h2><p>On Bilibili I came across “<a href="https://www.bilibili.com/video/BV1Xa27zTEh9/?trackid=web_pegasus_0.router-web-pegasus-2479516-sm4rx.1798590613801.625&spm_id_from=333.1007.tianma.2-2-5.click&vd_source=0faf6473596bd47d8b13d122704b5c29">If Kong Yiji Were a Programmer in 2026</a>“, where he deadpans his way through the 8 ways to write a singleton in Java.</p><p>I also read the comment section: people arguing that AI is squeezing white-collar jobs, while at the same time some people can use AI to produce high-quality content, hit a nerve with netizens, and create a viral hit. When God closes a window, He also opens a door.</p><p>Sure, that logic holds, but “hitting a nerve with netizens” comes from creativity, inspiration and luck — it’s not something you can easily replicate. Nor is it the kind of career where every honest working person can just put in their own effort and grind day after day until retirement. Until the new system of social production and distribution gets an upgraded version, the vast majority of working people still need the model of working a few decades and then retiring on a pension. What they need is some kind of continuous, stable opportunity to work.</p><p>I’m not arguing against that commenter’s thinking. On the contrary, I’ve always supported humans <a href="https://flashj.cn/llm-boundary-human-reserve.html">pulling ahead of AI on individuality and creativity</a>. An <a href="https://flashj.cn/ai-80-fen-zhi-hou.html">AI that scores 80</a> can’t practice <a href="https://flashj.cn/AI-1min-5yrs-prowess-vs-Sweeping-Monk-Formless-Skill.html">10 years of kung fu</a>. The last 20 points still have to come from human effort that starts from zero. A person’s individual judgment, taste, lived life, memorable lines, emotions, decisions and trust can’t be replaced.</p><p>But when the world’s production order <strong>doesn’t yet support 7 billion different professions</strong>, 80% of people just need <strong>a stable, simple job they’re capable of doing</strong>.</p><p>It feels pretty ironic: humans hate repetitive, mechanical labor from the moment they’re cubs, all the way into adulthood — yet to get employed, they need stable, enduring, repetitive mechanical labor?</p><p>My generation was brought up from cubhood being told to study hard so we could find a good job later. I remember my teachers telling us that if we didn’t study hard, we’d end up pedaling a tricycle, sweeping the streets, hauling bricks on a construction site when we grew up… Ha, how the tables turn.</p><p>Under that Kong Yiji video today, lots of people were saying this year’s computer science graduates are unemployed the moment they graduate, like so many Louis XVIs awaiting the guillotine. That kind of panic and disorientation really does need an outside force to break through.</p><p>I also see some people who haven’t been touched by all this feeling rather pleased with themselves, but I’m afraid they’re all being far too naive.</p><p>The jobs that are hard for AI to replace right now have become plumbers, fitters, elevator repair technicians, electricians… I don’t know whether embodied intelligence will take those over next year once it really gets going.</p><p>Anyway, the chip industry that’s been so hot this year has already caught AI’s eye.</p><h2 id="3-The-2077-of-Carbon-Based-Humans"><a href="#3-The-2077-of-Carbon-Based-Humans" class="headerlink" title="3. The 2077 of Carbon-Based Humans"></a>3. The 2077 of Carbon-Based Humans</h2><p>Once the shackles on electricity and energy are undone one by one, and chips are handed over to AI entirely, from design to fabrication, the ceiling on physical-world production will be blown clean through. At that point, minerals and natural resources may become the last true measure of hard power between nations.</p><p>For ordinary people, there would no longer be any need to take part in production — but they’d soon discover that <a href="https://xingbianren.cn/post/329.html">it isn’t that labor needs people, it’s that people need labor</a>. A person needs meaning to live; they need to find joy, accomplishment and self-affirmation in their work. What people should be relieved of is the drudgery of forced subsistence, not labor itself.</p><p>That’s exactly what I meant earlier when I said the new production order should support 7 billion professions. Each person’s unique individuality should be a one-of-a-kind labor value. But if that order can’t come into being, the remaining days will probably be spent contentedly numbing yourself with the ultimate “tittytainment”.</p><p>Once AI crosses the RSI (recursive self-improvement) singularity, the entire social structure will be dragged into that self-iteration. The evolution rate of carbon-based brains just can’t keep up with the runaway acceleration of silicon compute.</p><p>So breakthroughs in brain-computer interfaces and neuroscience become inevitable. Mind uploading, organ replacement — humans turn step by step into that “Ship of Theseus”. By the time every part that makes up “me” has been swapped out for silicon, the original carbon-based human quietly exits the stage of history.</p><p>2077 — what kind of 2077 will it actually be?</p><p>I can’t wait for New Year so I can go see <a href="https://www.bilibili.com/bangumi/play/ep8648771?from_spmid=666.25.episode.0">The Wandering Earth 3</a> and get my brain properly washed.</p><h2 id="4-Non-Utilitarian-Spiritual-Civilization"><a href="#4-Non-Utilitarian-Spiritual-Civilization" class="headerlink" title="4. Non-Utilitarian Spiritual Civilization"></a>4. Non-Utilitarian Spiritual Civilization</h2><p>In the blogosphere I see soul after soul that is real, thoughtful, full of ideas — people who can, outside of making a living, think independently for its own sake and record their lives for its own sake. It can be a hobby, with no return expected, not a burden of work, not carrying any traffic quota.</p><p>Maybe one circle, a few dozen friends, amusing themselves — and that’s plenty satisfying.</p><p>Maybe that’s what the new form of spiritual civilization looks like after the growing pains of a restructured production order are over.</p><h2 id="5-That-Golden-Summer-Receding"><a href="#5-That-Golden-Summer-Receding" class="headerlink" title="5. That Golden Summer, Receding"></a>5. That Golden Summer, Receding</h2><p>Yesterday morning I read “<a href="https://mp.weixin.qq.com/s/UusYj64MH4KPv96ErEuuWg">My 2026 Year-End Review — On This Vast Plain, In the Waves of This Era</a>“. Following the thread, I read a few more of his posts. I find his thinking clear; there’s something really pleasant about writing by a science person — substantial, thought-provoking ideas.</p><blockquote><p>…Back then I felt immensely powerful, as if there was no operator I couldn’t write. It was as though I stood in a wooden cabin, and outside the window was a vast plain thick with golden wheat, stretching out of sight, mine to harvest as I pleased.</p></blockquote><p>Writing with that much sight, smell, touch and <a href="https://flashj.cn/annas-archive-farewell-ai-yigen.html#%E4%BA%94%E3%80%81%E8%AE%AD%E7%BB%83%E8%AF%AD%E6%96%99%E6%97%A0%E6%B3%95%E8%A6%86%E7%9B%96%E7%9A%84%E3%80%8C%E6%84%8F%E6%A0%B9%E3%80%8D">mind-sense</a> — when will AI be able to produce it?</p><blockquote><p>Maybe my blade is still sharp, but the people of this era no longer use blades.</p></blockquote><blockquote><p>Wherever there are people, there’s a bottleneck on the speed of evolution.</p></blockquote><blockquote><p>I hope the continual improvement of model capabilities can genuinely translate into progress in people’s quality of life. That’s why I chose to stay at DeepSeek: I feel DS is the company whose philosophy comes closest to this idea. After all, you can’t exactly count on Anthropic to pull this off, right? And those classmates of ours who are still “fast asleep” would probably prefer to see this kind of future too, so that when they wake up they find themselves in heaven rather than hell.</p></blockquote><p>He recalls the summer of 2026 as the time when interest and craft could be turned into the best returns, with low-hanging fruit everywhere — it felt like humanity’s golden age. And then, right after that, he expects to be “buried” next year. That’s how ferocious the pace of development is.</p><h2 id="0-Love-It-Fiercely-While-It’s-Still-Here"><a href="#0-Love-It-Fiercely-While-It’s-Still-Here" class="headerlink" title="0. Love It Fiercely While It’s Still Here"></a>0. Love It Fiercely While It’s Still Here</h2><p>After reading his post I almost felt like I was back in the summer of 2014, having just finished The Three-Body Problem. I looked up, and through that vast blue sky I looked out at the immense stars, and marveled that every stable state in this human world is nothing but an inconspicuous instant in the life of the universe.</p><p>It made me think of Flash, that blade. I once naively thought I’d spend my whole life as a craftsman with it. When this craft is no longer needed, should that feeling of “loving it” be measured in returns? <strong>No. I just, while it was still here, loved it seriously and fiercely. That’s all.</strong></p><p>In 2026, large models have gradually evolved to RSI.</p><p>Humanity: “<strong>Child, I’m old now. Taking me along will only slow your steps. Go — don’t look back. Fly toward the sea of stars.</strong>“</p>]]></content>
+    
+    
+    <summary type="html">In 2026, hand-rolled coding passed the torch to an army of agents, and monthly Token consumption climbed from 300 million to 6 billion. The confusion of Kong Yiji–style programmers, the RSI (recursive self-improvement) singularity and the Ship of Theseus of 2077, and then the blogosphere&#39;s non-utilitarian spiritual culture and that golden summer now receding into the distance — I only ever loved it fiercely while it was still here.</summary>
+    
+    
+    
+    <category term="Life Insights" scheme="https://flashj.cn/en/categories/Life-Insights/"/>
+    
+    
+    <category term="AI" scheme="https://flashj.cn/en/tags/AI/"/>
+    
+    <category term="LLM" scheme="https://flashj.cn/en/tags/LLM/"/>
+    
+    <category term="agent" scheme="https://flashj.cn/en/tags/agent/"/>
+    
+    <category term="Programming" scheme="https://flashj.cn/en/tags/Programming/"/>
+    
+    <category term="Work" scheme="https://flashj.cn/en/tags/Work/"/>
+    
+    <category term="Creativity" scheme="https://flashj.cn/en/tags/Creativity/"/>
+    
+    <category term="Writing" scheme="https://flashj.cn/en/tags/Writing/"/>
+    
+    <category term="Blog" scheme="https://flashj.cn/en/tags/Blog/"/>
+    
+    <category term="flash" scheme="https://flashj.cn/en/tags/flash/"/>
+    
+    <category term="Sci-Fi" scheme="https://flashj.cn/en/tags/Sci-Fi/"/>
+    
+    <category term="The Wandering Earth" scheme="https://flashj.cn/en/tags/The-Wandering-Earth/"/>
+    
+    <category term="Life Insights" scheme="https://flashj.cn/en/tags/Life-Insights/"/>
+    
+  </entry>
   
   
   
@@ -41,11 +89,13 @@
     
     <category term="AI" scheme="https://flashj.cn/en/tags/AI/"/>
     
-    <category term="ClaudeCode" scheme="https://flashj.cn/en/tags/ClaudeCode/"/>
+    <category term="agent" scheme="https://flashj.cn/en/tags/agent/"/>
+    
+    <category term="Programming" scheme="https://flashj.cn/en/tags/Programming/"/>
     
     <category term="Open Source" scheme="https://flashj.cn/en/tags/Open-Source/"/>
     
-    <category term="agent" scheme="https://flashj.cn/en/tags/agent/"/>
+    <category term="ClaudeCode" scheme="https://flashj.cn/en/tags/ClaudeCode/"/>
     
     <category term="Codex" scheme="https://flashj.cn/en/tags/Codex/"/>
     
@@ -68,8 +118,6 @@
     <category term="Plugin" scheme="https://flashj.cn/en/tags/Plugin/"/>
     
     <category term="Orca" scheme="https://flashj.cn/en/tags/Orca/"/>
-    
-    <category term="Programming" scheme="https://flashj.cn/en/tags/Programming/"/>
     
     <category term="remote control" scheme="https://flashj.cn/en/tags/remote-control/"/>
     
@@ -105,6 +153,10 @@
     
     <category term="LLM" scheme="https://flashj.cn/en/tags/LLM/"/>
     
+    <category term="Creativity" scheme="https://flashj.cn/en/tags/Creativity/"/>
+    
+    <category term="Writing" scheme="https://flashj.cn/en/tags/Writing/"/>
+    
     <category term="Open Source" scheme="https://flashj.cn/en/tags/Open-Source/"/>
     
     <category term="Book" scheme="https://flashj.cn/en/tags/Book/"/>
@@ -130,10 +182,6 @@
     <category term="Action Game" scheme="https://flashj.cn/en/tags/Action-Game/"/>
     
     <category term="Martial Arts Fiction" scheme="https://flashj.cn/en/tags/Martial-Arts-Fiction/"/>
-    
-    <category term="Writing" scheme="https://flashj.cn/en/tags/Writing/"/>
-    
-    <category term="Creativity" scheme="https://flashj.cn/en/tags/Creativity/"/>
     
     <category term="Soul" scheme="https://flashj.cn/en/tags/Soul/"/>
     
@@ -165,15 +213,15 @@
     
     <category term="AI" scheme="https://flashj.cn/en/tags/AI/"/>
     
-    <category term="TCM" scheme="https://flashj.cn/en/tags/TCM/"/>
-    
     <category term="LLM" scheme="https://flashj.cn/en/tags/LLM/"/>
+    
+    <category term="agent" scheme="https://flashj.cn/en/tags/agent/"/>
+    
+    <category term="TCM" scheme="https://flashj.cn/en/tags/TCM/"/>
     
     <category term="Pulse Diagnosis" scheme="https://flashj.cn/en/tags/Pulse-Diagnosis/"/>
     
     <category term="Open Source" scheme="https://flashj.cn/en/tags/Open-Source/"/>
-    
-    <category term="agent" scheme="https://flashj.cn/en/tags/agent/"/>
     
     <category term="TCM Classics" scheme="https://flashj.cn/en/tags/TCM-Classics/"/>
     
@@ -247,9 +295,9 @@
     
     <category term="AI" scheme="https://flashj.cn/en/tags/AI/"/>
     
-    <category term="vibecoding" scheme="https://flashj.cn/en/tags/vibecoding/"/>
-    
     <category term="agent" scheme="https://flashj.cn/en/tags/agent/"/>
+    
+    <category term="vibecoding" scheme="https://flashj.cn/en/tags/vibecoding/"/>
     
     <category term="Prompt Engineering" scheme="https://flashj.cn/en/tags/Prompt-Engineering/"/>
     
@@ -285,15 +333,15 @@
     
     <category term="LLM" scheme="https://flashj.cn/en/tags/LLM/"/>
     
-    <category term="Learning" scheme="https://flashj.cn/en/tags/Learning/"/>
+    <category term="Life Insights" scheme="https://flashj.cn/en/tags/Life-Insights/"/>
     
     <category term="Education" scheme="https://flashj.cn/en/tags/Education/"/>
+    
+    <category term="Learning" scheme="https://flashj.cn/en/tags/Learning/"/>
     
     <category term="Children&#39;s" scheme="https://flashj.cn/en/tags/Children-s/"/>
     
     <category term="Shenzhen" scheme="https://flashj.cn/en/tags/Shenzhen/"/>
-    
-    <category term="Life Insights" scheme="https://flashj.cn/en/tags/Life-Insights/"/>
     
     <category term="Parenting" scheme="https://flashj.cn/en/tags/Parenting/"/>
     
@@ -333,6 +381,8 @@
     
     <category term="AI" scheme="https://flashj.cn/en/tags/AI/"/>
     
+    <category term="Life Insights" scheme="https://flashj.cn/en/tags/Life-Insights/"/>
+    
     <category term="vibecoding" scheme="https://flashj.cn/en/tags/vibecoding/"/>
     
     <category term="DeepSeek" scheme="https://flashj.cn/en/tags/DeepSeek/"/>
@@ -340,8 +390,6 @@
     <category term="Education" scheme="https://flashj.cn/en/tags/Education/"/>
     
     <category term="ByteDance" scheme="https://flashj.cn/en/tags/ByteDance/"/>
-    
-    <category term="Life Insights" scheme="https://flashj.cn/en/tags/Life-Insights/"/>
     
     <category term="GTA" scheme="https://flashj.cn/en/tags/GTA/"/>
     
@@ -635,11 +683,11 @@
     
     <category term="AI" scheme="https://flashj.cn/en/tags/AI/"/>
     
-    <category term="Education" scheme="https://flashj.cn/en/tags/Education/"/>
-    
     <category term="Writing" scheme="https://flashj.cn/en/tags/Writing/"/>
     
     <category term="Life Insights" scheme="https://flashj.cn/en/tags/Life-Insights/"/>
+    
+    <category term="Education" scheme="https://flashj.cn/en/tags/Education/"/>
     
     <category term="Parenting" scheme="https://flashj.cn/en/tags/Parenting/"/>
     
@@ -707,9 +755,9 @@
     
     <category term="AI" scheme="https://flashj.cn/en/tags/AI/"/>
     
-    <category term="Trae" scheme="https://flashj.cn/en/tags/Trae/"/>
-    
     <category term="agent" scheme="https://flashj.cn/en/tags/agent/"/>
+    
+    <category term="Trae" scheme="https://flashj.cn/en/tags/Trae/"/>
     
     <category term="MCP" scheme="https://flashj.cn/en/tags/MCP/"/>
     
@@ -747,11 +795,11 @@
     
     <category term="LLM" scheme="https://flashj.cn/en/tags/LLM/"/>
     
-    <category term="Education" scheme="https://flashj.cn/en/tags/Education/"/>
-    
     <category term="Creativity" scheme="https://flashj.cn/en/tags/Creativity/"/>
     
     <category term="Life Insights" scheme="https://flashj.cn/en/tags/Life-Insights/"/>
+    
+    <category term="Education" scheme="https://flashj.cn/en/tags/Education/"/>
     
     <category term="Mathematics" scheme="https://flashj.cn/en/tags/Mathematics/"/>
     
@@ -790,46 +838,6 @@
     <category term="Command line" scheme="https://flashj.cn/en/tags/Command-line/"/>
     
     <category term="trash" scheme="https://flashj.cn/en/tags/trash/"/>
-    
-  </entry>
-  
-  
-  
-  
-  
-  <entry>
-    <title>Configuring thinking-effort switching after hooking the GOAT plan up to opencode</title>
-    <link href="https://flashj.cn/en/opencode-goat-reasoning-variants.html"/>
-    <id>https://flashj.cn/en/opencode-goat-reasoning-variants.html</id>
-    <published>2026-09-02T09:19:00.000Z</published>
-    <updated>2026-12-16T02:07:53.666Z</updated>
-    
-    
-    <content type="html"><![CDATA[<h2 id="Symptom"><a href="#Symptom" class="headerlink" title="Symptom"></a>Symptom</h2><p><a href="https://www.flashj.cn/opencode-goat-commandcode-config.html">The previous post got the CommandCode GOAT plan hooked up</a>, and the models chat fine, but there was one detail I never looked at closely: <strong>deepseek-v4-flash won’t expose thinking levels</strong>.</p><p>With the opencode go plan, the same batch of models could switch thinking levels just fine; on goat they were all gone. My first reaction was “the goat plan doesn’t support it” — but after digging in, this had nothing to do with the plan at all. It was <strong>a missing piece of config</strong>.</p><h2 id="TL-DR"><a href="#TL-DR" class="headerlink" title="TL;DR"></a>TL;DR</h2><p>Tweak the config file once more: for every model that needs selectable thinking depth, just add one line:<br><code>"reasoning": true</code><br>and you’re done.</p><p>For example</p><pre><code>        "deepseek/deepseek-v4-flash": {          "name": "DeepSeek V4 Flash (latest)",          "limit": {            "context": 1000000,            "output": 262144          },          "reasoning": true        },</code></pre><p>Oh, and by the way, today I also turned the GOAT plan usage estimator into a live table:</p><div class="tag-plugin image"><div class="image-bg" style="aspect-ratio:1976/1892;"><img src="https://cdn.mousebomb.org/blog/auto/202609021730939.png"><div class="lazy-icon"></div></div></div><p>Project is at: <a href="https://github.com/mousebomb/opencode-go-limits">https://github.com/mousebomb/opencode-go-limits</a></p><h2 id="Trimmed-the-config-a-bit"><a href="#Trimmed-the-config-a-bit" class="headerlink" title="Trimmed the config a bit"></a>Trimmed the config a bit</h2><pre><code class="language-json">{  "$schema": "https://opencode.ai/config.json",  "permission": {  },  "mcp": {  },  "provider": {    "goat": {      "npm": "@ai-sdk/openai-compatible",      "name": "goat",      "options": {        "baseURL": "https://api.commandcode.ai/provider/v1",        "headers": {}      },      "models": {        "deepseek/deepseek-v4-flash-vision-exp": {          "name": "DeepSeek V4 Flash Vision (exp)",          "limit": {            "context": 1000000,            "output": 262144          },          "reasoning": true        },        "Qwen/Qwen3.8-Flash": {          "name": "Qwen 3.8 Flash",          "limit": {            "context": 1000000,            "output": 262144          },          "reasoning": true        },        "stepfun/Step-3.7-Flash": {          "name": "Step 3.7 Flash",          "limit": {            "context": 256000,            "output": 262144          },          "reasoning": true        },        "poolside/laguna-s-2.1-free": {          "name": "Laguna S 2.1",          "limit": {            "context": 256000,            "output": 262144          },          "reasoning": true        },        "meta/muse-spark-1.2": {          "name": "Muse Spark 1.2",          "limit": {            "context": 1048576,            "output": 262144          },          "reasoning": true        },        "meta/muse-spark-1.2-contributor": {          "name": "Muse Spark 1.2 Contributor",          "limit": {            "context": 1048576,            "output": 262144          },          "reasoning": true        },        "xai/grok-4.5": {          "name": "Grok 4.5",          "limit": {            "context": 500000,            "output": 262144          },          "reasoning": true        },        "xai/grok-4.6": {          "name": "Grok 4.6",          "limit": {            "context": 500000,            "output": 262144          },          "reasoning": true        }      }    },    "goat-zdr": {      "npm": "@ai-sdk/openai-compatible",      "name": "goat-zdr",      "options": {        "baseURL": "https://api.commandcode.ai/provider/v1",        "headers": {          "x-cmd-zdr": "1"        }      },      "models": {        "deepseek/deepseek-v4-pro": {          "name": "DeepSeek V4 Pro (latest)",          "limit": {            "context": 1000000,            "output": 262144          },          "reasoning": true        },        "deepseek/deepseek-v4-flash": {          "name": "DeepSeek V4 Flash (latest)",          "limit": {            "context": 1000000,            "output": 262144          },          "reasoning": true        },        "deepseek/deepseek-v4-flash-fast": {          "name": "DeepSeek V4 Flash Fast",          "limit": {            "context": 1000000,            "output": 262144          },          "reasoning": true        },        "moonshotai/Kimi-K3": {          "name": "Kimi K3",          "limit": {            "context": 1000000,            "output": 262144          },          "reasoning": true        },        "moonshotai/Kimi-K2.7-Code": {          "name": "Kimi K2.7 Code",          "limit": {            "context": 256000,            "output": 262144          },          "reasoning": true        },        "moonshotai/Kimi-K2.7-Code-Highspeed": {          "name": "Kimi K2.7 Code HighSpeed",          "limit": {            "context": 262000,            "output": 262144          },          "reasoning": true        },        "moonshotai/Kimi-K2.6": {          "name": "Kimi K2.6",          "limit": {            "context": 256000,            "output": 262144          },          "reasoning": true        },        "moonshotai/Kimi-K2.5": {          "name": "Kimi K2.5",          "limit": {            "context": 256000,            "output": 262144          },          "reasoning": true        },        "z-ai/glm-5.3-flash": {          "name": "GLM-5.3 Flash",          "limit": {            "context": 1048576,            "output": 262144          },          "reasoning": true        },        "zai-org/GLM-5.3": {          "name": "GLM-5.3",          "limit": {            "context": 1000000,            "output": 262144          },          "reasoning": true        },        "zai-org/GLM-5.2": {          "name": "GLM-5.2",          "limit": {            "context": 1000000,            "output": 262144          },          "reasoning": true        },        "zai-org/GLM-5.2-Fast": {          "name": "GLM-5.2 Fast",          "limit": {            "context": 1000000,            "output": 262144          },          "reasoning": true        },        "zai-org/GLM-5.1": {          "name": "GLM-5.1",          "limit": {            "context": 200000,            "output": 262144          },          "reasoning": true        },        "zai-org/GLM-5": {          "name": "GLM-5",          "limit": {            "context": 200000,            "output": 262144          },          "reasoning": true        },        "MiniMaxAI/MiniMax-M3": {          "name": "MiniMax M3",          "limit": {            "context": 1000000,            "output": 262144          },          "reasoning": true        },        "MiniMaxAI/MiniMax-M2.7": {          "name": "MiniMax M2.7",          "limit": {            "context": 200000,            "output": 262144          },          "reasoning": true        },        "MiniMaxAI/MiniMax-M2.5": {          "name": "MiniMax M2.5",          "limit": {            "context": 200000,            "output": 262144          },          "reasoning": true        },        "xiaomi/mimo-v2.5-pro": {          "name": "MiMo V2.5 Pro",          "limit": {            "context": 1000000,            "output": 262144          },          "reasoning": true        },        "xiaomi/mimo-v2.5": {          "name": "MiMo V2.5",          "limit": {            "context": 1000000,            "output": 262144          },          "reasoning": true        },        "Qwen/Qwen3.8-Max": {          "name": "Qwen 3.8 Max",          "limit": {            "context": 1000000,            "output": 262144          },          "reasoning": true        },        "Qwen/Qwen3.8-27B": {          "name": "Qwen 3.8 27B",          "limit": {            "context": 262144,            "output": 262144          },          "reasoning": true        },        "Qwen/Qwen3.7-Max": {          "name": "Qwen 3.7 Max",          "limit": {            "context": 1000000,            "output": 262144          },          "reasoning": true        },        "Qwen/Qwen3.7-Plus": {          "name": "Qwen 3.7 Plus",          "limit": {            "context": 1000000,            "output": 262144          },          "reasoning": true        },        "Qwen/Qwen3.7-Flash": {          "name": "Qwen 3.7 Flash",          "limit": {            "context": 1000000,            "output": 262144          },          "reasoning": true        },        "Qwen/Qwen3.6-Max-Preview": {          "name": "Qwen 3.6 Max Preview",          "limit": {            "context": 200000,            "output": 262144          },          "reasoning": true        },        "Qwen/Qwen3.6-Plus": {          "name": "Qwen 3.6 Plus",          "limit": {            "context": 200000,            "output": 262144          },          "reasoning": true        },        "stepfun/Step-3.5-Flash": {          "name": "Step 3.5 Flash",          "limit": {            "context": 1000000,            "output": 262144          },          "reasoning": true        },        "tencent/hy3-paid": {          "name": "Tencent Hy3",          "limit": {            "context": 262144,            "output": 262144          },          "reasoning": true        },        "tencent/hy4-preview": {          "name": "Tencent Hy4 Preview",          "limit": {            "context": 1048576,            "output": 262144          },          "reasoning": true        },        "nvidia/nemotron-3-ultra-550b-a55b": {          "name": "Nemotron 3 Ultra",          "limit": {            "context": 1000000,            "output": 262144          },          "reasoning": true        },        "thinkingmachines/inkling": {          "name": "Inkling",          "limit": {            "context": 256000,            "output": 262144          },          "reasoning": true        },        "thinkingmachines/inkling-small": {          "name": "Inkling Small",          "limit": {            "context": 1000000,            "output": 262144          },          "reasoning": true        },        "gpt-5.6-sol": {          "name": "GPT-5.6 Sol",          "limit": {            "context": 1050000,            "output": 262144          },          "reasoning": true        }      }    }  },  "plugin": [  ]}</code></pre><hr><h2 id="Root-cause-custom-providers-lack-a-reasoning-capability-declaration"><a href="#Root-cause-custom-providers-lack-a-reasoning-capability-declaration" class="headerlink" title="Root cause: custom providers lack a reasoning capability declaration"></a>Root cause: custom providers lack a reasoning capability declaration</h2><p>The entry point where opencode generates “thinking levels” (variants) for a model is the <code>variants()</code> function, and the very first gatekeeper is:</p><pre><code class="language-ts">if (!model.capabilities.reasoning) return {}   // 没声明推理能力 → 直接不给档位</code></pre><p>Built-in providers (opencode-go, official deepseek, etc.) get their model metadata from <a href="https://models.dev/">models.dev</a>, which ships with <code>reasoning: true</code> and <code>reasoning_options</code> out of the box, so thinking levels show up.</p><p>goat, on the other hand, is a <strong>custom provider</strong> (<code>@ai-sdk/openai-compatible</code>), and all its models were hand-written by me in <code>opencode.json</code>. At the time I only wrote <code>name</code> and <code>limit</code>, <strong>not <code>reasoning: true</code></strong> → the capability declaration defaults to false → <code>variants()</code> returns empty right away, and of course the TUI doesn’t show thinking levels.</p><p>It’s crystal clear when you read the code (<code>packages/opencode/src/provider/transform.ts</code>):</p><pre><code class="language-ts">case "@ai-sdk/openai-compatible":  const efforts = [...WIDELY_SUPPORTED_EFFORTS]        // ["low","medium","high"]  if (model.api.id.toLowerCase().includes("deepseek-v4")) {    efforts.push("max")                                // deepseek-v4 额外加 max  }  return Object.fromEntries(efforts.map(e =&gt; [e, { reasoningEffort: e }]))</code></pre><p>In other words: for <code>@ai-sdk/openai-compatible</code> models, as long as <code>reasoning: true</code> is declared, opencode will assign thinking levels automatically based on the model ID — the deepseek-v4 series gets <code>low/medium/high/max</code>.</p><h2 id="The-GOAT-gateway-itself-does-support-effort"><a href="#The-GOAT-gateway-itself-does-support-effort" class="headerlink" title="The GOAT gateway itself does support effort"></a>The GOAT gateway itself does support effort</h2><p>I verified the gateway layer on the way: the <code>reasoning_effort</code> parameter is genuinely accepted and forwarded, and in practice deepseek-v4-flash really does produce different reasoning token counts at different effort levels. The level enum is <code>low|medium|high|xhigh</code> (<code>none</code> errors out), and <code>max</code> passes too.</p><p>Conclusion locked in: <strong>the capability is there, opencode just was never told this model can reason.</strong></p><h2 id="The-fix-add-reasoning-true-to-the-models"><a href="#The-fix-add-reasoning-true-to-the-models" class="headerlink" title="The fix: add reasoning: true to the models"></a>The fix: add reasoning: true to the models</h2><p>Just add the declaration to the model entries under the <code>goat</code> and <code>goat-zdr</code> providers:</p><pre><code class="language-json">"deepseek/deepseek-v4-flash": {  "name": "DeepSeek V4 Flash (latest)",  "limit": { "context": 1000000, "output": 262144 },  "reasoning": true}</code></pre><p>Restart after that, and <code>opencode run -m goat/deepseek/deepseek-v4-flash --variant max</code> passes in practice — the level really takes effect.</p><h2 id="A-follow-up-question-is-it-safe-to-mark-every-model-reasoning-true"><a href="#A-follow-up-question-is-it-safe-to-mark-every-model-reasoning-true" class="headerlink" title="A follow-up question: is it safe to mark every model reasoning:true?"></a>A follow-up question: is it safe to mark every model reasoning:true?</h2><p>After fixing deepseek, a thought occurred to me: instead of judging model by model which ones should be marked, why not <strong>mark them all true and let opencode’s built-in model logic make the final call</strong> (it has its own internal blacklist of “which models should get levels”). But is that safe?</p><p>Reading the source: before handing out levels, <code>variants()</code> has a <strong>hardcoded blacklist</strong>, and any matching model just gets <code>return {}</code>:</p><pre><code class="language-ts">if (  id.includes("deepseek-chat") || id.includes("deepseek-r1") ||  id.includes("deepseek-v3") ||  id.includes("minimax") || (id.includes("glm") &amp;&amp; !glm52) ||  id.includes("kimi") || id.includes("qwen")) return {}</code></pre><p>That means kimi, qwen, glm (not 5.2), minimax (not M3) and friends <strong>won’t get thinking levels even with reasoning:true</strong> — the upstream simply doesn’t honor effort control (in practice, sending Kimi-K3 the high level barely changes its reasoning tokens, which confirms the blacklist makes sense).</p><p>The remaining question: for models marked true but blocked by the blacklist, will opencode sneak a default effort into the request body? <strong>Packet capture put that worry to rest</strong> — after marking Qwen3.8-Flash (blacklisted) as reasoning:true, the outgoing request body contains no <code>reasoning_effort</code> field at all, and the conversation behaves exactly as before. Compare that with non-blacklisted deepseek-v4-flash, where <code>--variant high</code> really does put <code>reasoning_effort: high</code> in the request body.</p><p>So I confidently marked <strong>all 74 models</strong> under <code>goat</code> and <code>goat-zdr</code> as <code>reasoning: true</code>, letting opencode’s mechanism handle the rest. After refactoring the config, <code>/models</code> works fine and every model chats normally in practice.</p><h2 id="Final-results-comparison"><a href="#Final-results-comparison" class="headerlink" title="Final results comparison"></a>Final results comparison</h2><div class="md-table-scroll"><table><thead><tr><th>Model</th><th>Thinking levels that appear in the TUI after marking reasoning:true</th></tr></thead><tbody><tr><td>deepseek-v4 series (pro/flash/fast/vision)</td><td>low / medium / high / max</td></tr><tr><td>mimo-v2.5, stepfun, tencent, nemotron, inkling, gpt-5.6-sol, muse, grok, etc.</td><td>low / medium / high</td></tr><tr><td>GLM-5.2</td><td>high / max (special-cased)</td></tr><tr><td>MiniMax-M3</td><td>thinking on / off (toggle special case)</td></tr><tr><td>Kimi series, Qwen series, GLM-5/5.1/5.3, MiniMax-M2.x</td><td>no levels (hardcoded blacklist, upstream doesn’t support effort)</td></tr></tbody></table></div><h2 id="Takeaways"><a href="#Takeaways" class="headerlink" title="Takeaways"></a>Takeaways</h2><ol><li><strong>For custom providers (openai-compatible), model levels are entirely up to your own declarations.</strong> <code>reasoning: true</code> is a necessary but not sufficient condition for getting levels — whether levels appear at all, and which ones, is decided a second time by opencode’s built-in model logic (blacklist included).</li><li><strong>Marking blacklisted models as reasoning:true has no side effects</strong>: it only affects the “can thinking levels appear” UI switch, and no default effort parameter gets injected into the request body. Mark them all with confidence.</li><li>After fixing the config, remember to <strong>restart opencode</strong> (config is only loaded at startup, no hot reload), then select a model in <code>/models</code> and press Tab to cycle through the levels.</li></ol>]]></content>
-    
-    
-    <summary type="html">The previous post on the goat setup missed one piece: models like deepseek-v4-flash couldn&#39;t pick a thinking depth in /models. Digging in, it turned out the GOAT plan does support it — the problem was that the hand-written models in the custom provider were missing a reasoning capability declaration, so opencode&#39;s variant generation logic stopped them at the door. In the end I added reasoning:true to every model under goat and goat-zdr, and testing showed no side effects.</summary>
-    
-    
-    
-    <category term="Tools" scheme="https://flashj.cn/en/categories/Tools/"/>
-    
-    
-    <category term="AI" scheme="https://flashj.cn/en/tags/AI/"/>
-    
-    <category term="LLM" scheme="https://flashj.cn/en/tags/LLM/"/>
-    
-    <category term="agent" scheme="https://flashj.cn/en/tags/agent/"/>
-    
-    <category term="OpenCode" scheme="https://flashj.cn/en/tags/OpenCode/"/>
-    
-    <category term="Configuration" scheme="https://flashj.cn/en/tags/Configuration/"/>
-    
-    <category term="CommandCode" scheme="https://flashj.cn/en/tags/CommandCode/"/>
-    
-    <category term="goat" scheme="https://flashj.cn/en/tags/goat/"/>
-    
-    <category term="reasoning" scheme="https://flashj.cn/en/tags/reasoning/"/>
     
   </entry>
   

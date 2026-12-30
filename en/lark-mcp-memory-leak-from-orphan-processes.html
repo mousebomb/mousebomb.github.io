@@ -31,8 +31,8 @@
 <meta property="article:modified_time" content="2026-09-20T01:53:00.000Z">
 <meta property="article:author" content="Mousebomb">
 <meta property="article:tag" content="AI">
-<meta property="article:tag" content="Trae">
 <meta property="article:tag" content="agent">
+<meta property="article:tag" content="Trae">
 <meta property="article:tag" content="MCP">
 <meta property="article:tag" content="Memory leak">
 <meta property="article:tag" content="Feishu">
@@ -42,7 +42,7 @@
 <meta name="twitter:creator" content="@mousebomb"><meta name="twitter:title" content="Feishu's official MCP causes a memory leak: tracking down orphan processes from lark-mcp">
   
   
-  <meta name="keywords" content="AI,Trae,agent,MCP,Memory leak,Feishu,nodejs">
+  <meta name="keywords" content="AI,agent,Trae,MCP,Memory leak,Feishu,nodejs">
 
   <!-- feed -->
   
@@ -63,7 +63,7 @@
 
   
 
-  <script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","author":{"@type":"Person","name":"Mousebomb","sameAs":[],"image":"https://cdn.mousebomb.org/blog/avatar.png"},"dateCreated":"2026-09-20T09:53:00+08:00","dateModified":"2026-09-20T09:53:00+08:00","datePublished":"2026-09-20T09:53:00+08:00","description":"Mac memory mysteriously eaten up, and it turns out dozens of orphan node processes were left behind by Feishu's official lark-mcp. The root cause is that its stdio lifecycle only handles data inflow, not pipe closure, so the process doesn't kill itself after the host exits. Upstream issues and PRs were filed but have just sat there unmerged, and the repo hasn't been updated for over a year.","headline":"Feishu's official MCP causes a memory leak: tracking down orphan processes from lark-mcp","mainEntityOfPage":{"@type":"WebPage","@id":"https://flashj.cn/en/lark-mcp-memory-leak-from-orphan-processes.html"},"publisher":{"@type":"Organization","name":"Mousebomb","sameAs":[],"image":"https://cdn.mousebomb.org/blog/avatar.png","logo":{"@type":"ImageObject","url":"https://cdn.mousebomb.org/blog/avatar.png"}},"url":"https://flashj.cn/en/lark-mcp-memory-leak-from-orphan-processes.html","keywords":"AI, Trae, agent, MCP, Memory leak, Feishu, nodejs","thumbnailUrl":"https://cdn.mousebomb.org/blog/auto/feishu-hightech.webp","image":["https://cdn.mousebomb.org/blog/auto/feishu-hightech.webp"]}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","author":{"@type":"Person","name":"Mousebomb","sameAs":[],"image":"https://cdn.mousebomb.org/blog/avatar.png"},"dateCreated":"2026-09-20T09:53:00+08:00","dateModified":"2026-09-20T09:53:00+08:00","datePublished":"2026-09-20T09:53:00+08:00","description":"Mac memory mysteriously eaten up, and it turns out dozens of orphan node processes were left behind by Feishu's official lark-mcp. The root cause is that its stdio lifecycle only handles data inflow, not pipe closure, so the process doesn't kill itself after the host exits. Upstream issues and PRs were filed but have just sat there unmerged, and the repo hasn't been updated for over a year.","headline":"Feishu's official MCP causes a memory leak: tracking down orphan processes from lark-mcp","mainEntityOfPage":{"@type":"WebPage","@id":"https://flashj.cn/en/lark-mcp-memory-leak-from-orphan-processes.html"},"publisher":{"@type":"Organization","name":"Mousebomb","sameAs":[],"image":"https://cdn.mousebomb.org/blog/avatar.png","logo":{"@type":"ImageObject","url":"https://cdn.mousebomb.org/blog/avatar.png"}},"url":"https://flashj.cn/en/lark-mcp-memory-leak-from-orphan-processes.html","keywords":"AI, agent, Trae, MCP, Memory leak, Feishu, nodejs","thumbnailUrl":"https://cdn.mousebomb.org/blog/auto/feishu-hightech.webp","image":["https://cdn.mousebomb.org/blog/auto/feishu-hightech.webp"]}</script>
   <link rel="icon" href="/favicon.ico" sizes="any">
 <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png">
 <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
@@ -352,6 +352,24 @@ background:var(--block);color:var(--text-p1)}
     </div>
   
   <div class="widget-body"><div class="ui-collection" data-layout="list" data-variant="nav" data-density="compact">
+  
+    
+<a class="ui-collection__item card-hover card-hover--spotlight" href="/en/2026-year-end-review.html" title="Love it fiercely while it&#39;s still here: RSI and the eve of 2077">
+  
+  
+  
+    <span class="ui-collection__content">
+      
+      <span class="ui-collection__title">Love it fiercely while it&#39;s still here: RSI and the eve of 2077</span>
+      
+      
+    </span>
+  
+  
+  
+  
+</a>
+
   
     
 <a class="ui-collection__item card-hover card-hover--spotlight" href="/en/orca-vs-paseo.html" title="Orca vs. Paseo: Research and Comparison">
@@ -659,24 +677,6 @@ background:var(--block);color:var(--text-p1)}
 </a>
 
   
-    
-<a class="ui-collection__item card-hover card-hover--spotlight" href="/en/llm-boundary-human-reserve.html" title="The strategic impact of large AI model capabilities on humanity">
-  
-  
-  
-    <span class="ui-collection__content">
-      
-      <span class="ui-collection__title">The strategic impact of large AI model capabilities on humanity</span>
-      
-      
-    </span>
-  
-  
-  
-  
-</a>
-
-  
 </div></div>
   
 </widget>
@@ -732,7 +732,7 @@ background:var(--block);color:var(--text-p1)}
 
 <div class="mb-ideas-root" hidden data-post-key="lark-mcp-memory-leak-from-orphan-processes" data-post-title="Feishu&#39;s official MCP causes a memory leak: tracking down orphan processes from lark-mcp" data-lang="en" data-api-base="https://mousebomb.org/api"></div></article>
 
-<div class="article-tags slide-up"><a class="tag" href="/en/tags/AI/"><svg class="icon" data-icon="default:hashtag" aria-hidden="true"></svg>AI</a><a class="tag" href="/en/tags/Trae/"><svg class="icon" data-icon="default:hashtag" aria-hidden="true"></svg>Trae</a><a class="tag" href="/en/tags/agent/"><svg class="icon" data-icon="default:hashtag" aria-hidden="true"></svg>agent</a><a class="tag" href="/en/tags/MCP/"><svg class="icon" data-icon="default:hashtag" aria-hidden="true"></svg>MCP</a><a class="tag" href="/en/tags/Memory-leak/"><svg class="icon" data-icon="default:hashtag" aria-hidden="true"></svg>Memory leak</a><a class="tag" href="/en/tags/Feishu/"><svg class="icon" data-icon="default:hashtag" aria-hidden="true"></svg>Feishu</a><a class="tag" href="/en/tags/nodejs/"><svg class="icon" data-icon="default:hashtag" aria-hidden="true"></svg>nodejs</a></div>
+<div class="article-tags slide-up"><a class="tag" href="/en/tags/AI/"><svg class="icon" data-icon="default:hashtag" aria-hidden="true"></svg>AI</a><a class="tag" href="/en/tags/agent/"><svg class="icon" data-icon="default:hashtag" aria-hidden="true"></svg>agent</a><a class="tag" href="/en/tags/Trae/"><svg class="icon" data-icon="default:hashtag" aria-hidden="true"></svg>Trae</a><a class="tag" href="/en/tags/MCP/"><svg class="icon" data-icon="default:hashtag" aria-hidden="true"></svg>MCP</a><a class="tag" href="/en/tags/Memory-leak/"><svg class="icon" data-icon="default:hashtag" aria-hidden="true"></svg>Memory leak</a><a class="tag" href="/en/tags/Feishu/"><svg class="icon" data-icon="default:hashtag" aria-hidden="true"></svg>Feishu</a><a class="tag" href="/en/tags/nodejs/"><svg class="icon" data-icon="default:hashtag" aria-hidden="true"></svg>nodejs</a></div>
 
 <div class="article-footer slide-up">
     <section id="references">
@@ -778,7 +778,7 @@ background:var(--block);color:var(--text-p1)}
       <div class='title cap theme'>Related Posts</div>
     </section>
     <section class='body'>
-    <div class="related-posts"><a class="item" href="&#x2F;en&#x2F;orca-vs-paseo.html" title="Orca vs. Paseo: Research and Comparison"><span class="title">Orca vs. Paseo: Research and Comparison</span><span class="excerpt">Orca hit 215k stars in nine months and its review experience beats Paseo&#39;s, but remote self-hosting, end-to-end encry...</span></a><a class="item" href="&#x2F;en&#x2F;trae-diary-agent.html" title="Trae paired with an Obsidian journal works really well."><span class="title">Trae paired with an Obsidian journal works really well.</span></a><a class="item" href="&#x2F;en&#x2F;AI-1min-5yrs-prowess-vs-Sweeping-Monk-Formless-Skill.html" title="AI gives you five years of skill in a minute, but it can’t cultivate the sweeping monk’s “no move beats a move”"><span class="title">AI gives you five years of skill in a minute, but it can’t cultivate the sweeping monk’s “no move beats a move”</span><span class="excerpt">AI can hand you crash-course moves, can quickly turn you from a clueless outsider into a beginner who can wave his ha...</span></a><a class="item" href="&#x2F;en&#x2F;TRAE-cn-officially-launched-SOLO-mode.html" title="TRAE China Edition has officially launched SOLO mode"><span class="title">TRAE China Edition has officially launched SOLO mode</span></a><a class="item" href="&#x2F;en&#x2F;Qbserve.html" title="Qbserve: A RescueTime Alternative"><span class="title">Qbserve: A RescueTime Alternative</span><span class="excerpt">RescueTime gradually stopped meeting my needs: cluttered UI, delayed data, frequent false alarms. After trying Qbserv...</span></a></div></section></div>
+    <div class="related-posts"><a class="item" href="&#x2F;en&#x2F;orca-vs-paseo.html" title="Orca vs. Paseo: Research and Comparison"><span class="title">Orca vs. Paseo: Research and Comparison</span><span class="excerpt">Orca hit 215k stars in nine months and its review experience beats Paseo&#39;s, but remote self-hosting, end-to-end encry...</span></a><a class="item" href="&#x2F;en&#x2F;trae-diary-agent.html" title="Trae paired with an Obsidian journal works really well."><span class="title">Trae paired with an Obsidian journal works really well.</span></a><a class="item" href="&#x2F;en&#x2F;2026-year-end-review.html" title="Love it fiercely while it&#39;s still here: RSI and the eve of 2077"><span class="title">Love it fiercely while it&#39;s still here: RSI and the eve of 2077</span><span class="excerpt">In 2026, hand-rolled coding passed the torch to an army of agents, and monthly Token consumption climbed from 300 mil...</span></a><a class="item" href="&#x2F;en&#x2F;AI-1min-5yrs-prowess-vs-Sweeping-Monk-Formless-Skill.html" title="AI gives you five years of skill in a minute, but it can’t cultivate the sweeping monk’s “no move beats a move”"><span class="title">AI gives you five years of skill in a minute, but it can’t cultivate the sweeping monk’s “no move beats a move”</span><span class="excerpt">AI can hand you crash-course moves, can quickly turn you from a clueless outsider into a beginner who can wave his ha...</span></a><a class="item" href="&#x2F;en&#x2F;Qbserve.html" title="Qbserve: A RescueTime Alternative"><span class="title">Qbserve: A RescueTime Alternative</span><span class="excerpt">RescueTime gradually stopped meeting my needs: cluttered UI, delayed data, frequent false alarms. After trying Qbserv...</span></a></div></section></div>
 
 
   <div class="related-wrap md-text slide-up" id="comments">
