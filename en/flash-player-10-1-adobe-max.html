@@ -3,7 +3,7 @@
 
 <head>
   <meta charset="utf-8">
-  <meta name="hexo-theme" content="https://github.com/mousebomb/mousebomb-hexo-blog/tree/main/themes/flashj" theme-name="FlashJ" theme-version="1.0.2">
+  <meta name="hexo-theme" content="https://github.com/mousebomb/mousebomb-hexo-blog/tree/main/themes/flashj" theme-name="FlashJ" theme-version="1.0.5">
   
   
   <meta name="generator" content="Hexo 7.3.0">
@@ -30,8 +30,8 @@
 <meta property="article:published_time" content="2010-04-21T07:03:20.000Z">
 <meta property="article:modified_time" content="2010-04-21T07:03:20.000Z">
 <meta property="article:author" content="Mousebomb">
-<meta property="article:tag" content="flash">
 <meta property="article:tag" content="ria">
+<meta property="article:tag" content="flash">
 <meta property="article:tag" content="adobe">
 <meta property="article:tag" content="flashplayer">
 <meta property="article:tag" content="Internals">
@@ -40,7 +40,7 @@
 <meta name="twitter:creator" content="@mousebomb"><meta name="twitter:title" content="Internal mechanisms of Flash Player 10.1">
   
   
-  <meta name="keywords" content="flash,ria,adobe,flashplayer,Internals">
+  <meta name="keywords" content="ria,flash,adobe,flashplayer,Internals">
 
   <!-- feed -->
   
@@ -53,15 +53,15 @@
     
   
 
-  <link rel="preload" href="/en/css/main.css?v=1.0.2" as="style">
-  <link rel="stylesheet" href="/en/css/main.css?v=1.0.2">
+  <link rel="preload" href="/en/css/main.css?v=1.0.5" as="style">
+  <link rel="stylesheet" href="/en/css/main.css?v=1.0.5">
 
 
   
 
   
 
-  <script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","author":{"@type":"Person","name":"Mousebomb","sameAs":[],"image":"https://cdn.mousebomb.org/blog/avatar.png"},"dateCreated":"2010-04-21T15:03:20+08:00","dateModified":"2010-04-21T15:03:20+08:00","datePublished":"2010-04-21T15:03:20+08:00","description":"This article was reposted here after I saw it on http://riaoo.com/?p=1658; the original content comes from http://blogs.adobe.com/xwlin/2010/04/flash_player_101_-_adobe_max_2009.html and http://blogs.adobe.com/xwlin/2010/04/flash_player_101_-_adobe_max_2009_1.html\nSpeaker: Lee Thomason (lthomaso@adobe.com)  Translator: Lin Xiaowei (xwlin@adobe.com)\nPrefaceTime: the 21st of this month. Location: Beijing International Convention Center. Adobe is about to hold a two-day Flash Platform technology summit. I’ll have the honor of joining Ely Greenfield as co-speaker for the &lt;&gt; session, handling both the speaking and the translation. Ely Greenfield is a Senior Principal Scientist in the Apollo Integrated Runtime group, and he gave a superb talk on this topic at Adobe MAX 2007. I googled up a comment from a guy who attended the 2007 MAX conference about Ely himself and his talk: “I think Ely’s topic (Flash Player Internals) was the best of all the topics at MAX…” “Ely is that legendary guy who wrote most of the Flex Charting Framework in three days with his eyes closed”…\nThe 2009 Adobe MAX still has a Flash Player Internals session, but the speaker is Lee Thomason (another hardcore veteran — Flash Player architect, nicknamed Player Guy, said to be the number one Flash Player guy). This is a very in-depth topic, and the talk moves fast: in one hour he covers as many aspects of the player architecture as he possibly can. Here I’ve summarized and translated the gist of his talk for your reference.","headline":"Internal mechanisms of Flash Player 10.1","mainEntityOfPage":{"@type":"WebPage","@id":"https://flashj.cn/en/flash-player-10-1-adobe-max.html"},"publisher":{"@type":"Organization","name":"Mousebomb","sameAs":[],"image":"https://cdn.mousebomb.org/blog/avatar.png","logo":{"@type":"ImageObject","url":"https://cdn.mousebomb.org/blog/avatar.png"}},"url":"https://flashj.cn/en/flash-player-10-1-adobe-max.html","keywords":"flash, ria, adobe, flashplayer, Internals","thumbnailUrl":"https://cdn.mousebomb.org/blog/wp/wp-content/uploads/2010/04/elasticracetrackexport_thumb.png","image":["https://cdn.mousebomb.org/blog/wp/wp-content/uploads/2010/04/elasticracetrackexport_thumb.png"]}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","author":{"@type":"Person","name":"Mousebomb","sameAs":[],"image":"https://cdn.mousebomb.org/blog/avatar.png"},"dateCreated":"2010-04-21T15:03:20+08:00","dateModified":"2010-04-21T15:03:20+08:00","datePublished":"2010-04-21T15:03:20+08:00","description":"This article was reposted here after I saw it on http://riaoo.com/?p=1658; the original content comes from http://blogs.adobe.com/xwlin/2010/04/flash_player_101_-_adobe_max_2009.html and http://blogs.adobe.com/xwlin/2010/04/flash_player_101_-_adobe_max_2009_1.html\nSpeaker: Lee Thomason (lthomaso@adobe.com)  Translator: Lin Xiaowei (xwlin@adobe.com)\nPrefaceTime: the 21st of this month. Location: Beijing International Convention Center. Adobe is about to hold a two-day Flash Platform technology summit. I’ll have the honor of joining Ely Greenfield as co-speaker for the &lt;&gt; session, handling both the speaking and the translation. Ely Greenfield is a Senior Principal Scientist in the Apollo Integrated Runtime group, and he gave a superb talk on this topic at Adobe MAX 2007. I googled up a comment from a guy who attended the 2007 MAX conference about Ely himself and his talk: “I think Ely’s topic (Flash Player Internals) was the best of all the topics at MAX…” “Ely is that legendary guy who wrote most of the Flex Charting Framework in three days with his eyes closed”…\nThe 2009 Adobe MAX still has a Flash Player Internals session, but the speaker is Lee Thomason (another hardcore veteran — Flash Player architect, nicknamed Player Guy, said to be the number one Flash Player guy). This is a very in-depth topic, and the talk moves fast: in one hour he covers as many aspects of the player architecture as he possibly can. Here I’ve summarized and translated the gist of his talk for your reference.","headline":"Internal mechanisms of Flash Player 10.1","mainEntityOfPage":{"@type":"WebPage","@id":"https://flashj.cn/en/flash-player-10-1-adobe-max.html"},"publisher":{"@type":"Organization","name":"Mousebomb","sameAs":[],"image":"https://cdn.mousebomb.org/blog/avatar.png","logo":{"@type":"ImageObject","url":"https://cdn.mousebomb.org/blog/avatar.png"}},"url":"https://flashj.cn/en/flash-player-10-1-adobe-max.html","keywords":"ria, flash, adobe, flashplayer, Internals","thumbnailUrl":"https://cdn.mousebomb.org/blog/wp/wp-content/uploads/2010/04/elasticracetrackexport_thumb.png","image":["https://cdn.mousebomb.org/blog/wp/wp-content/uploads/2010/04/elasticracetrackexport_thumb.png"]}</script>
   <link rel="icon" href="/favicon.ico" sizes="any">
 <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png">
 <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
@@ -696,7 +696,7 @@ background:var(--block);color:var(--text-p1)}
     
     <div class="top bread-nav footnote"><div class="top-row"><div class="left" id="breadcrumb"><a class="cap breadcrumb" href="/en/">Home</a>
 <span class="sep"></span><a class="cap breadcrumb" href="/en/">Blog</a><span class="sep"></span><a class="cap breadcrumb-link" href="/en/categories/Flash/">Flash</a>
-</div><div class="right"><span class="cap reading">1976 words · 7 min read</span><span class="cap ai-label" style="color:#03a9f4"><svg class="icon" data-icon="default:shield-user" aria-hidden="true"></svg>Written entirely by a human</span></div></div><div class="meta-row">
+</div><div class="right"><span class="cap reading">1976 words · 7 min read</span><span class="cap ai-label" tabindex="0" style="color:#03a9f4"><svg class="icon" data-icon="default:shield-user" aria-hidden="true"></svg>Human-written<span class="ai-label-tip" role="tooltip">Written entirely by a human</span></span></div></div><div class="meta-row">
 <div class="flex-row" id="post-meta"><span class="text created">Posted on: <time datetime="2010-04-21T07:03:20.000Z">2010-04-21</time></span><span class="sep updated"></span><span class="text updated">Updated on: <time datetime="2010-04-21T07:03:20.000Z">2010-04-21</time></span></div>
 </div></div>
     
@@ -711,7 +711,7 @@ background:var(--block);color:var(--text-p1)}
   </div>
   </div></div>
 <article class="md-text content slide-up"><p>This article was reposted here after I saw it on <a target="_blank" rel="noopener" href="http://riaoo.com/?p=1658" title="http:&#x2F;&#x2F;riaoo.com&#x2F;?p&#x3D;1658">http://riaoo.com/?p=1658</a>; the original content comes from <a target="_blank" rel="noopener" href="http://blogs.adobe.com/xwlin/2010/04/flash_player_101_-_adobe_max_2009.html">http://blogs.adobe.com/xwlin/2010/04/flash_player_101_-_adobe_max_2009.html</a> and <a target="_blank" rel="noopener" href="http://blogs.adobe.com/xwlin/2010/04/flash_player_101_-_adobe_max_2009_1.html">http://blogs.adobe.com/xwlin/2010/04/flash_player_101_-_adobe_max_2009_1.html</a></p>
-<p>Speaker: Lee Thomason (<a href="mailto:&#x6c;&#x74;&#104;&#111;&#x6d;&#97;&#115;&#x6f;&#64;&#97;&#100;&#111;&#98;&#101;&#46;&#x63;&#111;&#109;">lthomaso@adobe.com</a>)  Translator: Lin Xiaowei (<a href="mailto:&#x78;&#119;&#x6c;&#x69;&#x6e;&#x40;&#97;&#100;&#111;&#x62;&#101;&#x2e;&#99;&#x6f;&#x6d;">xwlin@adobe.com</a>)</p>
+<p>Speaker: Lee Thomason (<a href="mailto:&#x6c;&#x74;&#x68;&#x6f;&#109;&#97;&#115;&#x6f;&#x40;&#x61;&#x64;&#111;&#x62;&#101;&#46;&#x63;&#111;&#x6d;">lthomaso@adobe.com</a>)  Translator: Lin Xiaowei (<a href="mailto:&#x78;&#x77;&#x6c;&#x69;&#x6e;&#64;&#97;&#x64;&#x6f;&#98;&#101;&#46;&#x63;&#111;&#x6d;">xwlin@adobe.com</a>)</p>
 <h4 id="Preface"><a href="#Preface" class="headerlink" title="Preface"></a>Preface</h4><p>Time: the 21st of this month. Location: Beijing International Convention Center. Adobe is about to hold a two-day Flash Platform technology summit. I’ll have the honor of joining Ely Greenfield as co-speaker for the &lt;<Flash Player Internals>&gt; session, handling both the speaking and the translation. Ely Greenfield is a Senior Principal Scientist in the Apollo Integrated Runtime group, and he gave a superb talk on this topic at Adobe MAX 2007. I googled up a <a target="_blank" rel="noopener" href="http://dougmccune.com/blog/2007/10/19/my-writeup-of-ely-greenfields-max-session/">comment</a> from a guy who attended the 2007 MAX conference about Ely himself and his talk: “I think Ely’s topic (Flash Player Internals) was the best of all the topics at MAX…” “Ely is that legendary guy who wrote most of the Flex Charting Framework in three days with his eyes closed”…</p>
 <p>The 2009 Adobe MAX still has a Flash Player Internals session, but the speaker is Lee Thomason (another hardcore veteran — Flash Player architect, nicknamed Player Guy, said to be the number one Flash Player guy). This is a very in-depth topic, and the talk moves fast: in one hour he covers as many aspects of the player architecture as he possibly can. Here I’ve summarized and translated the gist of his talk for your reference.</p>
 <span id="more"></span>
@@ -752,7 +752,7 @@ background:var(--block);color:var(--text-p1)}
 
 <div class="mb-ideas-root" hidden data-post-key="flash-player-10-1-adobe-max" data-post-title="Internal mechanisms of Flash Player 10.1" data-lang="en" data-api-base="https://mousebomb.org/api"></div></article>
 
-<div class="article-tags slide-up"><a class="tag" href="/en/tags/flash/"><svg class="icon" data-icon="default:hashtag" aria-hidden="true"></svg>flash</a><a class="tag" href="/en/tags/ria/"><svg class="icon" data-icon="default:hashtag" aria-hidden="true"></svg>ria</a><a class="tag" href="/en/tags/adobe/"><svg class="icon" data-icon="default:hashtag" aria-hidden="true"></svg>adobe</a><a class="tag" href="/en/tags/flashplayer/"><svg class="icon" data-icon="default:hashtag" aria-hidden="true"></svg>flashplayer</a><a class="tag" href="/en/tags/Internals/"><svg class="icon" data-icon="default:hashtag" aria-hidden="true"></svg>Internals</a></div>
+<div class="article-tags slide-up"><a class="tag" href="/en/tags/ria/"><svg class="icon" data-icon="default:hashtag" aria-hidden="true"></svg>ria</a><a class="tag" href="/en/tags/flash/"><svg class="icon" data-icon="default:hashtag" aria-hidden="true"></svg>flash</a><a class="tag" href="/en/tags/adobe/"><svg class="icon" data-icon="default:hashtag" aria-hidden="true"></svg>adobe</a><a class="tag" href="/en/tags/flashplayer/"><svg class="icon" data-icon="default:hashtag" aria-hidden="true"></svg>flashplayer</a><a class="tag" href="/en/tags/Internals/"><svg class="icon" data-icon="default:hashtag" aria-hidden="true"></svg>Internals</a></div>
 
 <div class="article-footer slide-up">
     <section id="license">
@@ -772,8 +772,7 @@ background:var(--block);color:var(--text-p1)}
     </section>
     <section class='body'>
     <div class="related-posts"><a class="item" href="&#x2F;en&#x2F;actionscript-for-multiplayer-games-and-virtual-worlds.html" title="ActionScript for Multiplayer Games and Virtual Worlds[Download]"><span class="title">ActionScript for Multiplayer Games and Virtual Worlds[Download]</span><span class="excerpt">ActionScript for Multiplayer Games and Virtual Worlds Book Overview
-The demand for multiplayer games and virtual worl...</span></a><a class="item" href="&#x2F;en&#x2F;adobe-rtmp.html" title="Adobe makes the RTMP protocol public"><span class="title">Adobe makes the RTMP protocol public</span></a><a class="item" href="&#x2F;en&#x2F;adobe-cs5-download.html" title="Adobe CS5 suite download links are available now"><span class="title">Adobe CS5 suite download links are available now</span><span class="excerpt">51AS’s CS5 download page: http:&#x2F;&#x2F;www.51as.com&#x2F;as3&#x2F;as3-268.html
-This post is a personal collection and will be updated...</span></a><a class="item" href="&#x2F;en&#x2F;air-app-description-file.html" title="A Detailed Guide to the AIR Application Descriptor File"><span class="title">A Detailed Guide to the AIR Application Descriptor File</span><span class="excerpt">The AIR application descriptor file is an XML file that sets the basic properties of an AIR application. When develop...</span></a><a class="item" href="&#x2F;en&#x2F;2011-3-27天地行北京站.html" title="2011.3.27 Tiandixing Beijing Stop"><span class="title">2011.3.27 Tiandixing Beijing Stop</span><span class="excerpt">Latest Events2011 RIA Tian Di Xing Beijing City Elite Forum
+The demand for multiplayer games and virtual worl...</span></a><a class="item" href="&#x2F;en&#x2F;adobe-rtmp.html" title="Adobe makes the RTMP protocol public"><span class="title">Adobe makes the RTMP protocol public</span></a><a class="item" href="&#x2F;en&#x2F;air-app-description-file.html" title="A Detailed Guide to the AIR Application Descriptor File"><span class="title">A Detailed Guide to the AIR Application Descriptor File</span><span class="excerpt">The AIR application descriptor file is an XML file that sets the basic properties of an AIR application. When develop...</span></a><a class="item" href="&#x2F;en&#x2F;air-come-to-dock-taskbar-src.html" title="Sharing Practical Code for Minimizing an AIR App to the System Tray (Windows)"><span class="title">Sharing Practical Code for Minimizing an AIR App to the System Tray (Windows)</span><span class="excerpt">Fanfou 1.7 released, sharing part of the code for the newly added minimize-to-system-tray feature:</span></a><a class="item" href="&#x2F;en&#x2F;2011-3-27天地行北京站.html" title="2011.3.27 Tiandixing Beijing Stop"><span class="title">2011.3.27 Tiandixing Beijing Stop</span><span class="excerpt">Latest Events2011 RIA Tian Di Xing Beijing City Elite Forum
 Event Time: 2011.3.27
 Registration Period: 2011.3.7-2011....</span></a></div></section></div>
 
@@ -801,7 +800,7 @@ Registration Period: 2011.3.7-2011....</span></a></div></section></div>
 
 
 
-<footer class="page-footer slide-up footnote"><hr><div class="text"><p>Built by <a href="/">Mousebomb</a> with the <a target="_blank" rel="noopener" href="https://github.com/mousebomb/mousebomb-hexo-blog/tree/main/themes/flashj">FlashJ 1.0.2</a> theme, derived from <a target="_blank" rel="noopener" href="https://github.com/xaoxuu/hexo-theme-stellar">Stellar</a>.<br>Unless stated otherwise, all posts here are licensed under <a target="_blank" rel="noopener" href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0</a> — please credit the source when reposting.<br>Language &#x2F; 语言: <a class="mb-lang-foot" href="/" hreflang="zh-CN" lang="zh-CN">简体中文</a> · <a href="/en/atom.xml">RSS Feed</a><br><span id="busuanzi_container_site_pv">Total visits <span id="busuanzi_value_site_pv"></span></span> <a target="_blank" rel="noopener" href="http://beian.miit.gov.cn/">粤ICP备16007529号-2</a></p>
+<footer class="page-footer slide-up footnote"><hr><div class="text"><p>Built by <a href="/">Mousebomb</a> with the <a target="_blank" rel="noopener" href="https://github.com/mousebomb/mousebomb-hexo-blog/tree/main/themes/flashj">FlashJ 1.0.5</a> theme, derived from <a target="_blank" rel="noopener" href="https://github.com/xaoxuu/hexo-theme-stellar">Stellar</a>.<br>Unless stated otherwise, all posts here are licensed under <a target="_blank" rel="noopener" href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0</a> — please credit the source when reposting.<br>Language &#x2F; 语言: <a class="mb-lang-foot" href="/" hreflang="zh-CN" lang="zh-CN">简体中文</a> · <a href="/en/atom.xml">RSS Feed</a><br><span id="busuanzi_container_site_pv">Total visits <span id="busuanzi_value_site_pv"></span></span> <a target="_blank" rel="noopener" href="http://beian.miit.gov.cn/">粤ICP备16007529号-2</a></p>
 <script async src="//busuanzi.ibruce.info/busuanzi/2.3/busuanzi.pure.mini.js"></script>
 <script defer src="https://mousebomb.org/api/stats/t.js"></script>
 </div></footer>
@@ -1251,7 +1250,7 @@ Registration Period: 2011.3.7-2011....</span></a></div></section></div>
     var s = document.createElement('script');
     // 用 setAttribute 赋值 src，避免被基于 `s.src = "..."` 的正则
     // （图片懒加载 / 脚本延迟优化器）误改写
-    s.setAttribute('src', '/en/js/utils.js?v=1.0.2');
+    s.setAttribute('src', '/en/js/utils.js?v=1.0.5');
     s.async = false;
     s.onerror = function () {
       console.error('[Stellar] 无法加载 /js/utils.js，已启用内容兜底显示（sr-fallback）');
@@ -1263,20 +1262,21 @@ Registration Period: 2011.3.7-2011....</span></a></div></section></div>
 
 
 <!-- core: utils 必须同步加载（页尾内联插件片段在解析期即调用 utils.initPlugin） -->
-<script src="/en/js/utils.js?v=1.0.2"></script>
+<script src="/en/js/utils.js?v=1.0.5"></script>
 <script>
   // 解析期检测 utils 是否已就绪；未就绪时同步补载，
   // 保证「utils 先于页尾插件片段定义」的不变量。
   if (typeof utils === 'undefined') {
-    document.write('<script src="/en/js/utils.js?v=1.0.2"><\/script>');
+    document.write('<script src="/en/js/utils.js?v=1.0.5"><\/script>');
   }
 </script>
-<script defer src="/en/js/stellar-icons.js?v=1.0.2"></script>
+<script defer src="/en/js/stellar-icons.js?v=1.0.5"></script>
 <!-- 非首屏图标异步加载：占位符替换依赖构建期生成的 js/icons/{ns}.json -->
-<script defer src="/en/js/icons.js?v=1.0.2" data-version="1.0.2"></script>
-<script defer src="/en/js/plugins/dropdown.js?v=1.0.2"></script>
-<script src="/en/js/main.js?v=1.0.2" defer></script>
-<script defer src="/en/js/theme.js?v=1.0.2"></script>
+<script defer src="/en/js/icons.js?v=1.0.5" data-version="1.0.5"></script>
+<script defer src="/en/js/plugins/dropdown.js?v=1.0.5"></script>
+<script src="/en/js/main.js?v=1.0.5" defer></script>
+<script defer src="/en/js/theme.js?v=1.0.5"></script>
+<script defer src="/en/js/ai-label.js?v=1.0.5"></script>
 
 
 
@@ -1381,7 +1381,7 @@ Registration Period: 2011.3.7-2011....</span></a></div></section></div>
 
 
 
-<script defer src="/en/js/services.js?v=1.0.2"></script>
+<script defer src="/en/js/services.js?v=1.0.5"></script>
 <script>
   // 防御：bootstrap 被第三方优化器改写/移除导致 window.stellar.initPlugin 缺失时，
   // 在此补一个等价注册点：utils 就绪时直接委托，未就绪时入队，utils 加载后自动补跑。
@@ -1459,7 +1459,7 @@ Registration Period: 2011.3.7-2011....</span></a></div></section></div>
     }
   }
   if (needFancybox) {
-    utils.css(`/en/css/plugins/fancybox.css?v=1.0.2`);
+    utils.css(`/en/css/plugins/fancybox.css?v=1.0.5`);
     utils.css(ctx.fancybox.css);
     utils.js(ctx.fancybox.js, { defer: true }).then(function () {
       if (isGlobal) {
@@ -1482,7 +1482,7 @@ Registration Period: 2011.3.7-2011....</span></a></div></section></div>
   stellar.initPlugin(() => {
     const swiper_api = document.getElementById('swiper-api');
     if (swiper_api != undefined) {
-      utils.css(`/en/css/plugins/swiper.css?v=1.0.2`);
+      utils.css(`/en/css/plugins/swiper.css?v=1.0.5`);
       utils.css(`https://unpkg.com/swiper@10.3/swiper-bundle.min.css`);
       utils.js(`https://unpkg.com/swiper@10.3/swiper-bundle.min.js`, { defer: true }).then(function () {
         const effect = swiper_api.getAttribute('effect') || '';

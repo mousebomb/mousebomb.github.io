@@ -3116,11 +3116,60 @@ div.toast.show {
   gap: 4px;
   padding: 4px;
   white-space: nowrap;
+  cursor: help;
 }
 .ai-label svg {
   height: 1em;
   width: auto;
   transform: scale(1.25);
+}
+.ai-label:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+.ai-label-tip {
+  position: fixed;
+  top: 0;
+  left: 0;
+  display: block;
+  width: max-content;
+  max-width: 18rem;
+  padding: 0.35rem 0.7rem;
+  border-radius: 12px;
+  corner-shape: superellipse(1.25);
+  background: #fff;
+  color: #1f2430;
+  border: 1px solid rgba(0,0,0,0.12);
+  box-shadow: 0 0.25rem 1rem rgba(0,0,0,0.18);
+  text-shadow: none;
+  font-size: calc(var(--fs-content-base) - 2px);
+  font-weight: 500;
+  line-height: 1.5;
+  letter-spacing: normal;
+  text-align: left;
+  white-space: normal;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.2s ease;
+  z-index: 9999;
+}
+:root[data-theme="dark"] .ai-label-tip {
+  background: #242a33;
+  color: #f0f3f7;
+  border-color: rgba(255,255,255,0.18);
+  box-shadow: 0 0.25rem 1rem rgba(0,0,0,0.45);
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme]) .ai-label-tip {
+    background: #242a33;
+    color: #f0f3f7;
+    border-color: rgba(255,255,255,0.18);
+    box-shadow: 0 0.25rem 1rem rgba(0,0,0,0.45);
+  }
+}
+.ai-label-tip.is-visible {
+  opacity: 1;
 }
 .bread-nav .ghrepo {
   font-size: calc(var(--fs-content-base) - 3px);

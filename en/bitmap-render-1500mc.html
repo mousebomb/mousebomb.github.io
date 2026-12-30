@@ -3,7 +3,7 @@
 
 <head>
   <meta charset="utf-8">
-  <meta name="hexo-theme" content="https://github.com/mousebomb/mousebomb-hexo-blog/tree/main/themes/flashj" theme-name="FlashJ" theme-version="1.0.2">
+  <meta name="hexo-theme" content="https://github.com/mousebomb/mousebomb-hexo-blog/tree/main/themes/flashj" theme-name="FlashJ" theme-version="1.0.5">
   
   
   <meta name="generator" content="Hexo 7.3.0">
@@ -30,8 +30,8 @@
 <meta property="article:published_time" content="2010-06-22T11:54:08.000Z">
 <meta property="article:modified_time" content="2010-06-22T11:54:08.000Z">
 <meta property="article:author" content="Mousebomb">
-<meta property="article:tag" content="flash">
 <meta property="article:tag" content="as3">
+<meta property="article:tag" content="flash">
 <meta property="article:tag" content="flashplayer">
 <meta property="article:tag" content="Optimization">
 <meta property="article:tag" content="Bitmap engine">
@@ -41,7 +41,7 @@
 <meta name="twitter:creator" content="@mousebomb"><meta name="twitter:title" content="Wrote up a bitmap cache rendering optimization">
   
   
-  <meta name="keywords" content="flash,as3,flashplayer,Optimization,Bitmap engine,Rendering">
+  <meta name="keywords" content="as3,flash,flashplayer,Optimization,Bitmap engine,Rendering">
 
   <!-- feed -->
   
@@ -54,15 +54,15 @@
     
   
 
-  <link rel="preload" href="/en/css/main.css?v=1.0.2" as="style">
-  <link rel="stylesheet" href="/en/css/main.css?v=1.0.2">
+  <link rel="preload" href="/en/css/main.css?v=1.0.5" as="style">
+  <link rel="stylesheet" href="/en/css/main.css?v=1.0.5">
 
 
   
 
   
 
-  <script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","author":{"@type":"Person","name":"Mousebomb","sameAs":[],"image":"https://cdn.mousebomb.org/blog/avatar.png"},"dateCreated":"2010-06-22T19:54:08+08:00","dateModified":"2010-06-22T19:54:08+08:00","datePublished":"2010-06-22T19:54:08+08:00","description":"Since the project needs to render a large number of characters on the same screen, I needed to improve Flash Player’s rendering performance. This afternoon I ran a rendering performance test and polished up the bitmap optimization library I wrote last year.\nScreen size 2880*2880500 vector character animation MCs (nested 2 levels deep), looping playbackNone of them removeChild off-screen regionsAll tests run with the Flash Player SA 10.0 debug build\n\nNo optimization, straight addChild fps&#x3D;4, CPU maxed out, memory 18M~29M\nAdded cacheAsBitmap FPS&#x3D;1, CPU maxed out, memory 156~196M, memory keeps fluctuating\n","headline":"Wrote up a bitmap cache rendering optimization","mainEntityOfPage":{"@type":"WebPage","@id":"https://flashj.cn/en/bitmap-render-1500mc.html"},"publisher":{"@type":"Organization","name":"Mousebomb","sameAs":[],"image":"https://cdn.mousebomb.org/blog/avatar.png","logo":{"@type":"ImageObject","url":"https://cdn.mousebomb.org/blog/avatar.png"}},"url":"https://flashj.cn/en/bitmap-render-1500mc.html","keywords":"flash, as3, flashplayer, Optimization, Bitmap engine, Rendering","thumbnailUrl":"https://cdn.mousebomb.org/blog/auto/cover-A-tech-azure.webp","image":["https://cdn.mousebomb.org/blog/auto/cover-A-tech-azure.webp"]}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","author":{"@type":"Person","name":"Mousebomb","sameAs":[],"image":"https://cdn.mousebomb.org/blog/avatar.png"},"dateCreated":"2010-06-22T19:54:08+08:00","dateModified":"2010-06-22T19:54:08+08:00","datePublished":"2010-06-22T19:54:08+08:00","description":"Since the project needs to render a large number of characters on the same screen, I needed to improve Flash Player’s rendering performance. This afternoon I ran a rendering performance test and polished up the bitmap optimization library I wrote last year.\nScreen size 2880*2880500 vector character animation MCs (nested 2 levels deep), looping playbackNone of them removeChild off-screen regionsAll tests run with the Flash Player SA 10.0 debug build\n\nNo optimization, straight addChild fps&#x3D;4, CPU maxed out, memory 18M~29M\nAdded cacheAsBitmap FPS&#x3D;1, CPU maxed out, memory 156~196M, memory keeps fluctuating\n","headline":"Wrote up a bitmap cache rendering optimization","mainEntityOfPage":{"@type":"WebPage","@id":"https://flashj.cn/en/bitmap-render-1500mc.html"},"publisher":{"@type":"Organization","name":"Mousebomb","sameAs":[],"image":"https://cdn.mousebomb.org/blog/avatar.png","logo":{"@type":"ImageObject","url":"https://cdn.mousebomb.org/blog/avatar.png"}},"url":"https://flashj.cn/en/bitmap-render-1500mc.html","keywords":"as3, flash, flashplayer, Optimization, Bitmap engine, Rendering","thumbnailUrl":"https://cdn.mousebomb.org/blog/auto/cover-A-tech-azure.webp","image":["https://cdn.mousebomb.org/blog/auto/cover-A-tech-azure.webp"]}</script>
   <link rel="icon" href="/favicon.ico" sizes="any">
 <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png">
 <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
@@ -697,7 +697,7 @@ background:var(--block);color:var(--text-p1)}
     
     <div class="top bread-nav footnote"><div class="top-row"><div class="left" id="breadcrumb"><a class="cap breadcrumb" href="/en/">Home</a>
 <span class="sep"></span><a class="cap breadcrumb" href="/en/">Blog</a><span class="sep"></span><a class="cap breadcrumb-link" href="/en/categories/Flash/">Flash</a>
-</div><div class="right"><span class="cap reading">630 words · 3 min read</span><span class="cap ai-label" style="color:#03a9f4"><svg class="icon" data-icon="default:shield-user" aria-hidden="true"></svg>Written entirely by a human</span></div></div><div class="meta-row">
+</div><div class="right"><span class="cap reading">630 words · 3 min read</span><span class="cap ai-label" tabindex="0" style="color:#03a9f4"><svg class="icon" data-icon="default:shield-user" aria-hidden="true"></svg>Human-written<span class="ai-label-tip" role="tooltip">Written entirely by a human</span></span></div></div><div class="meta-row">
 <div class="flex-row" id="post-meta"><span class="text created">Posted on: <time datetime="2010-06-22T11:54:08.000Z">2010-06-22</time></span><span class="sep updated"></span><span class="text updated">Updated on: <time datetime="2010-06-22T11:54:08.000Z">2010-06-22</time></span></div>
 </div></div>
     
@@ -746,7 +746,7 @@ background:var(--block);color:var(--text-p1)}
 <p><strong>Document Class :</strong></p>
 <p>package<br>{<br>import org.mousebomb.Math.MousebombMath;<br>import org.mousebomb.bmpdisplay.Animation;<br>import org.mousebomb.bmpdisplay.BmdObject;<br>import org.mousebomb.bmpdisplay.BmdResourcePool;<br>import org.mousebomb.bmpdisplay.BmpDisplayObject;<br>import org.mousebomb.bmpdisplay.Image;<br>import org.mousebomb.utils.SystemStatus;</p>
 <p>import flash.display.Sprite;<br>import flash.display.StageAlign;</p>
-<p>&#x2F;**<br> * @author Mousebomb (<a href="mailto:&#109;&#x6f;&#117;&#115;&#101;&#98;&#x6f;&#x6d;&#x62;&#64;&#103;&#109;&#x61;&#105;&#108;&#x2e;&#99;&#111;&#109;">mousebomb@gmail.com</a>)<br> * @date 2010-6-21<br> *&#x2F;<br>public class BmdEngineMC extends Sprite<br>{<br>&#x2F;**<br> * BMD conversion test<br> *&#x2F;</p>
+<p>&#x2F;**<br> * @author Mousebomb (<a href="mailto:&#x6d;&#111;&#117;&#x73;&#101;&#98;&#x6f;&#x6d;&#98;&#64;&#103;&#x6d;&#97;&#x69;&#108;&#46;&#x63;&#111;&#109;">mousebomb@gmail.com</a>)<br> * @date 2010-6-21<br> *&#x2F;<br>public class BmdEngineMC extends Sprite<br>{<br>&#x2F;**<br> * BMD conversion test<br> *&#x2F;</p>
 <p>private var bmdStage : BmpDisplayObject;<br>private var bmdRoot : Image; </p>
 <p>public function BmdEngineMC()<br>{<br>bmdRoot &#x3D; new Image(800, 600);<br>bmdStage &#x3D; new BmpDisplayObject(bmdRoot);<br>&#x2F;&#x2F;Create the bitmap sequence<br>var src : MovieClip &#x3D; new RoleD();<br>BmdResourcePool.getInstance().regResource(“roleD”, src);<br>addChild(bmdStage);</p>
 <p>for (var i : int &#x3D; 0;i &lt; 1500;i++)<br>{<br>var bmdChild : BmdObject &#x3D; BmdResourcePool.getInstance().getNewResource(“roleD”);<br>(bmdChild as Animation).play();<br>bmdChild.x &#x3D; MousebombMath.randomFromRange(20, 600);<br>bmdChild.y &#x3D; MousebombMath.randomFromRange(20, 550);<br>bmdRoot.addChild(bmdChild);<br>}<br>&#x2F;&#x2F;Start rendering<br>bmdStage.renderEnterFrame &#x3D; true;<br>this.stage.align &#x3D; StageAlign.TOP_LEFT;<br>addChild(SystemStatus.getInstance());<br>}<br>}<br>}</p>
@@ -754,7 +754,7 @@ background:var(--block);color:var(--text-p1)}
 
 <div class="mb-ideas-root" hidden data-post-key="bitmap-render-1500mc" data-post-title="Wrote up a bitmap cache rendering optimization" data-lang="en" data-api-base="https://mousebomb.org/api"></div></article>
 
-<div class="article-tags slide-up"><a class="tag" href="/en/tags/flash/"><svg class="icon" data-icon="default:hashtag" aria-hidden="true"></svg>flash</a><a class="tag" href="/en/tags/as3/"><svg class="icon" data-icon="default:hashtag" aria-hidden="true"></svg>as3</a><a class="tag" href="/en/tags/flashplayer/"><svg class="icon" data-icon="default:hashtag" aria-hidden="true"></svg>flashplayer</a><a class="tag" href="/en/tags/Optimization/"><svg class="icon" data-icon="default:hashtag" aria-hidden="true"></svg>Optimization</a><a class="tag" href="/en/tags/Bitmap-engine/"><svg class="icon" data-icon="default:hashtag" aria-hidden="true"></svg>Bitmap engine</a><a class="tag" href="/en/tags/Rendering/"><svg class="icon" data-icon="default:hashtag" aria-hidden="true"></svg>Rendering</a></div>
+<div class="article-tags slide-up"><a class="tag" href="/en/tags/as3/"><svg class="icon" data-icon="default:hashtag" aria-hidden="true"></svg>as3</a><a class="tag" href="/en/tags/flash/"><svg class="icon" data-icon="default:hashtag" aria-hidden="true"></svg>flash</a><a class="tag" href="/en/tags/flashplayer/"><svg class="icon" data-icon="default:hashtag" aria-hidden="true"></svg>flashplayer</a><a class="tag" href="/en/tags/Optimization/"><svg class="icon" data-icon="default:hashtag" aria-hidden="true"></svg>Optimization</a><a class="tag" href="/en/tags/Bitmap-engine/"><svg class="icon" data-icon="default:hashtag" aria-hidden="true"></svg>Bitmap engine</a><a class="tag" href="/en/tags/Rendering/"><svg class="icon" data-icon="default:hashtag" aria-hidden="true"></svg>Rendering</a></div>
 
 <div class="article-footer slide-up">
     <section id="license">
@@ -773,10 +773,10 @@ background:var(--block);color:var(--text-p1)}
       <div class='title cap theme'>Related Posts</div>
     </section>
     <section class='body'>
-    <div class="related-posts"><a class="item" href="&#x2F;en&#x2F;actionscript-for-multiplayer-games-and-virtual-worlds.html" title="ActionScript for Multiplayer Games and Virtual Worlds[Download]"><span class="title">ActionScript for Multiplayer Games and Virtual Worlds[Download]</span><span class="excerpt">ActionScript for Multiplayer Games and Virtual Worlds Book Overview
+    <div class="related-posts"><a class="item" href="&#x2F;en&#x2F;addeventlistener-with-arg.html" title="Passing parameters to addEventListener event listeners"><span class="title">Passing parameters to addEventListener event listeners</span><span class="excerpt">In AS3, an addEventListener listener automatically passes an event object argument to the handler function, but it ca...</span></a><a class="item" href="&#x2F;en&#x2F;actionscript-for-multiplayer-games-and-virtual-worlds.html" title="ActionScript for Multiplayer Games and Virtual Worlds[Download]"><span class="title">ActionScript for Multiplayer Games and Virtual Worlds[Download]</span><span class="excerpt">ActionScript for Multiplayer Games and Virtual Worlds Book Overview
 The demand for multiplayer games and virtual worl...</span></a><a class="item" href="&#x2F;en&#x2F;adobe-air-15-cookbook.html" title="Adobe AIR 1.5 Cookbook!"><span class="title">Adobe AIR 1.5 Cookbook!</span><span class="excerpt">The Adobe AIR 1.5 Cookbook is out.
 
-In addition to AIR 1.5 being released today, the Adobe AIR 1.5 Cookbook is also b...</span></a><a class="item" href="&#x2F;en&#x2F;addeventlistener-with-arg.html" title="Passing parameters to addEventListener event listeners"><span class="title">Passing parameters to addEventListener event listeners</span><span class="excerpt">In AS3, an addEventListener listener automatically passes an event object argument to the handler function, but it ca...</span></a><a class="item" href="&#x2F;en&#x2F;air-come-to-dock-taskbar-src.html" title="Sharing Practical Code for Minimizing an AIR App to the System Tray (Windows)"><span class="title">Sharing Practical Code for Minimizing an AIR App to the System Tray (Windows)</span><span class="excerpt">Fanfou 1.7 released, sharing part of the code for the newly added minimize-to-system-tray feature:</span></a><a class="item" href="&#x2F;en&#x2F;2011-3-27天地行北京站.html" title="2011.3.27 Tiandixing Beijing Stop"><span class="title">2011.3.27 Tiandixing Beijing Stop</span><span class="excerpt">Latest Events2011 RIA Tian Di Xing Beijing City Elite Forum
+In addition to AIR 1.5 being released today, the Adobe AIR 1.5 Cookbook is also b...</span></a><a class="item" href="&#x2F;en&#x2F;air-come-to-dock-taskbar-src.html" title="Sharing Practical Code for Minimizing an AIR App to the System Tray (Windows)"><span class="title">Sharing Practical Code for Minimizing an AIR App to the System Tray (Windows)</span><span class="excerpt">Fanfou 1.7 released, sharing part of the code for the newly added minimize-to-system-tray feature:</span></a><a class="item" href="&#x2F;en&#x2F;2011-3-27天地行北京站.html" title="2011.3.27 Tiandixing Beijing Stop"><span class="title">2011.3.27 Tiandixing Beijing Stop</span><span class="excerpt">Latest Events2011 RIA Tian Di Xing Beijing City Elite Forum
 Event Time: 2011.3.27
 Registration Period: 2011.3.7-2011....</span></a></div></section></div>
 
@@ -804,7 +804,7 @@ Registration Period: 2011.3.7-2011....</span></a></div></section></div>
 
 
 
-<footer class="page-footer slide-up footnote"><hr><div class="text"><p>Built by <a href="/">Mousebomb</a> with the <a target="_blank" rel="noopener" href="https://github.com/mousebomb/mousebomb-hexo-blog/tree/main/themes/flashj">FlashJ 1.0.2</a> theme, derived from <a target="_blank" rel="noopener" href="https://github.com/xaoxuu/hexo-theme-stellar">Stellar</a>.<br>Unless stated otherwise, all posts here are licensed under <a target="_blank" rel="noopener" href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0</a> — please credit the source when reposting.<br>Language &#x2F; 语言: <a class="mb-lang-foot" href="/" hreflang="zh-CN" lang="zh-CN">简体中文</a> · <a href="/en/atom.xml">RSS Feed</a><br><span id="busuanzi_container_site_pv">Total visits <span id="busuanzi_value_site_pv"></span></span> <a target="_blank" rel="noopener" href="http://beian.miit.gov.cn/">粤ICP备16007529号-2</a></p>
+<footer class="page-footer slide-up footnote"><hr><div class="text"><p>Built by <a href="/">Mousebomb</a> with the <a target="_blank" rel="noopener" href="https://github.com/mousebomb/mousebomb-hexo-blog/tree/main/themes/flashj">FlashJ 1.0.5</a> theme, derived from <a target="_blank" rel="noopener" href="https://github.com/xaoxuu/hexo-theme-stellar">Stellar</a>.<br>Unless stated otherwise, all posts here are licensed under <a target="_blank" rel="noopener" href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0</a> — please credit the source when reposting.<br>Language &#x2F; 语言: <a class="mb-lang-foot" href="/" hreflang="zh-CN" lang="zh-CN">简体中文</a> · <a href="/en/atom.xml">RSS Feed</a><br><span id="busuanzi_container_site_pv">Total visits <span id="busuanzi_value_site_pv"></span></span> <a target="_blank" rel="noopener" href="http://beian.miit.gov.cn/">粤ICP备16007529号-2</a></p>
 <script async src="//busuanzi.ibruce.info/busuanzi/2.3/busuanzi.pure.mini.js"></script>
 <script defer src="https://mousebomb.org/api/stats/t.js"></script>
 </div></footer>
@@ -1249,7 +1249,7 @@ Registration Period: 2011.3.7-2011....</span></a></div></section></div>
     var s = document.createElement('script');
     // 用 setAttribute 赋值 src，避免被基于 `s.src = "..."` 的正则
     // （图片懒加载 / 脚本延迟优化器）误改写
-    s.setAttribute('src', '/en/js/utils.js?v=1.0.2');
+    s.setAttribute('src', '/en/js/utils.js?v=1.0.5');
     s.async = false;
     s.onerror = function () {
       console.error('[Stellar] 无法加载 /js/utils.js，已启用内容兜底显示（sr-fallback）');
@@ -1261,20 +1261,21 @@ Registration Period: 2011.3.7-2011....</span></a></div></section></div>
 
 
 <!-- core: utils 必须同步加载（页尾内联插件片段在解析期即调用 utils.initPlugin） -->
-<script src="/en/js/utils.js?v=1.0.2"></script>
+<script src="/en/js/utils.js?v=1.0.5"></script>
 <script>
   // 解析期检测 utils 是否已就绪；未就绪时同步补载，
   // 保证「utils 先于页尾插件片段定义」的不变量。
   if (typeof utils === 'undefined') {
-    document.write('<script src="/en/js/utils.js?v=1.0.2"><\/script>');
+    document.write('<script src="/en/js/utils.js?v=1.0.5"><\/script>');
   }
 </script>
-<script defer src="/en/js/stellar-icons.js?v=1.0.2"></script>
+<script defer src="/en/js/stellar-icons.js?v=1.0.5"></script>
 <!-- 非首屏图标异步加载：占位符替换依赖构建期生成的 js/icons/{ns}.json -->
-<script defer src="/en/js/icons.js?v=1.0.2" data-version="1.0.2"></script>
-<script defer src="/en/js/plugins/dropdown.js?v=1.0.2"></script>
-<script src="/en/js/main.js?v=1.0.2" defer></script>
-<script defer src="/en/js/theme.js?v=1.0.2"></script>
+<script defer src="/en/js/icons.js?v=1.0.5" data-version="1.0.5"></script>
+<script defer src="/en/js/plugins/dropdown.js?v=1.0.5"></script>
+<script src="/en/js/main.js?v=1.0.5" defer></script>
+<script defer src="/en/js/theme.js?v=1.0.5"></script>
+<script defer src="/en/js/ai-label.js?v=1.0.5"></script>
 
 
 
@@ -1379,7 +1380,7 @@ Registration Period: 2011.3.7-2011....</span></a></div></section></div>
 
 
 
-<script defer src="/en/js/services.js?v=1.0.2"></script>
+<script defer src="/en/js/services.js?v=1.0.5"></script>
 <script>
   // 防御：bootstrap 被第三方优化器改写/移除导致 window.stellar.initPlugin 缺失时，
   // 在此补一个等价注册点：utils 就绪时直接委托，未就绪时入队，utils 加载后自动补跑。
@@ -1457,7 +1458,7 @@ Registration Period: 2011.3.7-2011....</span></a></div></section></div>
     }
   }
   if (needFancybox) {
-    utils.css(`/en/css/plugins/fancybox.css?v=1.0.2`);
+    utils.css(`/en/css/plugins/fancybox.css?v=1.0.5`);
     utils.css(ctx.fancybox.css);
     utils.js(ctx.fancybox.js, { defer: true }).then(function () {
       if (isGlobal) {
@@ -1480,7 +1481,7 @@ Registration Period: 2011.3.7-2011....</span></a></div></section></div>
   stellar.initPlugin(() => {
     const swiper_api = document.getElementById('swiper-api');
     if (swiper_api != undefined) {
-      utils.css(`/en/css/plugins/swiper.css?v=1.0.2`);
+      utils.css(`/en/css/plugins/swiper.css?v=1.0.5`);
       utils.css(`https://unpkg.com/swiper@10.3/swiper-bundle.min.css`);
       utils.js(`https://unpkg.com/swiper@10.3/swiper-bundle.min.js`, { defer: true }).then(function () {
         const effect = swiper_api.getAttribute('effect') || '';

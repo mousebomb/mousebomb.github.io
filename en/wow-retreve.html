@@ -3,7 +3,7 @@
 
 <head>
   <meta charset="utf-8">
-  <meta name="hexo-theme" content="https://github.com/mousebomb/mousebomb-hexo-blog/tree/main/themes/flashj" theme-name="FlashJ" theme-version="1.0.2">
+  <meta name="hexo-theme" content="https://github.com/mousebomb/mousebomb-hexo-blog/tree/main/themes/flashj" theme-name="FlashJ" theme-version="1.0.5">
   
   
   <meta name="generator" content="Hexo 7.3.0">
@@ -56,8 +56,8 @@
     
   
 
-  <link rel="preload" href="/en/css/main.css?v=1.0.2" as="style">
-  <link rel="stylesheet" href="/en/css/main.css?v=1.0.2">
+  <link rel="preload" href="/en/css/main.css?v=1.0.5" as="style">
+  <link rel="stylesheet" href="/en/css/main.css?v=1.0.5">
 
 
   
@@ -699,7 +699,7 @@ background:var(--block);color:var(--text-p1)}
     
     <div class="top bread-nav footnote"><div class="top-row"><div class="left" id="breadcrumb"><a class="cap breadcrumb" href="/en/">Home</a>
 <span class="sep"></span><a class="cap breadcrumb" href="/en/">Blog</a><span class="sep"></span><a class="cap breadcrumb-link" href="/en/categories/Video-Games/">Video Games</a>
-</div><div class="right"><span class="cap reading">2568 words · 9 min read</span><span class="cap ai-label" style="color:#03a9f4"><svg class="icon" data-icon="default:shield-user" aria-hidden="true"></svg>Written entirely by a human</span></div></div><div class="meta-row">
+</div><div class="right"><span class="cap reading">2568 words · 9 min read</span><span class="cap ai-label" tabindex="0" style="color:#03a9f4"><svg class="icon" data-icon="default:shield-user" aria-hidden="true"></svg>Human-written<span class="ai-label-tip" role="tooltip">Written entirely by a human</span></span></div></div><div class="meta-row">
 <div class="flex-row" id="post-meta"><span class="text created">Posted on: <time datetime="2009-06-14T04:50:18.000Z">2009-06-14</time></span><span class="sep updated"></span><span class="text updated">Updated on: <time datetime="2009-06-14T04:50:18.000Z">2009-06-14</time></span></div>
 </div></div>
     
@@ -825,7 +825,7 @@ EA - The Go...</span></a></div></section></div>
 
 
 
-<footer class="page-footer slide-up footnote"><hr><div class="text"><p>Built by <a href="/">Mousebomb</a> with the <a target="_blank" rel="noopener" href="https://github.com/mousebomb/mousebomb-hexo-blog/tree/main/themes/flashj">FlashJ 1.0.2</a> theme, derived from <a target="_blank" rel="noopener" href="https://github.com/xaoxuu/hexo-theme-stellar">Stellar</a>.<br>Unless stated otherwise, all posts here are licensed under <a target="_blank" rel="noopener" href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0</a> — please credit the source when reposting.<br>Language &#x2F; 语言: <a class="mb-lang-foot" href="/" hreflang="zh-CN" lang="zh-CN">简体中文</a> · <a href="/en/atom.xml">RSS Feed</a><br><span id="busuanzi_container_site_pv">Total visits <span id="busuanzi_value_site_pv"></span></span> <a target="_blank" rel="noopener" href="http://beian.miit.gov.cn/">粤ICP备16007529号-2</a></p>
+<footer class="page-footer slide-up footnote"><hr><div class="text"><p>Built by <a href="/">Mousebomb</a> with the <a target="_blank" rel="noopener" href="https://github.com/mousebomb/mousebomb-hexo-blog/tree/main/themes/flashj">FlashJ 1.0.5</a> theme, derived from <a target="_blank" rel="noopener" href="https://github.com/xaoxuu/hexo-theme-stellar">Stellar</a>.<br>Unless stated otherwise, all posts here are licensed under <a target="_blank" rel="noopener" href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0</a> — please credit the source when reposting.<br>Language &#x2F; 语言: <a class="mb-lang-foot" href="/" hreflang="zh-CN" lang="zh-CN">简体中文</a> · <a href="/en/atom.xml">RSS Feed</a><br><span id="busuanzi_container_site_pv">Total visits <span id="busuanzi_value_site_pv"></span></span> <a target="_blank" rel="noopener" href="http://beian.miit.gov.cn/">粤ICP备16007529号-2</a></p>
 <script async src="//busuanzi.ibruce.info/busuanzi/2.3/busuanzi.pure.mini.js"></script>
 <script defer src="https://mousebomb.org/api/stats/t.js"></script>
 </div></footer>
@@ -1270,7 +1270,7 @@ EA - The Go...</span></a></div></section></div>
     var s = document.createElement('script');
     // 用 setAttribute 赋值 src，避免被基于 `s.src = "..."` 的正则
     // （图片懒加载 / 脚本延迟优化器）误改写
-    s.setAttribute('src', '/en/js/utils.js?v=1.0.2');
+    s.setAttribute('src', '/en/js/utils.js?v=1.0.5');
     s.async = false;
     s.onerror = function () {
       console.error('[Stellar] 无法加载 /js/utils.js，已启用内容兜底显示（sr-fallback）');
@@ -1282,20 +1282,21 @@ EA - The Go...</span></a></div></section></div>
 
 
 <!-- core: utils 必须同步加载（页尾内联插件片段在解析期即调用 utils.initPlugin） -->
-<script src="/en/js/utils.js?v=1.0.2"></script>
+<script src="/en/js/utils.js?v=1.0.5"></script>
 <script>
   // 解析期检测 utils 是否已就绪；未就绪时同步补载，
   // 保证「utils 先于页尾插件片段定义」的不变量。
   if (typeof utils === 'undefined') {
-    document.write('<script src="/en/js/utils.js?v=1.0.2"><\/script>');
+    document.write('<script src="/en/js/utils.js?v=1.0.5"><\/script>');
   }
 </script>
-<script defer src="/en/js/stellar-icons.js?v=1.0.2"></script>
+<script defer src="/en/js/stellar-icons.js?v=1.0.5"></script>
 <!-- 非首屏图标异步加载：占位符替换依赖构建期生成的 js/icons/{ns}.json -->
-<script defer src="/en/js/icons.js?v=1.0.2" data-version="1.0.2"></script>
-<script defer src="/en/js/plugins/dropdown.js?v=1.0.2"></script>
-<script src="/en/js/main.js?v=1.0.2" defer></script>
-<script defer src="/en/js/theme.js?v=1.0.2"></script>
+<script defer src="/en/js/icons.js?v=1.0.5" data-version="1.0.5"></script>
+<script defer src="/en/js/plugins/dropdown.js?v=1.0.5"></script>
+<script src="/en/js/main.js?v=1.0.5" defer></script>
+<script defer src="/en/js/theme.js?v=1.0.5"></script>
+<script defer src="/en/js/ai-label.js?v=1.0.5"></script>
 
 
 
@@ -1400,7 +1401,7 @@ EA - The Go...</span></a></div></section></div>
 
 
 
-<script defer src="/en/js/services.js?v=1.0.2"></script>
+<script defer src="/en/js/services.js?v=1.0.5"></script>
 <script>
   // 防御：bootstrap 被第三方优化器改写/移除导致 window.stellar.initPlugin 缺失时，
   // 在此补一个等价注册点：utils 就绪时直接委托，未就绪时入队，utils 加载后自动补跑。
@@ -1478,7 +1479,7 @@ EA - The Go...</span></a></div></section></div>
     }
   }
   if (needFancybox) {
-    utils.css(`/en/css/plugins/fancybox.css?v=1.0.2`);
+    utils.css(`/en/css/plugins/fancybox.css?v=1.0.5`);
     utils.css(ctx.fancybox.css);
     utils.js(ctx.fancybox.js, { defer: true }).then(function () {
       if (isGlobal) {
@@ -1501,7 +1502,7 @@ EA - The Go...</span></a></div></section></div>
   stellar.initPlugin(() => {
     const swiper_api = document.getElementById('swiper-api');
     if (swiper_api != undefined) {
-      utils.css(`/en/css/plugins/swiper.css?v=1.0.2`);
+      utils.css(`/en/css/plugins/swiper.css?v=1.0.5`);
       utils.css(`https://unpkg.com/swiper@10.3/swiper-bundle.min.css`);
       utils.js(`https://unpkg.com/swiper@10.3/swiper-bundle.min.js`, { defer: true }).then(function () {
         const effect = swiper_api.getAttribute('effect') || '';
