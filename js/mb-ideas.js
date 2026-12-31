@@ -506,6 +506,10 @@
         emailPh: 'Email (required, never public)',
         urlPh: 'Website (optional)',
         contentPh: 'Share your thought (max 100 characters)…',
+        reply: 'Reply',
+        replyTo: (name) => `Reply @${name}`,
+        replyPlaceholder: (name) => `Reply @${name} (max 100 characters)…`,
+        cancelReply: 'Cancel reply',
         submit: 'Submit thought',
         submitting: 'Submitting…',
         submitted: 'Thought submitted. It will appear after review.',
@@ -535,6 +539,10 @@
         emailPh: '邮箱（必填，不会公开）',
         urlPh: '网站（选填）',
         contentPh: '写下你的想法（最多 100 字）…',
+        reply: '回复',
+        replyTo: (name) => (name ? `回复 @${name}` : '回复'),
+        replyPlaceholder: (name) => (name ? `回复 @${name}（最多 100 字）…` : '写下你的想法（最多 100 字）…'),
+        cancelReply: '取消回复',
         submit: '提交想法',
         submitting: '提交中…',
         submitted: '想法已提交，审核通过后显示',
@@ -651,6 +659,7 @@
     chooserMark: null,
     submitting: false,
     lockedScroll: false,
+    replyTarget: null, // 回复态：{ id, authorName, anchorId }
   };
   const realignOnce = new Set();
 
@@ -1009,6 +1018,10 @@
   const form = el('form', 'mb-ideas-form');
   form.setAttribute('novalidate', 'novalidate');
   form.innerHTML = `
+    <div class="mb-ideas-reply-chip" hidden>
+      <span class="mb-ideas-reply-chip-text"></span>
+      <button class="mb-ideas-reply-cancel" type="button">×</button>
+    </div>
     <textarea class="mb-ideas-textarea" name="content" rows="3"></textarea>
     <div class="mb-ideas-limit"><span class="mb-ideas-len">0</span>/${MAX_IDEA_LENGTH}</div>
     <div class="mb-ideas-fields">
@@ -1048,6 +1061,9 @@
   const submitBtn = form.querySelector('.mb-ideas-submit');
   const msgBox = form.querySelector('.mb-ideas-msg');
   const lenEl = form.querySelector('.mb-ideas-len');
+  const replyChip = form.querySelector('.mb-ideas-reply-chip');
+  const replyChipText = form.querySelector('.mb-ideas-reply-chip-text');
+  const replyCancelBtn = form.querySelector('.mb-ideas-reply-cancel');
 
   // 静态文案
   bubbleEl.textContent = T.bubble;
@@ -1058,8 +1074,34 @@
   emailInput.placeholder = T.emailPh;
   urlInput.placeholder = T.urlPh;
   contentInput.placeholder = T.contentPh;
+  replyCancelBtn.setAttribute('aria-label', T.cancelReply);
   submitBtn.textContent = T.submit;
   submitBtn.type = 'submit';
+
+  /** 进入/退出回复态：表单顶部显示可取消的 @被回复人 标签 */
+  function setReplyTarget(target) {
+    const normalized = target && target.id != null ? target : null;
+    state.replyTarget = normalized;
+    if (!normalized) {
+      replyChip.hidden = true;
+      replyChipText.textContent = '';
+      contentInput.placeholder = T.contentPh;
+      return;
+    }
+    const name = String(normalized.authorName || '').trim();
+    replyChipText.textContent = T.replyTo(name);
+    replyChip.hidden = false;
+    contentInput.placeholder = T.replyPlaceholder(name);
+  }
+  replyCancelBtn.addEventListener('click', (e) => {
+    e.preventDefault();
+    setReplyTarget(null);
+    try {
+      contentInput.focus({ preventScroll: true });
+    } catch (err) {
+      contentInput.focus();
+    }
+  });
 
   // 回填并持久化身份（与 mbcomments 共用 localStorage 键）
   nameInput.value = lsGet(LS_NAME);
@@ -1401,6 +1443,7 @@
     state.pendingSelection = null;
     state.panelTrigger = null;
     state.panelFallbackRect = null;
+    setReplyTarget(null);
     scheduleAutoPreview();
   }
 
@@ -1551,7 +1594,7 @@
 
   /* ---------- 统一评论列表（AI 批注 + 人类想法） ---------- */
 
-  function buildIdeaItem(idea) {
+  function buildIdeaItem(idea, opts) {
     const item = el('li', 'mb-ideas-item');
     const avatar = el('span', 'mb-ideas-avatar');
     const initial = Array.from(String(idea.authorName || '?'))[0] || '?';
@@ -1580,8 +1623,25 @@
     const time = el('time', 'mb-ideas-time', formatDate(idea.createdAt));
     if (idea.createdAt) time.dateTime = idea.createdAt;
     head.appendChild(time);
+    // 「回复」按钮只在可交互的面板里出现（预览卡片只读不渲染）
+    if (opts && opts.replyable && idea.id != null && typeof opts.onReply === 'function') {
+      const replyBtn = el('button', 'mb-ideas-reply-btn', T.reply);
+      replyBtn.type = 'button';
+      replyBtn.addEventListener('click', (e) => {
+        e.preventDefault();
+        e.stopPropagation();
+        opts.onReply(idea);
+      });
+      head.appendChild(replyBtn);
+    }
 
-    const content = el('div', 'mb-ideas-content', String(idea.content || ''));
+    const content = el('div', 'mb-ideas-content');
+    const replyName = String(idea.replyToAuthorName || '').trim();
+    if (replyName) {
+      content.appendChild(el('span', 'mb-ideas-reply-to', '@' + replyName));
+      content.appendChild(document.createTextNode(' '));
+    }
+    content.appendChild(document.createTextNode(String(idea.content || '')));
     main.appendChild(head);
     main.appendChild(content);
     item.appendChild(avatar);
@@ -1609,11 +1669,16 @@
     });
   }
 
-  function renderCommentList(aiIds, ideas) {
+  function renderCommentList(aiIds, ideas, opts) {
     ideasEl.textContent = '';
     const list = el('ul', 'mb-ideas-list');
     appendAiCommentItems(aiIds, list);
-    (ideas || []).forEach((idea) => list.appendChild(buildIdeaItem(idea)));
+    const options = opts || {};
+    (ideas || []).forEach((idea) => {
+      list.appendChild(buildIdeaItem(idea, options.canReply
+        ? { replyable: true, onReply: options.onReply }
+        : undefined));
+    });
     if (list.childNodes.length) {
       ideasEl.appendChild(list);
       ideasEl.hidden = false;
@@ -2058,6 +2123,29 @@
     }
   }
 
+  /** 按想法 id 找到它所属的已解析锚点（回复要带目标锚点，后端校验同锚点） */
+  function findAnchorOfIdea(ideaId) {
+    return state.anchors.find((a) => (a.ideas || []).some((i) => i && String(i.id) === String(ideaId))) || null;
+  }
+
+  /** 点击某条想法的「回复」：进入回复态并聚焦输入框 */
+  function startReply(idea) {
+    if (!idea || idea.id == null) return;
+    const anchor = findAnchorOfIdea(idea.id);
+    if (!anchor) return;
+    setReplyTarget({
+      id: Number(idea.id),
+      authorName: String(idea.authorName || '').trim(),
+      anchorId: anchor.id,
+    });
+    showMsg('', false);
+    try {
+      contentInput.focus({ preventScroll: true });
+    } catch (err) {
+      contentInput.focus();
+    }
+  }
+
   /** 打开统一「划词评论」面板：引用（含原位置链接）+ AI 批注 + 人类想法 + 表单 */
   function openCommentsPanel(cfg) {
     state.mode = cfg.mode;
@@ -2073,8 +2161,12 @@
     const canSubmit = state.mode === 'anchor' ? !!state.primaryAnchor : !!state.pendingSelection;
     form.hidden = !canSubmit;
     if (canSubmit) refreshPreviewAvatar(); // 打开面板时加载本地回填邮箱的头像
+    setReplyTarget(null);
     renderQuoteRange(cfg.quoteStart, cfg.quoteEnd, cfg.quoteFallback);
-    renderCommentList(cfg.aiIds || [], collectIdeas(cfg.anchors || []));
+    renderCommentList(cfg.aiIds || [], collectIdeas(cfg.anchors || []), {
+      canReply: canSubmit,
+      onReply: startReply,
+    });
     resetFormMessage();
     openPanelElement();
   }
@@ -2449,8 +2541,16 @@
       }
     }
 
+    // 回复态优先按被回复想法所属锚点提交（后端要求同锚点）
     let anchor = null;
-    if (state.mode === 'anchor' && state.primaryAnchor && state.axis) {
+    let replyTargetAnchor = null;
+    if (state.replyTarget) {
+      replyTargetAnchor = state.anchors.find((a) => String(a.id) === String(state.replyTarget.anchorId)) || null;
+      if (!replyTargetAnchor) return showMsg(T.errSubmit, true);
+    }
+    if (replyTargetAnchor && state.axis) {
+      anchor = Core.makeAnchorPayload(state.axis.text, replyTargetAnchor.startOffset, replyTargetAnchor.endOffset);
+    } else if (state.mode === 'anchor' && state.primaryAnchor && state.axis) {
       anchor = Core.makeAnchorPayload(state.axis.text, state.primaryAnchor.startOffset, state.primaryAnchor.endOffset);
     } else if (state.mode === 'new' && state.pendingSelection && state.axis) {
       anchor = Core.makeAnchorPayload(state.axis.text, state.pendingSelection.startOffset, state.pendingSelection.endOffset);
@@ -2468,20 +2568,22 @@
       const headers = { 'Content-Type': 'application/json', Accept: 'application/json' };
       if (ownerToken) headers['X-Comment-Token'] = ownerToken;
 
+      const payload = {
+        postKey,
+        postTitle,
+        lang,
+        anchor,
+        content,
+        authorName,
+        authorEmail,
+        authorUrl,
+        subject,
+      };
+      if (state.replyTarget) payload.replyToId = state.replyTarget.id;
       const res = await fetch(`${apiBase}/ideas`, {
         method: 'POST',
         headers,
-        body: JSON.stringify({
-          postKey,
-          postTitle,
-          lang,
-          anchor,
-          content,
-          authorName,
-          authorEmail,
-          authorUrl,
-          subject,
-        }),
+        body: JSON.stringify(payload),
       });
       const data = await res.json().catch(() => null);
       if (!res.ok) {
@@ -2494,6 +2596,7 @@
       persistField(urlInput, LS_URL);
       contentInput.value = '';
       updateLen();
+      setReplyTarget(null);
       // 站长凭证命中时后端直接落 approved：关面板重拉列表，显示服务端算好的真实锚点
       const approved = !!data && data.status === 'approved';
       if (approved) {
