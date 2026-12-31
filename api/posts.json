@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-31T08:56:07.530Z",
+  "generated": "2026-12-31T09:28:51.655Z",
   "lang": "zh-CN",
   "count": 20,
   "total": 596,
@@ -53,8 +53,8 @@
         "安全",
         "多Agent",
         "WebStorm",
-        "OpenCode",
         "插件",
+        "OpenCode",
         "Orca",
         "远程控制",
         "权限"
@@ -73,13 +73,13 @@
       "excerpt": "安娜的档案宣布大概率终结运营：影子图书馆被 Anthropic 批量下载，另一边它又买书、拆脊、扫描成私有语料。AI 吞下了人类几千年的文字，却仍没有获得《黑神话》说的「意根」。",
       "tags": [
         "学校",
-        "游戏",
         "AI",
         "大模型",
         "创造力",
         "写作",
-        "LLM",
+        "游戏",
         "开源",
+        "LLM",
         "书",
         "教育",
         "Anthropic",
@@ -109,10 +109,10 @@
       "tags": [
         "AI",
         "智能体",
+        "开源",
         "中医",
         "LLM",
         "脉象",
-        "开源",
         "中医古籍",
         "数据可视化",
         "静态网站",
@@ -198,13 +198,13 @@
       "cover": "https://cdn.mousebomb.org/blog/auto/20261122-laurel-vibe-games-cover.webp",
       "excerpt": "今年给睿睿放开一点屏幕时间，她开始捣鼓像素画和氛围编程，先做了个狼人杀，现在在搭《猫爪森林》。她早说过编程学不动了，我也不打算逼。她哼了一段旋律，阶跃星辰的 Music v1 直接出整首歌，她直呼「科技进步啊」。GTA6、红果短剧、黎曼猜想…",
       "tags": [
-        "游戏",
         "AI",
         "生命感悟",
+        "游戏",
         "vibecoding",
-        "DeepSeek",
         "教育",
         "字节跳动",
+        "DeepSeek",
         "GTA",
         "育儿"
       ],
@@ -221,10 +221,10 @@
       "cover": "https://cdn.mousebomb.org/blog/auto/20261106-studytown-cover-v2.webp",
       "excerpt": "4 号早上她想要一个能掷骰子的小镇地图，下午第一版就挂网上了：20 格棋盘、现场生成的数学题、三十套换装、一只猫、一间房。代码是 DeepSeek 写的，图是本地生图服务出的，第一版总花费 12.87 元。",
       "tags": [
-        "游戏",
         "AI",
-        "DeepSeek",
+        "游戏",
         "教育",
+        "DeepSeek",
         "育儿"
       ],
       "categories": [
@@ -240,9 +240,9 @@
       "cover": "https://cdn.mousebomb.org/blog/auto/ai-80-fen-zhi-hou.webp",
       "excerpt": "AI 只是把从 0 分到 80 分这段路帮人快速走完了，剩下的还得靠人的专业度和个性化。AI 味的作文课、烧钱抽卡的短剧、token 资本家的新牌桌、影之刃零里那句\"没有什么可以代替血肉之躯\"。",
       "tags": [
-        "游戏",
         "AI",
         "大模型",
+        "游戏",
         "教育",
         "艺术",
         "视频",
@@ -265,8 +265,8 @@
       "tags": [
         "网站",
         "安全",
-        "后端服务器",
         "PHP",
+        "后端服务器",
         "nginx",
         "wordpress"
       ],
@@ -285,8 +285,8 @@
       "tags": [
         "Paseo",
         "工具软件",
-        "OpenCode",
         "插件",
+        "OpenCode",
         "配置"
       ],
       "categories": [
@@ -305,8 +305,8 @@
         "主题",
         "Paseo",
         "工具软件",
-        "OpenCode",
         "插件",
+        "OpenCode",
         "OpenViking"
       ],
       "categories": [

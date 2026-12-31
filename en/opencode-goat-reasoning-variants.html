@@ -700,7 +700,7 @@ background:var(--block);color:var(--text-p1)}
     <div class="top bread-nav footnote"><div class="top-row"><div class="left" id="breadcrumb"><a class="cap breadcrumb" href="/en/">Home</a>
 <span class="sep"></span><a class="cap breadcrumb" href="/en/">Blog</a><span class="sep"></span><a class="cap breadcrumb-link" href="/en/categories/Tools/">Tools</a>
 </div><div class="right"><span class="cap reading">1571 words · 6 min read</span><span class="cap ai-label" tabindex="0"><svg class="icon" data-icon="default:shield-up" aria-hidden="true"></svg>AI-polished<span class="ai-label-tip" role="tooltip">Drafted by a human; AI rewrote wording or structure, while the ideas and material remain the author&#39;s</span></span></div></div><div class="meta-row">
-<div class="flex-row" id="post-meta"><span class="text created">Posted on: <time datetime="2026-09-02T09:19:00.000Z">2026-09-02</time></span><span class="sep updated"></span><span class="text updated">Updated on: <time datetime="2026-12-16T02:07:53.666Z">2026-12-16</time></span></div>
+<div class="flex-row" id="post-meta"><span class="text created">Posted on: <time datetime="2026-09-02T09:19:00.000Z">2026-09-02</time></span><span class="sep updated"></span><span class="text updated">Updated on: <time datetime="2026-12-31T09:07:01.459Z">2026-12-31</time></span></div>
 </div></div>
     
     <div class="bottom only-title">
@@ -713,7 +713,7 @@ background:var(--block);color:var(--text-p1)}
     
   </div>
   </div></div>
-<article class="md-text content slide-up"><h2 id="Symptom"><a href="#Symptom" class="headerlink" title="Symptom"></a>Symptom</h2><p><a target="_blank" rel="noopener" href="https://www.flashj.cn/opencode-goat-commandcode-config.html">The previous post got the CommandCode GOAT plan hooked up</a>, and the models chat fine, but there was one detail I never looked at closely: <strong>deepseek-v4-flash won’t expose thinking levels</strong>.</p>
+<article class="md-text content slide-up"><h2 id="Symptom"><a href="#Symptom" class="headerlink" title="Symptom"></a>Symptom</h2><p><a href="https://flashj.cn/en/opencode-goat-commandcode-config.html">The previous post got the CommandCode GOAT plan hooked up</a>, and the models chat fine, but there was one detail I never looked at closely: <strong>deepseek-v4-flash won’t expose thinking levels</strong>.</p>
 <p>With the opencode go plan, the same batch of models could switch thinking levels just fine; on goat they were all gone. My first reaction was “the goat plan doesn’t support it” — but after digging in, this had nothing to do with the plan at all. It was <strong>a missing piece of config</strong>.</p>
 <h2 id="TL-DR"><a href="#TL-DR" class="headerlink" title="TL;DR"></a>TL;DR</h2><p>Tweak the config file once more: for every model that needs selectable thinking depth, just add one line:<br><code>"reasoning": true</code><br>and you’re done.</p>
 <p>For example</p>

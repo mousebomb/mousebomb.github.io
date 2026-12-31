@@ -698,7 +698,7 @@ background:var(--block);color:var(--text-p1)}
     <div class="top bread-nav footnote"><div class="top-row"><div class="left" id="breadcrumb"><a class="cap breadcrumb" href="/en/">Home</a>
 <span class="sep"></span><a class="cap breadcrumb" href="/en/">Blog</a><span class="sep"></span><a class="cap breadcrumb-link" href="/en/categories/Tools/">Tools</a>
 </div><div class="right"><span class="cap reading">1252 words · 5 min read</span><span class="cap ai-label" tabindex="0"><svg class="icon" data-icon="default:shield-warning" aria-hidden="true"></svg>AI-generated<span class="ai-label-tip" role="tooltip">AI involvement &gt;50% · Written by AI from human material or instructions; the human reviewed, edited, and finalized it</span></span></div></div><div class="meta-row">
-<div class="flex-row" id="post-meta"><span class="text created">Posted on: <time datetime="2026-10-19T05:50:00.000Z">2026-10-19</time></span><span class="sep updated"></span><span class="text updated">Updated on: <time datetime="2026-12-16T02:07:53.666Z">2026-12-16</time></span></div>
+<div class="flex-row" id="post-meta"><span class="text created">Posted on: <time datetime="2026-10-19T05:50:00.000Z">2026-10-19</time></span><span class="sep updated"></span><span class="text updated">Updated on: <time datetime="2026-12-31T09:07:01.461Z">2026-12-31</time></span></div>
 </div></div>
     
     <div class="bottom only-title">
@@ -723,15 +723,15 @@ background:var(--block);color:var(--text-p1)}
 <p>One more thing: parallel multi-project, multi-worktree work, split-screen diffs, and committing straight to a PR — all in a single interface.</p>
 <p>As for OpenCode and OpenViking, each has its own post:</p>
 <ul>
-<li><a href="https://flashj.cn/paseo.html">An introduction to Paseo itself</a></li>
-<li><a href="https://flashj.cn/openviking-setup.html">Wiring in OpenViking for memory</a></li>
-<li><a href="https://flashj.cn/opencode-go-limits.html">Estimating OpenCode Go plan usage</a></li>
+<li><a href="https://flashj.cn/en/paseo.html">An introduction to Paseo itself</a></li>
+<li><a href="https://flashj.cn/en/openviking-setup.html">Wiring in OpenViking for memory</a></li>
+<li><a href="https://flashj.cn/en/opencode-go-limits.html">Estimating OpenCode Go plan usage</a></li>
 </ul>
 <p>OpenCode does the work; it’s compatible with Claude Code’s config and skills, and supports just about every MaaS provider, so you can switch anytime. OpenViking handles memory — tasks are archived automatically, and with one sentence in the evening you can have it recap what you did today.</p>
 <h2 id="Giving-Paseo-a-new-theme"><a href="#Giving-Paseo-a-new-theme" class="headerlink" title="Giving Paseo a new theme"></a>Giving Paseo a new theme</h2><p>Paseo ships with 6 themes — the white one’s too white, the black one’s too black, and staring at them all day hurts my eyes. So I built my own Solarized Light.</p>
 <p>At first I thought about patching Paseo’s bundle to inject colors, but that means re-patching on every upgrade. In 0.5.0 the official release added <code>plugin.addTheme</code>, so a plugin can add themes without touching any Paseo files, and upgrades don’t wipe them out. Then 0.8 split plugins into separate client and server entry points; I reorganized the project to the new spec, added a dark variant, renamed it <code>paseo-solarized</code>, and open-sourced it properly.</p>
 <p>Now there are two in one package, Solarized Light and Solarized Dark, switchable under Settings → Appearance → Theme. The dark side doesn’t follow the original exactly: body text uses base0 rather than base00 — the latter is only 3.4:1 against <code>#002b36</code>; and the accent color is cyan, since orange is only 3.3:1 on that background.</p>
-<p>The process of building the theme is written up in <a href="https://flashj.cn/paseo-solarized-light.html">this post</a>.</p>
+<p>The process of building the theme is written up in <a href="https://flashj.cn/en/paseo-solarized-light.html">this post</a>.</p>
 <h2 id="The-community-directory-paseo-cafe"><a href="#The-community-directory-paseo-cafe" class="headerlink" title="The community directory paseo.cafe"></a>The community directory paseo.cafe</h2><p>I only found this site after open-sourcing. It’s run by an independent community, and the footer says it plainly:</p>
 <blockquote>
 <p>An independent, community-run directory of paseo.sh plugins, generated straight from each plugin’s own GitHub repo.</p>

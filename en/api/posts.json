@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-31T08:56:39.446Z",
+  "generated": "2026-12-31T09:29:24.884Z",
   "lang": "en",
   "count": 20,
   "total": 409,
@@ -9,7 +9,7 @@
       "title": "No matter how AI upends the world, love it fiercely while it's still here",
       "url": "https://flashj.cn/en/2026-year-end-review.html",
       "date": "2026-12-30T08:05:00.000Z",
-      "updated": "2026-12-30T13:45:53.143Z",
+      "updated": "2026-12-31T09:07:01.410Z",
       "cover": "https://cdn.mousebomb.org/blog/auto/20261230-year-end-review-cover.webp",
       "excerpt": "In 2026, hand-rolled coding passed the torch to an army of agents, and monthly Token consumption climbed from 300 million to 6 billion. The confusion of Kong Yiji–style programmers, the RSI (recursive self-improvement) singularity and the S…",
       "tags": [
@@ -35,15 +35,15 @@
       "title": "Orca vs. Paseo: Research and Comparison",
       "url": "https://flashj.cn/en/orca-vs-paseo.html",
       "date": "2026-12-27T13:57:00.000Z",
-      "updated": "2026-12-28T00:57:52.251Z",
+      "updated": "2026-12-31T09:07:01.460Z",
       "cover": "https://cdn.mousebomb.org/blog/auto/orca-vs-paseo-cover.webp",
       "excerpt": "Orca hit 215k stars in nine months and its review experience beats Paseo's, but remote self-hosting, end-to-end encryption, MCP/SDK, my investment in existing plugins, and the way I use Paseo as a personal assistant + agent fleet keep me on…",
       "tags": [
         "AI",
         "agent",
         "Programming",
-        "ClaudeCode",
         "Open Source",
+        "ClaudeCode",
         "Codex",
         "Paseo",
         "AI tools",
@@ -284,8 +284,8 @@
         "Paseo",
         "Tools",
         "OpenCode",
-        "Configuration",
-        "Plugin"
+        "Plugin",
+        "Configuration"
       ],
       "categories": [
         "Tools"
@@ -296,7 +296,7 @@
       "title": "Paseo's plugin directory",
       "url": "https://flashj.cn/en/paseo-plugins.html",
       "date": "2026-10-19T05:50:00.000Z",
-      "updated": "2026-12-16T02:07:53.666Z",
+      "updated": "2026-12-31T09:07:01.461Z",
       "cover": "https://cdn.mousebomb.org/blog/auto/paseo-blueprint.webp",
       "excerpt": "My daily driver stack is Paseo + OpenCode + OpenViking. Paseo recently shipped an official plugin directory too, so now there's both the community one at paseo.cafe and the official one at paseo.sh/plugins. I'd ported the solarized theme ea…",
       "tags": [
@@ -421,7 +421,7 @@
       "title": "The strategic impact of large AI model capabilities on humanity",
       "url": "https://flashj.cn/en/llm-boundary-human-reserve.html",
       "date": "2026-09-17T08:10:00.000Z",
-      "updated": "2026-10-15T12:13:29.083Z",
+      "updated": "2026-12-31T09:07:01.450Z",
       "cover": "https://cdn.mousebomb.org/blog/auto/202609171647191.jpg",
       "excerpt": "Several pretty stunning things happened in September: GPT6 Computer Use became more polished, embodied intelligence driven by fruit fly neural connections, and a math problem that had stumped humanity for 90 years was solved by a large mode…",
       "tags": [
