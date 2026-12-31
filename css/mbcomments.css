@@ -75,6 +75,8 @@
   height: 36px;
   overflow: hidden;
   border-radius: 50%;
+  /* 主题全局 * 设了 corner-shape: superellipse(1.25)，单独声明 round 才能保持正圆 */
+  corner-shape: round;
   background: var(--mbc-soft);
   color: var(--mbc-text-3);
   font-size: 14px;
