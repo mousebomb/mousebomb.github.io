@@ -161,9 +161,9 @@
     
     <category term="写作" scheme="https://flashj.cn/tags/%E5%86%99%E4%BD%9C/"/>
     
-    <category term="开源" scheme="https://flashj.cn/tags/%E5%BC%80%E6%BA%90/"/>
-    
     <category term="LLM" scheme="https://flashj.cn/tags/LLM/"/>
+    
+    <category term="开源" scheme="https://flashj.cn/tags/%E5%BC%80%E6%BA%90/"/>
     
     <category term="书" scheme="https://flashj.cn/tags/%E4%B9%A6/"/>
     
@@ -219,13 +219,13 @@
     
     <category term="智能体" scheme="https://flashj.cn/tags/%E6%99%BA%E8%83%BD%E4%BD%93/"/>
     
-    <category term="开源" scheme="https://flashj.cn/tags/%E5%BC%80%E6%BA%90/"/>
-    
     <category term="中医" scheme="https://flashj.cn/tags/%E4%B8%AD%E5%8C%BB/"/>
     
     <category term="LLM" scheme="https://flashj.cn/tags/LLM/"/>
     
     <category term="脉象" scheme="https://flashj.cn/tags/%E8%84%89%E8%B1%A1/"/>
+    
+    <category term="开源" scheme="https://flashj.cn/tags/%E5%BC%80%E6%BA%90/"/>
     
     <category term="中医古籍" scheme="https://flashj.cn/tags/%E4%B8%AD%E5%8C%BB%E5%8F%A4%E7%B1%8D/"/>
     
@@ -341,9 +341,9 @@
     
     <category term="教育" scheme="https://flashj.cn/tags/%E6%95%99%E8%82%B2/"/>
     
-    <category term="儿童" scheme="https://flashj.cn/tags/%E5%84%BF%E7%AB%A5/"/>
-    
     <category term="学习" scheme="https://flashj.cn/tags/%E5%AD%A6%E4%B9%A0/"/>
+    
+    <category term="儿童" scheme="https://flashj.cn/tags/%E5%84%BF%E7%AB%A5/"/>
     
     <category term="深圳" scheme="https://flashj.cn/tags/%E6%B7%B1%E5%9C%B3/"/>
     
@@ -389,11 +389,11 @@
     
     <category term="vibecoding" scheme="https://flashj.cn/tags/vibecoding/"/>
     
+    <category term="DeepSeek" scheme="https://flashj.cn/tags/DeepSeek/"/>
+    
     <category term="教育" scheme="https://flashj.cn/tags/%E6%95%99%E8%82%B2/"/>
     
     <category term="字节跳动" scheme="https://flashj.cn/tags/%E5%AD%97%E8%8A%82%E8%B7%B3%E5%8A%A8/"/>
-    
-    <category term="DeepSeek" scheme="https://flashj.cn/tags/DeepSeek/"/>
     
     <category term="GTA" scheme="https://flashj.cn/tags/GTA/"/>
     
@@ -427,9 +427,9 @@
     
     <category term="AI" scheme="https://flashj.cn/tags/AI/"/>
     
-    <category term="教育" scheme="https://flashj.cn/tags/%E6%95%99%E8%82%B2/"/>
-    
     <category term="DeepSeek" scheme="https://flashj.cn/tags/DeepSeek/"/>
+    
+    <category term="教育" scheme="https://flashj.cn/tags/%E6%95%99%E8%82%B2/"/>
     
     <category term="育儿" scheme="https://flashj.cn/tags/%E8%82%B2%E5%84%BF/"/>
     

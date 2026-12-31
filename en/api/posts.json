@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-31T04:59:52.545Z",
+  "generated": "2026-12-31T08:56:39.446Z",
   "lang": "en",
   "count": 20,
   "total": 409,
@@ -173,8 +173,8 @@
         "AI",
         "LLM",
         "Life Insights",
-        "Education",
         "Learning",
+        "Education",
         "Children's",
         "Shenzhen",
         "Parenting",
@@ -284,8 +284,8 @@
         "Paseo",
         "Tools",
         "OpenCode",
-        "Plugin",
-        "Configuration"
+        "Configuration",
+        "Plugin"
       ],
       "categories": [
         "Tools"
