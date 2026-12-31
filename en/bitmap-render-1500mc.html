@@ -30,8 +30,8 @@
 <meta property="article:published_time" content="2010-06-22T11:54:08.000Z">
 <meta property="article:modified_time" content="2010-06-22T11:54:08.000Z">
 <meta property="article:author" content="Mousebomb">
-<meta property="article:tag" content="flash">
 <meta property="article:tag" content="as3">
+<meta property="article:tag" content="flash">
 <meta property="article:tag" content="flashplayer">
 <meta property="article:tag" content="Optimization">
 <meta property="article:tag" content="Bitmap engine">
@@ -41,7 +41,7 @@
 <meta name="twitter:creator" content="@mousebomb"><meta name="twitter:title" content="Wrote up a bitmap cache rendering optimization">
   
   
-  <meta name="keywords" content="flash,as3,flashplayer,Optimization,Bitmap engine,Rendering">
+  <meta name="keywords" content="as3,flash,flashplayer,Optimization,Bitmap engine,Rendering">
 
   <!-- feed -->
   
@@ -62,7 +62,7 @@
 
   
 
-  <script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","author":{"@type":"Person","name":"Mousebomb","sameAs":[],"image":"https://cdn.mousebomb.org/blog/avatar.png"},"dateCreated":"2010-06-22T19:54:08+08:00","dateModified":"2010-06-22T19:54:08+08:00","datePublished":"2010-06-22T19:54:08+08:00","description":"Since the project needs to render a large number of characters on the same screen, I needed to improve Flash Player’s rendering performance. This afternoon I ran a rendering performance test and polished up the bitmap optimization library I wrote last year.\nScreen size 2880*2880500 vector character animation MCs (nested 2 levels deep), looping playbackNone of them removeChild off-screen regionsAll tests run with the Flash Player SA 10.0 debug build\n\nNo optimization, straight addChild fps&#x3D;4, CPU maxed out, memory 18M~29M\nAdded cacheAsBitmap FPS&#x3D;1, CPU maxed out, memory 156~196M, memory keeps fluctuating\n","headline":"Wrote up a bitmap cache rendering optimization","mainEntityOfPage":{"@type":"WebPage","@id":"https://flashj.cn/en/bitmap-render-1500mc.html"},"publisher":{"@type":"Organization","name":"Mousebomb","sameAs":[],"image":"https://cdn.mousebomb.org/blog/avatar.png","logo":{"@type":"ImageObject","url":"https://cdn.mousebomb.org/blog/avatar.png"}},"url":"https://flashj.cn/en/bitmap-render-1500mc.html","keywords":"flash, as3, flashplayer, Optimization, Bitmap engine, Rendering","thumbnailUrl":"https://cdn.mousebomb.org/blog/auto/cover-A-tech-azure.webp","image":["https://cdn.mousebomb.org/blog/auto/cover-A-tech-azure.webp"]}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","author":{"@type":"Person","name":"Mousebomb","sameAs":[],"image":"https://cdn.mousebomb.org/blog/avatar.png"},"dateCreated":"2010-06-22T19:54:08+08:00","dateModified":"2010-06-22T19:54:08+08:00","datePublished":"2010-06-22T19:54:08+08:00","description":"Since the project needs to render a large number of characters on the same screen, I needed to improve Flash Player’s rendering performance. This afternoon I ran a rendering performance test and polished up the bitmap optimization library I wrote last year.\nScreen size 2880*2880500 vector character animation MCs (nested 2 levels deep), looping playbackNone of them removeChild off-screen regionsAll tests run with the Flash Player SA 10.0 debug build\n\nNo optimization, straight addChild fps&#x3D;4, CPU maxed out, memory 18M~29M\nAdded cacheAsBitmap FPS&#x3D;1, CPU maxed out, memory 156~196M, memory keeps fluctuating\n","headline":"Wrote up a bitmap cache rendering optimization","mainEntityOfPage":{"@type":"WebPage","@id":"https://flashj.cn/en/bitmap-render-1500mc.html"},"publisher":{"@type":"Organization","name":"Mousebomb","sameAs":[],"image":"https://cdn.mousebomb.org/blog/avatar.png","logo":{"@type":"ImageObject","url":"https://cdn.mousebomb.org/blog/avatar.png"}},"url":"https://flashj.cn/en/bitmap-render-1500mc.html","keywords":"as3, flash, flashplayer, Optimization, Bitmap engine, Rendering","thumbnailUrl":"https://cdn.mousebomb.org/blog/auto/cover-A-tech-azure.webp","image":["https://cdn.mousebomb.org/blog/auto/cover-A-tech-azure.webp"]}</script>
   <link rel="icon" href="/favicon.ico" sizes="any">
 <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png">
 <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
@@ -746,7 +746,7 @@ background:var(--block);color:var(--text-p1)}
 <p><strong>Document Class :</strong></p>
 <p>package<br>{<br>import org.mousebomb.Math.MousebombMath;<br>import org.mousebomb.bmpdisplay.Animation;<br>import org.mousebomb.bmpdisplay.BmdObject;<br>import org.mousebomb.bmpdisplay.BmdResourcePool;<br>import org.mousebomb.bmpdisplay.BmpDisplayObject;<br>import org.mousebomb.bmpdisplay.Image;<br>import org.mousebomb.utils.SystemStatus;</p>
 <p>import flash.display.Sprite;<br>import flash.display.StageAlign;</p>
-<p>&#x2F;**<br> * @author Mousebomb (<a href="mailto:&#109;&#111;&#x75;&#115;&#101;&#x62;&#111;&#x6d;&#98;&#64;&#103;&#109;&#x61;&#105;&#108;&#x2e;&#x63;&#111;&#x6d;">mousebomb@gmail.com</a>)<br> * @date 2010-6-21<br> *&#x2F;<br>public class BmdEngineMC extends Sprite<br>{<br>&#x2F;**<br> * BMD conversion test<br> *&#x2F;</p>
+<p>&#x2F;**<br> * @author Mousebomb (<a href="mailto:&#x6d;&#111;&#x75;&#x73;&#x65;&#x62;&#111;&#109;&#x62;&#64;&#x67;&#109;&#x61;&#105;&#x6c;&#x2e;&#99;&#111;&#109;">mousebomb@gmail.com</a>)<br> * @date 2010-6-21<br> *&#x2F;<br>public class BmdEngineMC extends Sprite<br>{<br>&#x2F;**<br> * BMD conversion test<br> *&#x2F;</p>
 <p>private var bmdStage : BmpDisplayObject;<br>private var bmdRoot : Image; </p>
 <p>public function BmdEngineMC()<br>{<br>bmdRoot &#x3D; new Image(800, 600);<br>bmdStage &#x3D; new BmpDisplayObject(bmdRoot);<br>&#x2F;&#x2F;Create the bitmap sequence<br>var src : MovieClip &#x3D; new RoleD();<br>BmdResourcePool.getInstance().regResource(“roleD”, src);<br>addChild(bmdStage);</p>
 <p>for (var i : int &#x3D; 0;i &lt; 1500;i++)<br>{<br>var bmdChild : BmdObject &#x3D; BmdResourcePool.getInstance().getNewResource(“roleD”);<br>(bmdChild as Animation).play();<br>bmdChild.x &#x3D; MousebombMath.randomFromRange(20, 600);<br>bmdChild.y &#x3D; MousebombMath.randomFromRange(20, 550);<br>bmdRoot.addChild(bmdChild);<br>}<br>&#x2F;&#x2F;Start rendering<br>bmdStage.renderEnterFrame &#x3D; true;<br>this.stage.align &#x3D; StageAlign.TOP_LEFT;<br>addChild(SystemStatus.getInstance());<br>}<br>}<br>}</p>
@@ -754,7 +754,7 @@ background:var(--block);color:var(--text-p1)}
 
 <div class="mb-ideas-root" hidden data-post-key="bitmap-render-1500mc" data-post-title="Wrote up a bitmap cache rendering optimization" data-lang="en" data-api-base="https://mousebomb.org/api"></div></article>
 
-<div class="article-tags slide-up"><a class="tag" href="/en/tags/flash/"><svg class="icon" data-icon="default:hashtag" aria-hidden="true"></svg>flash</a><a class="tag" href="/en/tags/as3/"><svg class="icon" data-icon="default:hashtag" aria-hidden="true"></svg>as3</a><a class="tag" href="/en/tags/flashplayer/"><svg class="icon" data-icon="default:hashtag" aria-hidden="true"></svg>flashplayer</a><a class="tag" href="/en/tags/Optimization/"><svg class="icon" data-icon="default:hashtag" aria-hidden="true"></svg>Optimization</a><a class="tag" href="/en/tags/Bitmap-engine/"><svg class="icon" data-icon="default:hashtag" aria-hidden="true"></svg>Bitmap engine</a><a class="tag" href="/en/tags/Rendering/"><svg class="icon" data-icon="default:hashtag" aria-hidden="true"></svg>Rendering</a></div>
+<div class="article-tags slide-up"><a class="tag" href="/en/tags/as3/"><svg class="icon" data-icon="default:hashtag" aria-hidden="true"></svg>as3</a><a class="tag" href="/en/tags/flash/"><svg class="icon" data-icon="default:hashtag" aria-hidden="true"></svg>flash</a><a class="tag" href="/en/tags/flashplayer/"><svg class="icon" data-icon="default:hashtag" aria-hidden="true"></svg>flashplayer</a><a class="tag" href="/en/tags/Optimization/"><svg class="icon" data-icon="default:hashtag" aria-hidden="true"></svg>Optimization</a><a class="tag" href="/en/tags/Bitmap-engine/"><svg class="icon" data-icon="default:hashtag" aria-hidden="true"></svg>Bitmap engine</a><a class="tag" href="/en/tags/Rendering/"><svg class="icon" data-icon="default:hashtag" aria-hidden="true"></svg>Rendering</a></div>
 
 <div class="article-footer slide-up">
     <section id="license">

@@ -115,9 +115,9 @@
     
     <category term="WebStorm" scheme="https://flashj.cn/tags/WebStorm/"/>
     
-    <category term="插件" scheme="https://flashj.cn/tags/%E6%8F%92%E4%BB%B6/"/>
-    
     <category term="OpenCode" scheme="https://flashj.cn/tags/OpenCode/"/>
+    
+    <category term="插件" scheme="https://flashj.cn/tags/%E6%8F%92%E4%BB%B6/"/>
     
     <category term="Orca" scheme="https://flashj.cn/tags/Orca/"/>
     
@@ -151,6 +151,8 @@
     
     <category term="学校" scheme="https://flashj.cn/tags/%E5%AD%A6%E6%A0%A1/"/>
     
+    <category term="游戏" scheme="https://flashj.cn/tags/%E6%B8%B8%E6%88%8F/"/>
+    
     <category term="AI" scheme="https://flashj.cn/tags/AI/"/>
     
     <category term="大模型" scheme="https://flashj.cn/tags/%E5%A4%A7%E6%A8%A1%E5%9E%8B/"/>
@@ -159,11 +161,9 @@
     
     <category term="写作" scheme="https://flashj.cn/tags/%E5%86%99%E4%BD%9C/"/>
     
-    <category term="游戏" scheme="https://flashj.cn/tags/%E6%B8%B8%E6%88%8F/"/>
+    <category term="LLM" scheme="https://flashj.cn/tags/LLM/"/>
     
     <category term="开源" scheme="https://flashj.cn/tags/%E5%BC%80%E6%BA%90/"/>
-    
-    <category term="LLM" scheme="https://flashj.cn/tags/LLM/"/>
     
     <category term="书" scheme="https://flashj.cn/tags/%E4%B9%A6/"/>
     
@@ -219,13 +219,13 @@
     
     <category term="智能体" scheme="https://flashj.cn/tags/%E6%99%BA%E8%83%BD%E4%BD%93/"/>
     
-    <category term="开源" scheme="https://flashj.cn/tags/%E5%BC%80%E6%BA%90/"/>
-    
     <category term="中医" scheme="https://flashj.cn/tags/%E4%B8%AD%E5%8C%BB/"/>
     
     <category term="LLM" scheme="https://flashj.cn/tags/LLM/"/>
     
     <category term="脉象" scheme="https://flashj.cn/tags/%E8%84%89%E8%B1%A1/"/>
+    
+    <category term="开源" scheme="https://flashj.cn/tags/%E5%BC%80%E6%BA%90/"/>
     
     <category term="中医古籍" scheme="https://flashj.cn/tags/%E4%B8%AD%E5%8C%BB%E5%8F%A4%E7%B1%8D/"/>
     
@@ -381,11 +381,11 @@
     <category term="生命感悟" scheme="https://flashj.cn/categories/%E7%94%9F%E5%91%BD%E6%84%9F%E6%82%9F/"/>
     
     
+    <category term="游戏" scheme="https://flashj.cn/tags/%E6%B8%B8%E6%88%8F/"/>
+    
     <category term="AI" scheme="https://flashj.cn/tags/AI/"/>
     
     <category term="生命感悟" scheme="https://flashj.cn/tags/%E7%94%9F%E5%91%BD%E6%84%9F%E6%82%9F/"/>
-    
-    <category term="游戏" scheme="https://flashj.cn/tags/%E6%B8%B8%E6%88%8F/"/>
     
     <category term="vibecoding" scheme="https://flashj.cn/tags/vibecoding/"/>
     
@@ -423,9 +423,9 @@
     <category term="AI" scheme="https://flashj.cn/categories/AI/"/>
     
     
-    <category term="AI" scheme="https://flashj.cn/tags/AI/"/>
-    
     <category term="游戏" scheme="https://flashj.cn/tags/%E6%B8%B8%E6%88%8F/"/>
+    
+    <category term="AI" scheme="https://flashj.cn/tags/AI/"/>
     
     <category term="教育" scheme="https://flashj.cn/tags/%E6%95%99%E8%82%B2/"/>
     
@@ -457,11 +457,11 @@
     <category term="生命感悟" scheme="https://flashj.cn/categories/%E7%94%9F%E5%91%BD%E6%84%9F%E6%82%9F/"/>
     
     
+    <category term="游戏" scheme="https://flashj.cn/tags/%E6%B8%B8%E6%88%8F/"/>
+    
     <category term="AI" scheme="https://flashj.cn/tags/AI/"/>
     
     <category term="大模型" scheme="https://flashj.cn/tags/%E5%A4%A7%E6%A8%A1%E5%9E%8B/"/>
-    
-    <category term="游戏" scheme="https://flashj.cn/tags/%E6%B8%B8%E6%88%8F/"/>
     
     <category term="教育" scheme="https://flashj.cn/tags/%E6%95%99%E8%82%B2/"/>
     
@@ -503,9 +503,9 @@
     
     <category term="安全" scheme="https://flashj.cn/tags/%E5%AE%89%E5%85%A8/"/>
     
-    <category term="PHP" scheme="https://flashj.cn/tags/PHP/"/>
-    
     <category term="后端服务器" scheme="https://flashj.cn/tags/%E5%90%8E%E7%AB%AF%E6%9C%8D%E5%8A%A1%E5%99%A8/"/>
+    
+    <category term="PHP" scheme="https://flashj.cn/tags/PHP/"/>
     
     <category term="nginx" scheme="https://flashj.cn/tags/nginx/"/>
     
@@ -539,9 +539,9 @@
     
     <category term="工具软件" scheme="https://flashj.cn/tags/%E5%B7%A5%E5%85%B7%E8%BD%AF%E4%BB%B6/"/>
     
-    <category term="插件" scheme="https://flashj.cn/tags/%E6%8F%92%E4%BB%B6/"/>
-    
     <category term="OpenCode" scheme="https://flashj.cn/tags/OpenCode/"/>
+    
+    <category term="插件" scheme="https://flashj.cn/tags/%E6%8F%92%E4%BB%B6/"/>
     
     <category term="配置" scheme="https://flashj.cn/tags/%E9%85%8D%E7%BD%AE/"/>
     
@@ -575,9 +575,9 @@
     
     <category term="工具软件" scheme="https://flashj.cn/tags/%E5%B7%A5%E5%85%B7%E8%BD%AF%E4%BB%B6/"/>
     
-    <category term="插件" scheme="https://flashj.cn/tags/%E6%8F%92%E4%BB%B6/"/>
-    
     <category term="OpenCode" scheme="https://flashj.cn/tags/OpenCode/"/>
+    
+    <category term="插件" scheme="https://flashj.cn/tags/%E6%8F%92%E4%BB%B6/"/>
     
     <category term="OpenViking" scheme="https://flashj.cn/tags/OpenViking/"/>
     

@@ -93,9 +93,9 @@
     
     <category term="Programming" scheme="https://flashj.cn/en/tags/Programming/"/>
     
-    <category term="Open Source" scheme="https://flashj.cn/en/tags/Open-Source/"/>
-    
     <category term="ClaudeCode" scheme="https://flashj.cn/en/tags/ClaudeCode/"/>
+    
+    <category term="Open Source" scheme="https://flashj.cn/en/tags/Open-Source/"/>
     
     <category term="Codex" scheme="https://flashj.cn/en/tags/Codex/"/>
     
@@ -147,8 +147,6 @@
     <category term="AI" scheme="https://flashj.cn/en/categories/AI/"/>
     
     
-    <category term="Game" scheme="https://flashj.cn/en/tags/Game/"/>
-    
     <category term="AI" scheme="https://flashj.cn/en/tags/AI/"/>
     
     <category term="LLM" scheme="https://flashj.cn/en/tags/LLM/"/>
@@ -156,6 +154,8 @@
     <category term="Creativity" scheme="https://flashj.cn/en/tags/Creativity/"/>
     
     <category term="Writing" scheme="https://flashj.cn/en/tags/Writing/"/>
+    
+    <category term="Game" scheme="https://flashj.cn/en/tags/Game/"/>
     
     <category term="Open Source" scheme="https://flashj.cn/en/tags/Open-Source/"/>
     
@@ -335,9 +335,9 @@
     
     <category term="Life Insights" scheme="https://flashj.cn/en/tags/Life-Insights/"/>
     
-    <category term="Learning" scheme="https://flashj.cn/en/tags/Learning/"/>
-    
     <category term="Education" scheme="https://flashj.cn/en/tags/Education/"/>
+    
+    <category term="Learning" scheme="https://flashj.cn/en/tags/Learning/"/>
     
     <category term="Children&#39;s" scheme="https://flashj.cn/en/tags/Children-s/"/>
     
@@ -377,11 +377,11 @@
     <category term="Life Insights" scheme="https://flashj.cn/en/categories/Life-Insights/"/>
     
     
-    <category term="Game" scheme="https://flashj.cn/en/tags/Game/"/>
-    
     <category term="AI" scheme="https://flashj.cn/en/tags/AI/"/>
     
     <category term="Life Insights" scheme="https://flashj.cn/en/tags/Life-Insights/"/>
+    
+    <category term="Game" scheme="https://flashj.cn/en/tags/Game/"/>
     
     <category term="vibecoding" scheme="https://flashj.cn/en/tags/vibecoding/"/>
     
@@ -419,9 +419,9 @@
     <category term="AI" scheme="https://flashj.cn/en/categories/AI/"/>
     
     
-    <category term="Game" scheme="https://flashj.cn/en/tags/Game/"/>
-    
     <category term="AI" scheme="https://flashj.cn/en/tags/AI/"/>
+    
+    <category term="Game" scheme="https://flashj.cn/en/tags/Game/"/>
     
     <category term="DeepSeek" scheme="https://flashj.cn/en/tags/DeepSeek/"/>
     
@@ -453,11 +453,11 @@
     <category term="Life Insights" scheme="https://flashj.cn/en/categories/Life-Insights/"/>
     
     
-    <category term="Game" scheme="https://flashj.cn/en/tags/Game/"/>
-    
     <category term="AI" scheme="https://flashj.cn/en/tags/AI/"/>
     
     <category term="LLM" scheme="https://flashj.cn/en/tags/LLM/"/>
+    
+    <category term="Game" scheme="https://flashj.cn/en/tags/Game/"/>
     
     <category term="Education" scheme="https://flashj.cn/en/tags/Education/"/>
     

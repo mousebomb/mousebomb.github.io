@@ -30,8 +30,8 @@
 <meta property="article:published_time" content="2010-04-27T03:57:53.000Z">
 <meta property="article:modified_time" content="2010-04-27T03:57:53.000Z">
 <meta property="article:author" content="Mousebomb">
-<meta property="article:tag" content="flash">
 <meta property="article:tag" content="as3">
+<meta property="article:tag" content="flash">
 <meta property="article:tag" content="List">
 <meta property="article:tag" content="Drag and drop">
 <meta name="twitter:card" content="summary_large_image">
@@ -39,7 +39,7 @@
 <meta name="twitter:creator" content="@mousebomb"><meta name="twitter:title" content="How do you drag objects in the list into the canvas?">
   
   
-  <meta name="keywords" content="flash,as3,List,Drag and drop">
+  <meta name="keywords" content="as3,flash,List,Drag and drop">
 
   <!-- feed -->
   
@@ -60,7 +60,7 @@
 
   
 
-  <script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","author":{"@type":"Person","name":"Mousebomb","sameAs":[],"image":"https://cdn.mousebomb.org/blog/avatar.png"},"dateCreated":"2010-04-27T11:57:53+08:00","dateModified":"2010-04-27T11:57:53+08:00","datePublished":"2010-04-27T11:57:53+08:00","description":"Question: How do you drag an object from a list onto the canvas?\nApproach The ability to drag an object from a list straight onto the canvas is something you often need in a scene editor. You put a List on screen, each item corresponds to a building, and the user can drag the building into the scene. It works the same way as dragging things from the Flash library onto the stage. We can store the ClassName corresponding to each item in that item; when dragging starts, we create an instance of it and let it follow the mouse. Only when the mouse is released over a valid area of the canvas do we add it to the new DisplayObjectContainer.","headline":"How do you drag objects in the list into the canvas?","mainEntityOfPage":{"@type":"WebPage","@id":"https://flashj.cn/en/drag-list-item-into-canvas.html"},"publisher":{"@type":"Organization","name":"Mousebomb","sameAs":[],"image":"https://cdn.mousebomb.org/blog/avatar.png","logo":{"@type":"ImageObject","url":"https://cdn.mousebomb.org/blog/avatar.png"}},"url":"https://flashj.cn/en/drag-list-item-into-canvas.html","keywords":"flash, as3, List, Drag and drop","thumbnailUrl":"https://cdn.mousebomb.org/blog/auto/cover-A-tech-azure.webp","image":["https://cdn.mousebomb.org/blog/auto/cover-A-tech-azure.webp"]}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","author":{"@type":"Person","name":"Mousebomb","sameAs":[],"image":"https://cdn.mousebomb.org/blog/avatar.png"},"dateCreated":"2010-04-27T11:57:53+08:00","dateModified":"2010-04-27T11:57:53+08:00","datePublished":"2010-04-27T11:57:53+08:00","description":"Question: How do you drag an object from a list onto the canvas?\nApproach The ability to drag an object from a list straight onto the canvas is something you often need in a scene editor. You put a List on screen, each item corresponds to a building, and the user can drag the building into the scene. It works the same way as dragging things from the Flash library onto the stage. We can store the ClassName corresponding to each item in that item; when dragging starts, we create an instance of it and let it follow the mouse. Only when the mouse is released over a valid area of the canvas do we add it to the new DisplayObjectContainer.","headline":"How do you drag objects in the list into the canvas?","mainEntityOfPage":{"@type":"WebPage","@id":"https://flashj.cn/en/drag-list-item-into-canvas.html"},"publisher":{"@type":"Organization","name":"Mousebomb","sameAs":[],"image":"https://cdn.mousebomb.org/blog/avatar.png","logo":{"@type":"ImageObject","url":"https://cdn.mousebomb.org/blog/avatar.png"}},"url":"https://flashj.cn/en/drag-list-item-into-canvas.html","keywords":"as3, flash, List, Drag and drop","thumbnailUrl":"https://cdn.mousebomb.org/blog/auto/cover-A-tech-azure.webp","image":["https://cdn.mousebomb.org/blog/auto/cover-A-tech-azure.webp"]}</script>
   <link rel="icon" href="/favicon.ico" sizes="any">
 <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png">
 <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
@@ -716,7 +716,7 @@ background:var(--block);color:var(--text-p1)}
 <p><strong>Document Class :</strong></p>
 <p>package org.mousebomb.dragLiToCanvas<br>{<br>import fl.events.ListEvent;<br>import fl.controls.List;<br>import fl.data.DataProvider;</p>
 <p>import flash.display.Sprite;<br>import flash.events.MouseEvent;<br>import flash.geom.Point;<br>import flash.utils.getDefinitionByName;</p>
-<p>&#x2F;**<br> * @author Mousebomb (<a href="mailto:&#109;&#x6f;&#x75;&#115;&#x65;&#x62;&#x6f;&#109;&#98;&#x40;&#103;&#109;&#97;&#105;&#108;&#x2e;&#x63;&#111;&#x6d;">mousebomb@gmail.com</a>)<br> * @date 2010-4-27<br> *&#x2F;<br>public class DragListItemToCanvas extends Sprite<br>{<br>public var list : List;<br>public var canvas : Sprite;<br>private var isHoverLi : Boolean &#x3D; false;<br>private var curHoverLi : Object ;</p>
+<p>&#x2F;**<br> * @author Mousebomb (<a href="mailto:&#x6d;&#111;&#117;&#115;&#x65;&#x62;&#x6f;&#x6d;&#x62;&#x40;&#103;&#x6d;&#97;&#x69;&#x6c;&#46;&#x63;&#x6f;&#x6d;">mousebomb@gmail.com</a>)<br> * @date 2010-4-27<br> *&#x2F;<br>public class DragListItemToCanvas extends Sprite<br>{<br>public var list : List;<br>public var canvas : Sprite;<br>private var isHoverLi : Boolean &#x3D; false;<br>private var curHoverLi : Object ;</p>
 <p>public function DragListItemToCanvas()<br>{<br>&#x2F;&#x2F;If you don’t write the following line, flash won’t compile this class in, and you’ll get an error at runtime<br>Class1;<br>Class2;<br>&#x2F;&#x2F;Create the list contents<br>list.dataProvider &#x3D; new DataProvider();<br>list.addItem({label:”Drag me if you dare”, data:”org.mousebomb.dragLiToCanvas.Class1”});<br>list.addItem({label:”I’m the same as the guy above”, data:”org.mousebomb.dragLiToCanvas.Class2”});<br>list.addEventListener(MouseEvent.MOUSE_DOWN, onMouseDownH);<br>list.addEventListener(ListEvent.ITEM_ROLL_OVER, onHoverLi);<br>list.addEventListener(ListEvent.ITEM_ROLL_OUT, onOutLi);<br>stage.addEventListener(MouseEvent.MOUSE_UP, onMouseUpH);<br>}</p>
 <p>private function onOutLi(event : ListEvent) : void<br>{<br>isHoverLi &#x3D; false;<br>curHoverLi &#x3D; null;<br>}</p>
 <p>private function onHoverLi(event : ListEvent) : void<br>{<br>isHoverLi &#x3D; true;<br>curHoverLi &#x3D; event.item;<br>}</p>
@@ -727,7 +727,7 @@ background:var(--block);color:var(--text-p1)}
 
 <div class="mb-ideas-root" hidden data-post-key="drag-list-item-into-canvas" data-post-title="How do you drag objects in the list into the canvas?" data-lang="en" data-api-base="https://mousebomb.org/api"></div></article>
 
-<div class="article-tags slide-up"><a class="tag" href="/en/tags/flash/"><svg class="icon" data-icon="default:hashtag" aria-hidden="true"></svg>flash</a><a class="tag" href="/en/tags/as3/"><svg class="icon" data-icon="default:hashtag" aria-hidden="true"></svg>as3</a><a class="tag" href="/en/tags/List/"><svg class="icon" data-icon="default:hashtag" aria-hidden="true"></svg>List</a><a class="tag" href="/en/tags/Drag-and-drop/"><svg class="icon" data-icon="default:hashtag" aria-hidden="true"></svg>Drag and drop</a></div>
+<div class="article-tags slide-up"><a class="tag" href="/en/tags/as3/"><svg class="icon" data-icon="default:hashtag" aria-hidden="true"></svg>as3</a><a class="tag" href="/en/tags/flash/"><svg class="icon" data-icon="default:hashtag" aria-hidden="true"></svg>flash</a><a class="tag" href="/en/tags/List/"><svg class="icon" data-icon="default:hashtag" aria-hidden="true"></svg>List</a><a class="tag" href="/en/tags/Drag-and-drop/"><svg class="icon" data-icon="default:hashtag" aria-hidden="true"></svg>Drag and drop</a></div>
 
 <div class="article-footer slide-up">
     <section id="license">
