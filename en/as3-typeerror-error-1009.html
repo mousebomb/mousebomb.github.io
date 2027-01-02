@@ -30,8 +30,8 @@
 <meta property="article:published_time" content="2008-03-16T05:13:40.000Z">
 <meta property="article:modified_time" content="2008-03-16T05:13:40.000Z">
 <meta property="article:author" content="Mousebomb">
-<meta property="article:tag" content="as3">
 <meta property="article:tag" content="flash">
+<meta property="article:tag" content="as3">
 <meta property="article:tag" content="1009">
 <meta property="article:tag" content="Error">
 <meta name="twitter:card" content="summary_large_image">
@@ -39,7 +39,7 @@
 <meta name="twitter:creator" content="@mousebomb"><meta name="twitter:title" content="TypeError: Error #1009: Cannot access a property or method of a null object reference when loading a movie in AS3">
   
   
-  <meta name="keywords" content="as3,flash,1009,Error">
+  <meta name="keywords" content="flash,as3,1009,Error">
 
   <!-- feed -->
   
@@ -60,7 +60,7 @@
 
   
 
-  <script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","author":{"@type":"Person","name":"Mousebomb","sameAs":[],"image":"https://cdn.mousebomb.org/blog/avatar.png"},"dateCreated":"2008-03-16T13:13:40+08:00","dateModified":"2008-03-16T13:13:40+08:00","datePublished":"2008-03-16T13:13:40+08:00","description":"A problem I ran into today: I have an swf file that I need to load into a main file, but I kept hitting the following issue: after calling loadSwf(“xxxx.swf”), it throws TypeError: Error #1009: Cannot access a property or method of a null object reference.\nThe loading code looks like this: private function loadMainSwf(url):void { var urlR:URLRequest&#x3D;new URLRequest(url); containtLoader.unload(); containtLoader.load(urlR); containtLoader.contentLoaderInfo.addEventListener(ProgressEvent.PROGRESS,loadHandler); containtLoader.contentLoaderInfo.addEventListener(Event.COMPLETE,loadCompHandler); } private function loadHandler(e:ProgressEvent):void { gLoad&#x3D;e.target.bytesLoaded; gAll&#x3D;e.target.bytesTotal; per&#x3D;Math.floor(gLoad &#x2F; gAll * 100); percent&#x3D;per + “%”; perString.text&#x3D;percent; } private function loadCompHandler(e:Event):void { containtLoader.contentLoaderInfo.removeEventListener(ProgressEvent.PROGRESS,loadHandler); containtLoader.contentLoaderInfo.removeEventListener(Event.COMPLETE,loadCompHandler); addChild(containtLoader); }","headline":"TypeError: Error #1009: Cannot access a property or method of a null object reference when loading a movie in AS3","mainEntityOfPage":{"@type":"WebPage","@id":"https://flashj.cn/en/as3-typeerror-error-1009.html"},"publisher":{"@type":"Organization","name":"Mousebomb","sameAs":[],"image":"https://cdn.mousebomb.org/blog/avatar.png","logo":{"@type":"ImageObject","url":"https://cdn.mousebomb.org/blog/avatar.png"}},"url":"https://flashj.cn/en/as3-typeerror-error-1009.html","keywords":"as3, flash, 1009, Error","thumbnailUrl":"https://cdn.mousebomb.org/blog/auto/cover-A-tech-azure.webp","image":["https://cdn.mousebomb.org/blog/auto/cover-A-tech-azure.webp"]}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","author":{"@type":"Person","name":"Mousebomb","sameAs":[],"image":"https://cdn.mousebomb.org/blog/avatar.png"},"dateCreated":"2008-03-16T13:13:40+08:00","dateModified":"2008-03-16T13:13:40+08:00","datePublished":"2008-03-16T13:13:40+08:00","description":"A problem I ran into today: I have an swf file that I need to load into a main file, but I kept hitting the following issue: after calling loadSwf(“xxxx.swf”), it throws TypeError: Error #1009: Cannot access a property or method of a null object reference.\nThe loading code looks like this: private function loadMainSwf(url):void { var urlR:URLRequest&#x3D;new URLRequest(url); containtLoader.unload(); containtLoader.load(urlR); containtLoader.contentLoaderInfo.addEventListener(ProgressEvent.PROGRESS,loadHandler); containtLoader.contentLoaderInfo.addEventListener(Event.COMPLETE,loadCompHandler); } private function loadHandler(e:ProgressEvent):void { gLoad&#x3D;e.target.bytesLoaded; gAll&#x3D;e.target.bytesTotal; per&#x3D;Math.floor(gLoad &#x2F; gAll * 100); percent&#x3D;per + “%”; perString.text&#x3D;percent; } private function loadCompHandler(e:Event):void { containtLoader.contentLoaderInfo.removeEventListener(ProgressEvent.PROGRESS,loadHandler); containtLoader.contentLoaderInfo.removeEventListener(Event.COMPLETE,loadCompHandler); addChild(containtLoader); }","headline":"TypeError: Error #1009: Cannot access a property or method of a null object reference when loading a movie in AS3","mainEntityOfPage":{"@type":"WebPage","@id":"https://flashj.cn/en/as3-typeerror-error-1009.html"},"publisher":{"@type":"Organization","name":"Mousebomb","sameAs":[],"image":"https://cdn.mousebomb.org/blog/avatar.png","logo":{"@type":"ImageObject","url":"https://cdn.mousebomb.org/blog/avatar.png"}},"url":"https://flashj.cn/en/as3-typeerror-error-1009.html","keywords":"flash, as3, 1009, Error","thumbnailUrl":"https://cdn.mousebomb.org/blog/auto/cover-A-tech-azure.webp","image":["https://cdn.mousebomb.org/blog/auto/cover-A-tech-azure.webp"]}</script>
   <link rel="icon" href="/favicon.ico" sizes="any">
 <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png">
 <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
@@ -724,7 +724,7 @@ background:var(--block);color:var(--text-p1)}
 
 <div class="mb-ideas-root" hidden data-post-key="as3-typeerror-error-1009" data-post-title="TypeError: Error #1009: Cannot access a property or method of a null object reference when loading a movie in AS3" data-lang="en" data-api-base="https://mousebomb.org/api"></div></article>
 
-<div class="article-tags slide-up"><a class="tag" href="/en/tags/as3/"><svg class="icon" data-icon="default:hashtag" aria-hidden="true"></svg>as3</a><a class="tag" href="/en/tags/flash/"><svg class="icon" data-icon="default:hashtag" aria-hidden="true"></svg>flash</a><a class="tag" href="/en/tags/1009/"><svg class="icon" data-icon="default:hashtag" aria-hidden="true"></svg>1009</a><a class="tag" href="/en/tags/Error/"><svg class="icon" data-icon="default:hashtag" aria-hidden="true"></svg>Error</a></div>
+<div class="article-tags slide-up"><a class="tag" href="/en/tags/flash/"><svg class="icon" data-icon="default:hashtag" aria-hidden="true"></svg>flash</a><a class="tag" href="/en/tags/as3/"><svg class="icon" data-icon="default:hashtag" aria-hidden="true"></svg>as3</a><a class="tag" href="/en/tags/1009/"><svg class="icon" data-icon="default:hashtag" aria-hidden="true"></svg>1009</a><a class="tag" href="/en/tags/Error/"><svg class="icon" data-icon="default:hashtag" aria-hidden="true"></svg>Error</a></div>
 
 <div class="article-footer slide-up">
     <section id="license">
