@@ -1,9 +1,36 @@
 {
-  "generated": "2026-12-31T09:35:04.936Z",
+  "generated": "2027-01-02T05:50:35.335Z",
   "lang": "en",
   "count": 20,
-  "total": 409,
+  "total": 410,
   "posts": [
+    {
+      "slug": "obsidian-diary-calendar",
+      "title": "Developed an Obsidian diary calendar plugin: Diary Calendar",
+      "url": "https://flashj.cn/en/obsidian-diary-calendar.html",
+      "date": "2027-01-02T04:02:00.000Z",
+      "updated": "2027-01-02T05:44:52.980Z",
+      "cover": "https://cdn.mousebomb.org/blog/auto/20270102-diary-calendar-cover.webp",
+      "excerpt": "To make Obsidian diary entries easy to browse in calendar form, I built another plugin, `diary-calendar`. My journey has gone from handwritten diaries to Notepad, Word, Pages, DayOne, Typora, and finally Obsidian. So that I can flip back th…",
+      "tags": [
+        "AI",
+        "LLM",
+        "agent",
+        "Writing",
+        "Open Source",
+        "Efficiency",
+        "Tool",
+        "Time Tracking",
+        "Calendar",
+        "Knowledge Management",
+        "Diary",
+        "obsidian",
+        "Plugin"
+      ],
+      "categories": [
+        "Tools"
+      ]
+    },
     {
       "slug": "2026-year-end-review",
       "title": "No matter how AI upends the world, love it fiercely while it's still here",
@@ -71,11 +98,11 @@
       "cover": "https://cdn.mousebomb.org/blog/auto/annas-archive-ai-yigen-cover.webp",
       "excerpt": "Anna's Archive announces it will most likely end operations: the shadow library was mass-downloaded by Anthropic, while on the other side it buys books, cuts off their spines, and scans them into private corpora. AI has swallowed thousands …",
       "tags": [
+        "Game",
         "AI",
         "LLM",
         "Creativity",
         "Writing",
-        "Game",
         "Open Source",
         "Book",
         "Education",
@@ -173,9 +200,9 @@
         "AI",
         "LLM",
         "Life Insights",
-        "Education",
         "Learning",
         "Children's",
+        "Education",
         "Shenzhen",
         "Parenting",
         "Machine Learning",
@@ -196,9 +223,9 @@
       "cover": "https://cdn.mousebomb.org/blog/auto/20261122-laurel-vibe-games-cover.webp",
       "excerpt": "This year I eased up on Laurel's screen time a bit, and she started messing around with pixel art and vibe coding — first she built a Werewolf game, and now she's putting together *Cat Paw Forest*. She said a while back that she just can't …",
       "tags": [
+        "Game",
         "AI",
         "Life Insights",
-        "Game",
         "vibecoding",
         "DeepSeek",
         "Education",
@@ -219,8 +246,8 @@
       "cover": "https://cdn.mousebomb.org/blog/auto/20261106-studytown-cover-v2.webp",
       "excerpt": "On the morning of the 4th, she wanted a little town map where she could roll dice. By the afternoon, the first version was already live: a 20-tile board, math problems generated on the fly, thirty outfits, a cat, and a room. The code was wr…",
       "tags": [
-        "AI",
         "Game",
+        "AI",
         "DeepSeek",
         "Education",
         "Parenting"
@@ -238,9 +265,9 @@
       "cover": "https://cdn.mousebomb.org/blog/auto/ai-80-fen-zhi-hou.webp",
       "excerpt": "AI only helps people race through the stretch from 0 to 80 points; the rest still comes down to human expertise and personalization. AI-flavored essay-writing classes, cash-burning gacha short dramas, the token capitalists' new card table, …",
       "tags": [
+        "Game",
         "AI",
         "LLM",
-        "Game",
         "Education",
         "Art",
         "Video",
@@ -434,26 +461,6 @@
       ],
       "categories": [
         "Life Insights"
-      ]
-    },
-    {
-      "slug": "macos-trash-instead-of-rm",
-      "title": "It's Time to Make AI Put Files in the Trash Before Deleting Them",
-      "url": "https://flashj.cn/en/macos-trash-instead-of-rm.html",
-      "date": "2026-09-15T04:00:00.000Z",
-      "updated": "2026-10-15T12:13:29.105Z",
-      "cover": "https://cdn.mousebomb.org/blog/auto/202609151221965.jpg",
-      "excerpt": "While working with WorkBuddy, I noticed that deleted temp files end up in the Trash, whereas my opencode reaches for rm at the drop of a hat. Digging into that detail led me to discover that macOS 15 already ships with a built-in trash comm…",
-      "tags": [
-        "AI",
-        "agent",
-        "macOS",
-        "Terminal",
-        "Command line",
-        "trash"
-      ],
-      "categories": [
-        "Tools"
       ]
     }
   ]

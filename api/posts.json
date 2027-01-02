@@ -1,9 +1,36 @@
 {
-  "generated": "2026-12-31T09:34:32.107Z",
+  "generated": "2027-01-02T05:50:03.058Z",
   "lang": "zh-CN",
   "count": 20,
-  "total": 596,
+  "total": 597,
   "posts": [
+    {
+      "slug": "obsidian-diary-calendar",
+      "title": "开发了一款 Obsidian 日记日历插件：Diary Calendar",
+      "url": "https://flashj.cn/obsidian-diary-calendar.html",
+      "date": "2027-01-02T04:02:00.000Z",
+      "updated": "2027-01-02T05:44:52.980Z",
+      "cover": "https://cdn.mousebomb.org/blog/auto/20270102-diary-calendar-cover.webp",
+      "excerpt": "为了让Obsidian日记方便以日历形态查看，我又开发了一款插件`diary-calendar`。从手写日记、Notepad、Word、Pages、DayOne、Typora到Obsidian。为了能按时间翻看自己的每一天，我写了一款Obs…",
+      "tags": [
+        "AI",
+        "智能体",
+        "写作",
+        "LLM",
+        "效率",
+        "工具",
+        "时间记录",
+        "开源",
+        "日历",
+        "知识管理",
+        "日记",
+        "obsidian",
+        "插件"
+      ],
+      "categories": [
+        "工具软件"
+      ]
+    },
     {
       "slug": "2026-year-end-review",
       "title": "趁它还在时热烈地爱，无论AI如何迭代世界",
@@ -202,9 +229,9 @@
         "AI",
         "生命感悟",
         "vibecoding",
+        "DeepSeek",
         "教育",
         "字节跳动",
-        "DeepSeek",
         "GTA",
         "育儿"
       ],
@@ -223,8 +250,8 @@
       "tags": [
         "游戏",
         "AI",
-        "教育",
         "DeepSeek",
+        "教育",
         "育儿"
       ],
       "categories": [
@@ -436,26 +463,6 @@
       ],
       "categories": [
         "生命感悟"
-      ]
-    },
-    {
-      "slug": "macos-trash-instead-of-rm",
-      "title": "该让 AI 删文件前先进废纸篓了",
-      "url": "https://flashj.cn/macos-trash-instead-of-rm.html",
-      "date": "2026-09-15T04:00:00.000Z",
-      "updated": "2026-10-15T12:13:28.291Z",
-      "cover": "https://cdn.mousebomb.org/blog/auto/202609151221965.jpg",
-      "excerpt": "用 WorkBuddy 干活时发现它删临时文件会进废纸篓，而我的 opencode 动不动就是 rm。顺着这个细节查下去，发现 macOS 15 已经内置了 trash 命令，可以替代 rm。",
-      "tags": [
-        "AI",
-        "agent",
-        "macOS",
-        "终端",
-        "命令行",
-        "trash"
-      ],
-      "categories": [
-        "工具软件"
       ]
     }
   ]
