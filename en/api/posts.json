@@ -1,5 +1,5 @@
 {
-  "generated": "2027-01-02T06:27:09.792Z",
+  "generated": "2027-01-02T10:34:24.628Z",
   "lang": "en",
   "count": 20,
   "total": 410,
@@ -9,7 +9,7 @@
       "title": "Developed an Obsidian diary calendar plugin: Diary Calendar",
       "url": "https://flashj.cn/en/obsidian-diary-calendar.html",
       "date": "2027-01-02T04:02:00.000Z",
-      "updated": "2027-01-02T05:44:52.980Z",
+      "updated": "2027-01-02T10:33:38.387Z",
       "cover": "https://cdn.mousebomb.org/blog/auto/20270102-diary-calendar-cover.webp",
       "excerpt": "To make Obsidian diary entries easy to browse in calendar form, I built another plugin, `diary-calendar`. My journey has gone from handwritten diaries to Notepad, Word, Pages, DayOne, Typora, and finally Obsidian. So that I can flip back th…",
       "tags": [
@@ -200,8 +200,8 @@
         "AI",
         "LLM",
         "Life Insights",
-        "Learning",
         "Education",
+        "Learning",
         "Children's",
         "Shenzhen",
         "Parenting",

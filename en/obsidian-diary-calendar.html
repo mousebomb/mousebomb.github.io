@@ -705,7 +705,7 @@ background:var(--block);color:var(--text-p1)}
     <div class="top bread-nav footnote"><div class="top-row"><div class="left" id="breadcrumb"><a class="cap breadcrumb" href="/en/">Home</a>
 <span class="sep"></span><a class="cap breadcrumb" href="/en/">Blog</a><span class="sep"></span><a class="cap breadcrumb-link" href="/en/categories/Tools/">Tools</a>
 </div><div class="right"><span class="cap reading">1648 words · 6 min read</span><span class="cap ai-label" tabindex="0"><svg class="icon" data-icon="default:shield-user" aria-hidden="true"></svg>Human-written<span class="ai-label-tip" role="tooltip">Written entirely by a human</span></span></div></div><div class="meta-row">
-<div class="flex-row" id="post-meta"><span class="text created">Posted on: <time datetime="2027-01-02T04:02:00.000Z">2027-01-02</time></span><span class="sep updated"></span><span class="text updated">Updated on: <time datetime="2027-01-02T05:44:52.980Z">2027-01-02</time></span></div>
+<div class="flex-row" id="post-meta"><span class="text created">Posted on: <time datetime="2027-01-02T04:02:00.000Z">2027-01-02</time></span><span class="sep updated"></span><span class="text updated">Updated on: <time datetime="2027-01-02T10:33:38.387Z">2027-01-02</time></span></div>
 </div></div>
     
   </div>
@@ -734,7 +734,7 @@ background:var(--block);color:var(--text-p1)}
 <p>But a lot of the time I’d also record those events in my diary, and over time I noticed I usually ended up entering everything twice.</p>
 <p>Then one day it hit me: why not share the same data?</p>
 <p>My diary already records plenty of events, people, detailed progress and other free-form text. All that was missing was a time. If I add that time directly to the item inside the diary, doesn’t one place already hold all the information I need?</p>
-<p>So I <a href="https://flashj.cn/en/obsidian-diary-ics.html">built an Obsidian plugin: Diary ICS</a>.</p>
+<p>So I built an Obsidian plugin: <a href="https://flashj.cn/en/obsidian-diary-ics.html">Diary ICS</a>.</p>
 <p>It extracts the H2 headings of each day’s diary entry directly as calendar items and generates an ics subscription link (a LAN address). Subscribe to it in the system calendar with auto-update on, and the system calendar never needs manual entry again.</p>
 <div class="tag-plugin video-player" style="max-width:100%;">
   <video controls preload playsinline webkit-playsinline>
@@ -746,7 +746,7 @@ background:var(--block);color:var(--text-p1)}
 <p>frontmatter is also handled by custom rules that concatenate strings into an all-day event — for example, the daily weather and mood I record show up as an all-day event.</p>
 <p>I’ve been pretty satisfied with it for over a year, because whenever I want to look at what I did each day along the time axis, whether I pull out my laptop or my phone, I can see that day’s events in the system calendar.</p>
 <p>Until recently, when I realized that switching over to the system calendar is itself an extra step. Sometimes, while writing the day’s diary in Obsidian, I just want to see the overall index and full picture of my diary, to flip back to something that happened on an earlier day. The plugin I’d installed, <code>calendar</code>, only shows a month view, where each day is a button that jumps to that day’s diary file — it doesn’t let you see each day’s specific events at a glance.</p>
-<p>So it hit me again, and I built another plugin — the one I’m introducing today: <code>Diary Calendar</code>.</p>
+<p>So it hit me again, and I built another plugin — the one I’m introducing today: <strong>Diary Calendar</strong>.</p>
 <p>It follows the same idea as the previous plugin, extracting down to the per-day event level and parsing times. But it opens a page directly in desktop Obsidian for viewing from a global calendar perspective.</p>
 <p>I made two views: a month view for events, with continuous infinite vertical scrolling so you can flip through your own timeline quickly; and a year view for the year’s recording density, like GitHub’s little green squares.</p>
 <p>Here’s the full, no-frills introduction:</p>

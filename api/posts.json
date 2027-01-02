@@ -1,5 +1,5 @@
 {
-  "generated": "2027-01-02T06:26:37.903Z",
+  "generated": "2027-01-02T10:33:49.718Z",
   "lang": "zh-CN",
   "count": 20,
   "total": 597,
@@ -9,7 +9,7 @@
       "title": "开发了一款 Obsidian 日记日历插件：Diary Calendar",
       "url": "https://flashj.cn/obsidian-diary-calendar.html",
       "date": "2027-01-02T04:02:00.000Z",
-      "updated": "2027-01-02T05:44:52.980Z",
+      "updated": "2027-01-02T10:32:59.670Z",
       "cover": "https://cdn.mousebomb.org/blog/auto/20270102-diary-calendar-cover.webp",
       "excerpt": "为了让Obsidian日记方便以日历形态查看，我又开发了一款插件`diary-calendar`。从手写日记、Notepad、Word、Pages、DayOne、Typora到Obsidian。为了能按时间翻看自己的每一天，我写了一款Obs…",
       "tags": [
@@ -202,8 +202,8 @@
         "AI",
         "大模型",
         "生命感悟",
-        "教育",
         "学习",
+        "教育",
         "儿童",
         "深圳",
         "育儿",
