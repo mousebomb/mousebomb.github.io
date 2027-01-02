@@ -36,15 +36,15 @@
 <meta property="article:tag" content="air">
 <meta property="article:tag" content="flex">
 <meta property="article:tag" content="file">
-<meta property="article:tag" content="fileStream">
 <meta property="article:tag" content="文件操作">
 <meta property="article:tag" content="文件系统">
+<meta property="article:tag" content="fileStream">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="https://cdn.mousebomb.org/blog/auto/cover-A-tech-azure.webp">
 <meta name="twitter:creator" content="@mousebomb"><meta name="twitter:title" content="AIR文件操作(三):使用FileStream对象读写文件">
   
   
-  <meta name="keywords" content="flash,as3,ria,air,flex,file,fileStream,文件操作,文件系统">
+  <meta name="keywords" content="flash,as3,ria,air,flex,file,文件操作,文件系统,fileStream">
 
   <!-- feed -->
   
@@ -65,7 +65,7 @@
 
   
 
-  <script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","author":{"@type":"Person","name":"Mousebomb","sameAs":[],"image":"https://cdn.mousebomb.org/blog/avatar.png"},"dateCreated":"2008-06-04T14:02:28+08:00","dateModified":"2008-06-04T14:02:28+08:00","datePublished":"2008-06-04T14:02:28+08:00","description":"快速上手例:例1.读xml var testXML:XML; var file:File &#x3D; File.documentsDirectory.resolvePath(“Mousebomb&#x2F;test.xml”); var fileStream:FileStream &#x3D; new FileStream(); fileStream.open(file, FileMode.READ); testXML &#x3D; XML(fileStream.readUTFBytes(fileStream.bytesAvailable)); fileStream.close(); 例中使用readUTFBytes()方法读取内容并转换为XML对象。","headline":"AIR文件操作(三):使用FileStream对象读写文件","mainEntityOfPage":{"@type":"WebPage","@id":"https://flashj.cn/air-file-operation3.html"},"publisher":{"@type":"Organization","name":"Mousebomb","sameAs":[],"image":"https://cdn.mousebomb.org/blog/avatar.png","logo":{"@type":"ImageObject","url":"https://cdn.mousebomb.org/blog/avatar.png"}},"url":"https://flashj.cn/air-file-operation3.html","keywords":"flash, as3, ria, air, flex, file, fileStream, 文件操作, 文件系统","thumbnailUrl":"https://cdn.mousebomb.org/blog/auto/cover-A-tech-azure.webp","image":["https://cdn.mousebomb.org/blog/auto/cover-A-tech-azure.webp"]}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","author":{"@type":"Person","name":"Mousebomb","sameAs":[],"image":"https://cdn.mousebomb.org/blog/avatar.png"},"dateCreated":"2008-06-04T14:02:28+08:00","dateModified":"2008-06-04T14:02:28+08:00","datePublished":"2008-06-04T14:02:28+08:00","description":"快速上手例:例1.读xml var testXML:XML; var file:File &#x3D; File.documentsDirectory.resolvePath(“Mousebomb&#x2F;test.xml”); var fileStream:FileStream &#x3D; new FileStream(); fileStream.open(file, FileMode.READ); testXML &#x3D; XML(fileStream.readUTFBytes(fileStream.bytesAvailable)); fileStream.close(); 例中使用readUTFBytes()方法读取内容并转换为XML对象。","headline":"AIR文件操作(三):使用FileStream对象读写文件","mainEntityOfPage":{"@type":"WebPage","@id":"https://flashj.cn/air-file-operation3.html"},"publisher":{"@type":"Organization","name":"Mousebomb","sameAs":[],"image":"https://cdn.mousebomb.org/blog/avatar.png","logo":{"@type":"ImageObject","url":"https://cdn.mousebomb.org/blog/avatar.png"}},"url":"https://flashj.cn/air-file-operation3.html","keywords":"flash, as3, ria, air, flex, file, 文件操作, 文件系统, fileStream","thumbnailUrl":"https://cdn.mousebomb.org/blog/auto/cover-A-tech-azure.webp","image":["https://cdn.mousebomb.org/blog/auto/cover-A-tech-azure.webp"]}</script>
   <link rel="icon" href="/favicon.ico" sizes="any">
 <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png">
 <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
@@ -746,7 +746,7 @@ background:var(--block);color:var(--text-p1)}
 
 <div class="mb-ideas-root" hidden data-post-key="air-file-operation3" data-post-title="AIR文件操作(三):使用FileStream对象读写文件" data-lang="zh" data-api-base="https://mousebomb.org/api"></div></article>
 
-<div class="article-tags slide-up"><a class="tag" href="/tags/flash/"><svg class="icon" data-icon="default:hashtag" aria-hidden="true"></svg>flash</a><a class="tag" href="/tags/as3/"><svg class="icon" data-icon="default:hashtag" aria-hidden="true"></svg>as3</a><a class="tag" href="/tags/ria/"><svg class="icon" data-icon="default:hashtag" aria-hidden="true"></svg>ria</a><a class="tag" href="/tags/air/"><svg class="icon" data-icon="default:hashtag" aria-hidden="true"></svg>air</a><a class="tag" href="/tags/flex/"><svg class="icon" data-icon="default:hashtag" aria-hidden="true"></svg>flex</a><a class="tag" href="/tags/file/"><svg class="icon" data-icon="default:hashtag" aria-hidden="true"></svg>file</a><a class="tag" href="/tags/fileStream/"><svg class="icon" data-icon="default:hashtag" aria-hidden="true"></svg>fileStream</a><a class="tag" href="/tags/%E6%96%87%E4%BB%B6%E6%93%8D%E4%BD%9C/"><svg class="icon" data-icon="default:hashtag" aria-hidden="true"></svg>文件操作</a><a class="tag" href="/tags/%E6%96%87%E4%BB%B6%E7%B3%BB%E7%BB%9F/"><svg class="icon" data-icon="default:hashtag" aria-hidden="true"></svg>文件系统</a></div>
+<div class="article-tags slide-up"><a class="tag" href="/tags/flash/"><svg class="icon" data-icon="default:hashtag" aria-hidden="true"></svg>flash</a><a class="tag" href="/tags/as3/"><svg class="icon" data-icon="default:hashtag" aria-hidden="true"></svg>as3</a><a class="tag" href="/tags/ria/"><svg class="icon" data-icon="default:hashtag" aria-hidden="true"></svg>ria</a><a class="tag" href="/tags/air/"><svg class="icon" data-icon="default:hashtag" aria-hidden="true"></svg>air</a><a class="tag" href="/tags/flex/"><svg class="icon" data-icon="default:hashtag" aria-hidden="true"></svg>flex</a><a class="tag" href="/tags/file/"><svg class="icon" data-icon="default:hashtag" aria-hidden="true"></svg>file</a><a class="tag" href="/tags/%E6%96%87%E4%BB%B6%E6%93%8D%E4%BD%9C/"><svg class="icon" data-icon="default:hashtag" aria-hidden="true"></svg>文件操作</a><a class="tag" href="/tags/%E6%96%87%E4%BB%B6%E7%B3%BB%E7%BB%9F/"><svg class="icon" data-icon="default:hashtag" aria-hidden="true"></svg>文件系统</a><a class="tag" href="/tags/fileStream/"><svg class="icon" data-icon="default:hashtag" aria-hidden="true"></svg>fileStream</a></div>
 
 <div class="article-footer slide-up">
     <section id="license">
