@@ -1,5 +1,5 @@
 {
-  "generated": "2027-01-02T12:31:25.279Z",
+  "generated": "2027-01-02T14:52:55.743Z",
   "lang": "zh-CN",
   "count": 20,
   "total": 597,
@@ -9,7 +9,7 @@
       "title": "开发了一款 Obsidian 日记日历插件：Diary Calendar",
       "url": "https://flashj.cn/obsidian-diary-calendar.html",
       "date": "2027-01-02T04:02:00.000Z",
-      "updated": "2027-01-02T10:32:59.670Z",
+      "updated": "2027-01-02T14:50:11.778Z",
       "cover": "https://cdn.mousebomb.org/blog/auto/20270102-diary-calendar-cover.webp",
       "excerpt": "为了让Obsidian日记方便以日历形态查看，我又开发了一款插件`diary-calendar`。从手写日记、Notepad、Word、Pages、DayOne、Typora到Obsidian。为了能按时间翻看自己的每一天，我写了一款Obs…",
       "tags": [
@@ -99,8 +99,8 @@
       "cover": "https://cdn.mousebomb.org/blog/auto/annas-archive-ai-yigen-cover.webp",
       "excerpt": "安娜的档案宣布大概率终结运营：影子图书馆被 Anthropic 批量下载，另一边它又买书、拆脊、扫描成私有语料。AI 吞下了人类几千年的文字，却仍没有获得《黑神话》说的「意根」。",
       "tags": [
-        "游戏",
         "学校",
+        "游戏",
         "AI",
         "大模型",
         "创造力",
